@@ -1,4 +1,4 @@
-# DURUM (güncelleme: 2026-11-14)
+# DURUM (güncelleme: 2026-11-15)
 
 ## Ne
 Valerian (Dağcı Doğal markası) ayak bakım ürünleri için tanıtım sitesi. Satış sitede yok; ziyaretçi pazaryerlerine ve dagcidogal.com'a yönlendirilir. Astro 7 statik site.
@@ -11,6 +11,7 @@ Valerian (Dağcı Doğal markası) ayak bakım ürünleri için tanıtım sitesi
 - Kontrol edildi: build (15 sayfa); ana sayfa ve jel sayfası masaüstü 1440 + mobil 390 ekran görüntüsü; görünür metinde yasak kelime yok; JSON-LD'de Review/Offer yok; her sayfada tek H1.
 - Kontrol edilmedi: diğer sayfaların görünümü, gerçek telefon, animasyonların canlı akışı (yalnız bitmiş kare görüldü), Lighthouse, Rich Results testi.
 - Önizleme: `npx astro preview --port 4329`.
+- Yayın: Coolify projesi `valerian`, uygulama `valerian-site` (uuid ufmth4l9gq0lxx6ik3qxvfyv), canlı adres https://valeriankozmetik.com (www → ana adrese yönlenir). Repo: github.com/gunhanmehmetakif/valerian-site (private), `main`e push sonrası Coolify deploy. Dockerfile + nginx.conf kökte.
 
 ## Sıradaki
 1. Kullanıcı geri bildirimi; kalan sayfaların görsel kontrolü.
@@ -33,4 +34,5 @@ Valerian (Dağcı Doğal markası) ayak bakım ürünleri için tanıtım sitesi
 - Pazaryeri ilan başlıklarında "mantar", "kaşıntı giderici" geçiyor.
 - Animasyon videosunda mikrop çağrışımlı sahneler ve "1 Haftada Hızlı Çözüm" yazısı; spor videosunda GMP yazısı.
 - Ürün görsellerinin kenarında hafif gölge izi (otomatik kesim).
-- Hareket betiği 3 KB (hedef 2 KB idi); git deposu yok.
+- Hareket betiği 3 KB (hedef 2 KB idi).
+- www yönlendirmesi 302 (Coolify); kalıcı 301 için Cloudflare yönlendirme kuralı düşünülebilir. Search Console henüz eklenmedi.

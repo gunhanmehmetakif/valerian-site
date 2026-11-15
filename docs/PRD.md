@@ -31,3 +31,5 @@ Ambalaj dünyası: yeşil #56A200 (sprey), mavi #34A6DD (jel), lacivert #17324F,
 - 2026-11-14: SEO/pazarlama planı onaylandı; önce yorumlar ve tasarım dili, sonra kalanı (kullanıcı).
 - 2026-11-14: "Mantar" aramaları hedeflenmez; ifade kuralları `docs/IFADELER.md` (ana oturum, mevzuat bulgusu 11).
 - 2026-11-14: llms.txt eklenecek (kullanıcı; etkisi kanıtsız, bulgu 17).
+- 2026-11-15: Barındırma Coolify (sunucu.mehmetakifgunhan.com), kod private GitHub reposu `gunhanmehmetakif/valerian-site`; Dockerfile (Node 22 build + nginx). `video-tanitim/` repoya girmez (kullanıcı).
+- 2026-11-15: Ana alan adı `valeriankozmetik.com` (kullanıcı); DNS Cloudflare, www ana adrese yönlenir.

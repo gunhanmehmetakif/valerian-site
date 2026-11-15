@@ -222,8 +222,8 @@ p+p{margin-top:16px}
 .guide-product{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px 0;border-top:1px solid var(--cizgi)}
 .guide-image{display:grid;place-items:center;min-height:360px;background:var(--yuzey);border-radius:var(--r-buyuk)}
 .guide-image .product-images{display:flex;justify-content:center;align-items:center}
-.guide-image img{max-height:340px}
-.guide-image .is-set img{width:48%}
+.guide-image img{max-height:340px;width:auto;max-width:100%;object-fit:contain}
+.guide-image .is-set img{width:auto;max-width:48%}
 .guide-product h3{font-size:44px;margin-bottom:16px}
 .guide-list{padding-left:22px;margin:24px 0}
 .guide-list li{margin-bottom:10px}
