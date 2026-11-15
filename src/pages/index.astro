@@ -1,0 +1,28 @@
+﻿---
+import Base from '../layouts/Base.astro';
+import Ayakizi from '../components/Ayakizi.astro';
+import UrunGorsel from '../components/UrunGorsel.astro';
+import UrunKart from '../components/UrunKart.astro';
+import Rutin from '../components/Rutin.astro';
+import Video from '../components/Video.astro';
+import Yorumlar from '../components/Yorumlar.astro';
+import SSS from '../components/SSS.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { site, urunler } from '../data/site';
+import { videolar, rakamlar, icerikler, sss } from '../data/icerik';
+const absolute = (path: string) => new URL(path, Astro.site ?? site.url).href;
+const structured = [{ '@context':'https://schema.org','@type':'Organization',name:site.marka,url:site.url,sameAs:site.sosyal.map((item)=>item.url),parentOrganization:{'@type':'Organization',name:site.sahip} },{'@context':'https://schema.org','@type':'WebSite',name:site.marka,url:site.url},...videolar.map((video)=>({'@context':'https://schema.org','@type':'VideoObject',name:video.baslik,description:video.aciklama,thumbnailUrl:absolute(video.kapak),uploadDate:video.yuklemeTarihi,contentUrl:absolute(video.dosya),duration:video.sure}))];
+const summaryQuestions = sss.flatMap((group) => group.sorular.slice(0,2));
+---
+<Base title={`${site.marka} | Günlük ayak bakımı`} description={site.aciklama} tema="notr"><JsonLd slot="head" data={structured} />
+<section class="home-hero"><div class="container hero-grid"><div class="hero-copy"><h1>{site.slogan.split(' ').map((word,index) => <span class="hero-line" style={`--i:${index}`}><span>{word}</span></span>)}</h1><p class="hero-description">{site.aciklama}</p><div class="hero-actions"><a class="button button-white" href="#urunler">Ürünleri keşfet</a><a class="button button-ghost" href="/kullanim-rehberi/">Nasıl kullanılır</a></div></div><div class="hero-art"><Ayakizi /><div class="hero-bottles">{urunler.slice(0,2).map((urun) => <div class:list={['hero-bottle',urun.tema]} data-parallax><UrunGorsel urun={urun} eager /></div>)}</div></div></div></section>
+<section class="numbers-strip"><div class="container numbers-inner"><p>Sprey ve jel: aynı bakım rutininin iki adımı.</p><div class="numbers-list">{rakamlar.map((item) => <div data-belir="up"><strong><span data-count={item.deger}>{item.deger}</span> {item.birim}</strong><span>{item.aciklama}</span></div>)}</div></div></section>
+<section class="section container" id="urunler"><div class="section-heading" data-belir="mask"><h2>Sprey, jel ve ikisi bir arada.</h2><p>Sprey gün içinde, jel akşam; set ikisini birleştirir.</p></div><div class="product-grid">{urunler.map((urun) => <UrunKart urun={urun} />)}</div><a class="section-link" href="/urunler/">Tüm ürünler</a></section>
+<Rutin />
+<div class="marquee" aria-hidden="true"><div class="marquee-track">{[...icerikler,...icerikler].map((item) => <span>{item.ad}<Ayakizi /></span>)}</div></div>
+<section class="section container" id="icerikler"><div class="section-heading" data-belir="mask"><h2>Formülde 12 bitkisel içerik var.</h2><p>Her birinin formüldeki rolü aşağıda.</p></div><div class="ingredient-grid">{icerikler.slice(0,6).map((item) => <article data-belir="up"><Ayakizi /><h3>{item.ad}</h3><p>{item.not}</p></article>)}</div>{icerikler.length>6 && <details class="more-ingredients"><summary class="button button-dark">Tümünü göster</summary><div class="ingredient-grid">{icerikler.slice(6).map((item) => <article><Ayakizi /><h3>{item.ad}</h3><p>{item.not}</p></article>)}</div></details>}</section>
+<section class="section video-section"><div class="container"><div class="section-heading" data-belir="mask"><h2>Videolarla Valerian</h2></div><div class="video-rail">{videolar.map((video) => <Video video={video} />)}</div><a class="section-link" href="/videolar/">Tüm videolar</a></div></section>
+<section class="section review-section"><div class="container"><div class="section-heading" data-belir="mask"><h2>Kullananlar ne diyor</h2></div><Yorumlar featured limit={6} /><a class="section-link" href="/yorumlar/">Tüm yorumlar</a></div></section>
+<section class="section container"><div class="section-heading" data-belir="mask"><h2>Sık sorulan sorular.</h2></div><SSS sorular={summaryQuestions} /><a class="section-link" href="/sss/">Tüm sorular</a></section>
+<section class="section container"><div class="buy-panel"><div><h2>Valerian’ı nereden alırım?</h2></div><div><p>Trendyol, Hepsiburada ve dagcidogal.com’da satışta.</p><a class="button button-white" href="/nereden-alinir/">Nereden alınır</a></div></div></section>
+</Base>

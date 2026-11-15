@@ -1,0 +1,9 @@
+﻿---
+import { Image } from 'astro:assets';
+import sprey from '../assets/urun/sprey.webp';
+import jel from '../assets/urun/jel.webp';
+import sabunImage from '../assets/urun/sabun.webp';
+import { rutin, rutinNotlari, sabun } from '../data/icerik';
+import Ayakizi from './Ayakizi.astro';
+---
+<section class="section routine-section" id="rutin"><div class="container"><div class="section-heading" data-belir="mask"><h2>İki adımda bakım</h2><p>Temiz bir başlangıç, gün boyu ferah bir his.</p></div><div class="routine-layout"><div class="routine-sticky" data-routine-visual><Ayakizi /><div class="routine-products"><Image src={sprey} alt="Valerian ayak bakım spreyi" widths={[240,360,480]} sizes="(min-width: 900px) 22vw, 40vw" loading="lazy" /><Image src={jel} alt="Valerian ayak bakım jeli" widths={[240,360,480]} sizes="(min-width: 900px) 22vw, 40vw" loading="lazy" /></div></div><ol class="routine-steps">{rutin.map((step,index) => <li data-routine-step data-product={step.urun ?? ''} data-belir="up"><span class="step-number">{String(index+1).padStart(2,'0')}</span><div><h3>{step.baslik}</h3><p>{step.metin}</p></div></li>)}</ol></div><div class="notes-grid">{rutinNotlari.map((item) => <article data-belir="up"><h3>{item.baslik}</h3><p>{item.metin}</p></article>)}</div><div class="soap-card" data-belir="scale"><Image src={sabunImage} alt={sabun.ad} widths={[180,260,360]} sizes="(min-width: 700px) 180px, 30vw" loading="lazy" /><div><h3>{sabun.ad}</h3><p>{sabun.metin}</p></div></div></div></section>

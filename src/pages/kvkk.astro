@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title={`KVKK | ${site.marka}`} description={`${site.marka} kişisel verilerin korunmasına ilişkin taslak bilgilendirme.`} noindex><div class="container section plain-page"><h1>KVKK</h1><p class="notice">Taslak metin, hukukçu onayı bekliyor.</p><p>Bu sayfa kişisel verilerin işlenmesine ilişkin bilgilendirme için hazırlanmıştır. Veri sorumlusu, işleme amaçları, hukuki sebepler, saklama süreleri ve başvuru yöntemleri yayımdan önce tamamlanacaktır.</p><p>İletişim: <a href={`mailto:${site.eposta.deger}`}>{site.eposta.deger}</a></p></div></Base>

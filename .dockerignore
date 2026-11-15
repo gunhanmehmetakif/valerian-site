@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+.git
+video-tanitim
+docs
+*.mp4
+*.pdf
+/*.png
+/*.webp
+.env
+.env.*

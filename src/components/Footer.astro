@@ -1,0 +1,8 @@
+﻿---
+import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import logoBeyaz from '../assets/logo/logo-beyaz.png';
+import Ayakizi from './Ayakizi.astro';
+const links = [['Ürünler','/urunler/'],['Kullanım rehberi','/kullanim-rehberi/'],['Videolar','/videolar/'],['Yorumlar','/yorumlar/'],['SSS','/sss/'],['Nereden alınır','/nereden-alinir/'],['Hakkımızda','/hakkimizda/'],['İletişim','/iletisim/']];
+---
+<footer class="site-footer"><div class="footer-foot"><Ayakizi /></div><div class="container footer-inner"><div class="footer-top"><div><a class="footer-logo" href="/" aria-label="Valerian ana sayfa"><Image src={logoBeyaz} alt="Valerian" width={260} height={122} widths={[260,520]} sizes="260px" /></a><p>Bir {site.sahip} markasıdır.</p><p>{site.aciklama}</p></div><div class="footer-columns"><nav aria-label="Sayfalar">{links.map(([label,href]) => <a href={href}>{label}</a>)}</nav><nav aria-label="Sosyal medya"><a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp · {site.whatsappGorunen}</a>{site.sosyal.map((item) => <a href={item.url} target="_blank" rel="noopener">{item.ad}</a>)}</nav></div></div><div class="footer-bottom"><span>{site.resmiUnvan.deger} · {site.adres.deger} · <a href={`mailto:${site.eposta.deger}`}>{site.eposta.deger}</a></span><span><a href="/kvkk/">KVKK</a> <a href="/cerez-politikasi/">Çerez politikası</a></span></div></div></footer>

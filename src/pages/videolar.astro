@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Video from '../components/Video.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { site } from '../data/site';
+import { videolar } from '../data/icerik';
+const absolute = (path: string) => new URL(path, Astro.site ?? site.url).href;
+const data = videolar.map((video)=>({'@context':'https://schema.org','@type':'VideoObject',name:video.baslik,description:video.aciklama,thumbnailUrl:absolute(video.kapak),uploadDate:video.yuklemeTarihi,contentUrl:absolute(video.dosya),duration:video.sure}));
+---
+<Base title={`Videolar | ${site.marka}`} description="Valerian ayak bakım spreyi ve jelini videolarda görün; ürünleri, uygulama biçimlerini ve spor sonrası pratik bakım anlarını yakından inceleyin."><JsonLd slot="head" data={data} /><PageHero eyebrow="İzleyin" title="Videolar" text="Ürünleri ve bakım rutinini yakından görün." /><section class="section container"><div class="video-grid">{videolar.map((video)=><Video video={video} />)}</div></section></Base>

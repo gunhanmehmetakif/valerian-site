@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+# raw source media (kept locally, optimized copies live in public/ and src/assets/)
+/*.mp4
+/*.pdf
+# separate video project and raw source images
+/video-tanitim/
+/*.png
+/*.webp

@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title={`Çerez politikası | ${site.marka}`} description={`${site.marka} çerez kullanımına ilişkin taslak bilgilendirme.`} noindex><div class="container section plain-page"><h1>Çerez politikası</h1><p class="notice">Taslak metin, hukukçu onayı bekliyor.</p><p>Bu sayfa çerez türleri, kullanım amaçları ve tercih yönetimi hakkında bilgi vermek için hazırlanmıştır. Kullanılan çerezlerin listesi ve saklama süreleri yayımdan önce doğrulanacaktır.</p><p>İletişim: <a href={`mailto:${site.eposta.deger}`}>{site.eposta.deger}</a></p></div></Base>

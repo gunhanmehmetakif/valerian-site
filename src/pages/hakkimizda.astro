@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import { rakamlar } from '../data/icerik';
+---
+<Base title={`Hakkımızda | ${site.marka}`} description="Valerian ayak bakım markasının 2001'de başlayan hikâyesini, kurucusu Kemal Günhan'ı ve bugünkü üretim ile paketleme yolculuğunu tanıyın."><PageHero eyebrow="Hikâyemiz" title="Hakkımızda" text={site.aciklama} /><section class="section container story-layout"><div><h2>{site.marka}’ın hikâyesi</h2>{site.hakkinda.map((p)=><p class="lead">{p}</p>)}</div><div class="story-numbers">{rakamlar.map((item)=><div><strong>{item.deger} {item.birim}</strong><span>{item.aciklama}</span></div>)}</div></section></Base>

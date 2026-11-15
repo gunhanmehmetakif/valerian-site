@@ -1,0 +1,6 @@
+﻿---
+import Ayakizi from './Ayakizi.astro';
+interface Props { eyebrow: string; title: string; text?: string }
+const { eyebrow, title, text } = Astro.props;
+---
+<section class="page-hero"><div class="container"><div><h1>{title}</h1>{text && <p class="lead">{text}</p>}</div><Ayakizi /></div></section>
