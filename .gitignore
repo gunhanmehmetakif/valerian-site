@@ -10,3 +10,11 @@ dist/
 /video-tanitim/
 /*.png
 /*.webp
+
+# local preview logs
+preview.log
+
+# design work files and reference sites (local only)
+/tasarim/
+/örn/
+/.impeccable/

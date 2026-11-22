@@ -1,28 +1,68 @@
 ﻿---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Ayakizi from '../components/Ayakizi.astro';
-import UrunGorsel from '../components/UrunGorsel.astro';
-import UrunKart from '../components/UrunKart.astro';
-import Rutin from '../components/Rutin.astro';
 import Video from '../components/Video.astro';
-import Yorumlar from '../components/Yorumlar.astro';
 import SSS from '../components/SSS.astro';
+import KanalDugmeleri from '../components/KanalDugmeleri.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { site, urunler } from '../data/site';
-import { videolar, rakamlar, icerikler, sss } from '../data/icerik';
+import { videolar, rutin, sss, yorumlar, yorumKaynak } from '../data/icerik';
+import sprey from '../assets/sahne/sprey-sise.webp';
+import jel from '../assets/sahne/jel-tup.webp';
+import spreyKutu from '../assets/sahne/sprey-kutu.webp';
+import jelKutu from '../assets/sahne/jel-kutu.webp';
+import aloe from '../assets/sahne/aloe.webp';
+import petek from '../assets/sahne/petek.webp';
+import nane from '../assets/sahne/nane.webp';
+import nane2 from '../assets/sahne/nane-2.webp';
+import limon from '../assets/sahne/limon.webp';
+import portakal from '../assets/sahne/portakal.webp';
+import damla from '../assets/sahne/damla.webp';
+import damla2 from '../assets/sahne/damla-2.webp';
+import damla3 from '../assets/sahne/damla-3.webp';
 const absolute = (path: string) => new URL(path, Astro.site ?? site.url).href;
 const structured = [{ '@context':'https://schema.org','@type':'Organization',name:site.marka,url:site.url,sameAs:site.sosyal.map((item)=>item.url),parentOrganization:{'@type':'Organization',name:site.sahip} },{'@context':'https://schema.org','@type':'WebSite',name:site.marka,url:site.url},...videolar.map((video)=>({'@context':'https://schema.org','@type':'VideoObject',name:video.baslik,description:video.aciklama,thumbnailUrl:absolute(video.kapak),uploadDate:video.yuklemeTarihi,contentUrl:absolute(video.dosya),duration:video.sure}))];
-const summaryQuestions = sss.flatMap((group) => group.sorular.slice(0,2));
+const featured = [
+  { image: aloe, data: urunler[0].icerik[1] },
+  { image: petek, data: urunler[0].icerik[0] },
+  { image: nane, data: urunler[0].icerik[4] },
+  { image: limon, data: urunler[0].icerik[5] },
+  { image: portakal, data: urunler[0].icerik[6] },
+];
+const other = [urunler[0].icerik[2], urunler[0].icerik[3], urunler[1].icerik[3]];
+const safeReviews = [yorumlar[4], yorumlar[5], yorumlar[6], yorumlar[8]];
+const questions = sss[0].sorular.slice(0, 2).concat(sss[1].sorular.slice(0, 2));
+const productImages = [sprey, jel];
+const boxImages = [spreyKutu, jelKutu];
 ---
-<Base title={`${site.marka} | Günlük ayak bakımı`} description={site.aciklama} tema="notr"><JsonLd slot="head" data={structured} />
-<section class="home-hero"><div class="container hero-grid"><div class="hero-copy"><h1>{site.slogan.split(' ').map((word,index) => <span class="hero-line" style={`--i:${index}`}><span>{word}</span></span>)}</h1><p class="hero-description">{site.aciklama}</p><div class="hero-actions"><a class="button button-white" href="#urunler">Ürünleri keşfet</a><a class="button button-ghost" href="/kullanim-rehberi/">Nasıl kullanılır</a></div></div><div class="hero-art"><Ayakizi /><div class="hero-bottles">{urunler.slice(0,2).map((urun) => <div class:list={['hero-bottle',urun.tema]} data-parallax><UrunGorsel urun={urun} eager /></div>)}</div></div></div></section>
-<section class="numbers-strip"><div class="container numbers-inner"><p>Sprey ve jel: aynı bakım rutininin iki adımı.</p><div class="numbers-list">{rakamlar.map((item) => <div data-belir="up"><strong><span data-count={item.deger}>{item.deger}</span> {item.birim}</strong><span>{item.aciklama}</span></div>)}</div></div></section>
-<section class="section container" id="urunler"><div class="section-heading" data-belir="mask"><h2>Sprey, jel ve ikisi bir arada.</h2><p>Sprey gün içinde, jel akşam; set ikisini birleştirir.</p></div><div class="product-grid">{urunler.map((urun) => <UrunKart urun={urun} />)}</div><a class="section-link" href="/urunler/">Tüm ürünler</a></section>
-<Rutin />
-<div class="marquee" aria-hidden="true"><div class="marquee-track">{[...icerikler,...icerikler].map((item) => <span>{item.ad}<Ayakizi /></span>)}</div></div>
-<section class="section container" id="icerikler"><div class="section-heading" data-belir="mask"><h2>Formülde 12 bitkisel içerik var.</h2><p>Her birinin formüldeki rolü aşağıda.</p></div><div class="ingredient-grid">{icerikler.slice(0,6).map((item) => <article data-belir="up"><Ayakizi /><h3>{item.ad}</h3><p>{item.not}</p></article>)}</div>{icerikler.length>6 && <details class="more-ingredients"><summary class="button button-dark">Tümünü göster</summary><div class="ingredient-grid">{icerikler.slice(6).map((item) => <article><Ayakizi /><h3>{item.ad}</h3><p>{item.not}</p></article>)}</div></details>}</section>
-<section class="section video-section"><div class="container"><div class="section-heading" data-belir="mask"><h2>Videolarla Valerian</h2></div><div class="video-rail">{videolar.map((video) => <Video video={video} />)}</div><a class="section-link" href="/videolar/">Tüm videolar</a></div></section>
-<section class="section review-section"><div class="container"><div class="section-heading" data-belir="mask"><h2>Kullananlar ne diyor</h2></div><Yorumlar featured limit={6} /><a class="section-link" href="/yorumlar/">Tüm yorumlar</a></div></section>
-<section class="section container"><div class="section-heading" data-belir="mask"><h2>Sık sorulan sorular.</h2></div><SSS sorular={summaryQuestions} /><a class="section-link" href="/sss/">Tüm sorular</a></section>
-<section class="section container"><div class="buy-panel"><div><h2>Valerian’ı nereden alırım?</h2></div><div><p>Trendyol, Hepsiburada ve dagcidogal.com’da satışta.</p><a class="button button-white" href="/nereden-alinir/">Nereden alınır</a></div></div></section>
+<Base title={`${site.marka} | Günlük ayak bakımı`} description={site.aciklama} tema="notr" home>
+  <JsonLd slot="head" data={structured} />
+  <section class="home-hero" id="baslangic" aria-labelledby="home-title">
+    <div class="home-hero-copy"><p class="home-kicker">Dağcı Doğal’dan günlük ayak bakımı</p><h1 id="home-title">{site.slogan}</h1></div>
+    <div class="home-stage" data-home-stage><div class="home-halo" aria-hidden="true"></div><span class="home-word" aria-hidden="true">Valerian</span>
+      <div class="home-float home-float-aloe" data-depth="1"><Image src={aloe} alt="" widths={[120,240,360]} sizes="(max-width: 700px) 80px, 180px" loading="lazy" /></div>
+      <div class="home-float home-float-honey" data-depth="2"><Image src={petek} alt="" widths={[120,240,360]} sizes="(max-width: 700px) 80px, 170px" loading="lazy" /></div>
+      <div class="home-float home-float-mint" data-depth="3"><Image src={nane} alt="" widths={[120,240,360]} sizes="(max-width: 700px) 80px, 170px" loading="lazy" /></div>
+      <div class="home-float home-float-mint2 home-extra" data-depth="2"><Image src={nane2} alt="" widths={[120,240,360]} sizes="140px" loading="lazy" /></div>
+      <div class="home-float home-float-lemon" data-depth="1"><Image src={limon} alt="" widths={[120,240,360]} sizes="(max-width: 700px) 80px, 160px" loading="lazy" /></div>
+      <div class="home-float home-float-orange home-extra" data-depth="3"><Image src={portakal} alt="" widths={[120,240,360]} sizes="140px" loading="lazy" /></div>
+      <div class="home-float home-float-drop home-extra" data-depth="2"><Image src={damla} alt="" widths={[80,160,240]} sizes="90px" loading="lazy" /></div>
+      <div class="home-float home-float-drop2 home-extra" data-depth="1"><Image src={damla2} alt="" widths={[80,160,240]} sizes="70px" loading="lazy" /></div>
+      <div class="home-float home-float-drop3 home-extra" data-depth="3"><Image src={damla3} alt="" widths={[80,160,240]} sizes="60px" loading="lazy" /></div>
+      <div class="home-hero-products">
+        {urunler.slice(0, 2).map((urun, i) => <figure class:list={['home-hero-product', urun.tema]}><a class="home-hero-art" href={`/${urun.slug}/`}><Image src={productImages[i]} alt={urun.kisaAd} widths={[320,480,640,800]} sizes="(max-width: 700px) 45vw, 360px" loading="eager" fetchpriority={i === 0 ? 'high' : undefined} /></a><figcaption class="home-hero-note" aria-hidden="true"><span class="home-hand">{urun.elYazisi}</span></figcaption></figure>)}
+      </div>
+    </div>
+    <div class="home-hero-strip container"><p class="home-hero-sub">Gündüz sprey, akşam jel: iki adımlı günlük ayak bakımı.</p><div class="home-actions"><a class="home-button" href="#urunler">Ürünleri keşfet ↗</a><a class="home-button home-button-outline" href="/kullanim-rehberi/">Nasıl kullanılır</a></div></div>
+  </section>
+  <section class="home-routine" id="rutin" aria-labelledby="routine-title"><div class="home-routine-night" aria-hidden="true"></div><div class="home-routine-inner container"><div class="home-routine-copy"><div class="home-routine-head"><p class="home-kicker">Günlük rutin</p><h2 id="routine-title">Gündüz sprey,<br /><em>akşam jel.</em></h2></div><div class="home-routine-steps">{rutin.map((step, i) => <article class="home-routine-step" data-routine-step><span>0{i+1} / 0{rutin.length}</span><h3>{step.baslik}</h3><p>{step.metin}</p></article>)}</div><div class="home-routine-progress" aria-hidden="true">{rutin.map(() => <i class="home-routine-dot"></i>)}</div></div><div class="home-routine-visual" aria-hidden="true"><div class="home-routine-glow"></div><Image class="home-routine-spray" src={sprey} alt="" widths={[320,480,640,800]} sizes="(max-width: 900px) 40vw, 420px" loading="lazy" /><Image class="home-routine-gel" src={jel} alt="" widths={[320,480,640,800]} sizes="(max-width: 900px) 40vw, 420px" loading="lazy" /></div><div class="home-routine-mobile">{urunler.slice(0,2).map((urun, i) => <article class:list={['home-routine-card', urun.tema]}><div><span class="home-kicker">{i === 0 ? 'Gündüz' : 'Akşam'}</span><h3>{urun.kisaAd}</h3><p>{urun.ozet}</p><a href={`/${urun.slug}/`}>Ürünü incele ↗</a></div><Image src={productImages[i]} alt={urun.ad} widths={[240,360,480]} sizes="40vw" loading="lazy" /></article>)}</div></div></section>
+  <section class="home-ingredients" id="icerikler" aria-labelledby="ingredients-title"><div class="container home-ingredients-inner"><div class="home-section-intro home-ingredients-head"><p class="home-kicker">Formüle yakından bakın</p><h2 id="ingredients-title">Neyin içinde <em>ne var.</em></h2></div><div class="home-ingredient-stage"><Image class="home-ingredient-bottle" src={sprey} alt="Valerian Ayak Bakım Spreyi" widths={[320,480,640]} sizes="(max-width: 900px) 50vw, 360px" loading="lazy" /><div class="home-ingredient-items">{featured.map((item, i) => <article class="home-ingredient-item" data-ingredient><Image src={item.image} alt="" widths={[120,240,360]} sizes="(max-width: 900px) 32vw, 150px" loading="lazy" /><div><span>0{i+1}</span><h3>{item.data.ad}</h3><p>{item.data.not}</p></div></article>)}</div></div><div class="home-other-ingredients"><span>Formülde ayrıca</span>{other.map((item) => <span>{item.ad}</span>)}</div></div></section>
+  <section class="home-products container" id="urunler"><div class="home-section-intro"><p class="home-kicker">Ürünleri keşfedin</p><h2>Ritminize uygun <em>bakım.</em></h2></div><div class="home-product-grid">{urunler.map((urun, i) => <article class:list={['home-product-card', urun.tema]}><div class="home-product-art">{i < 2 ? <><Image class="home-product-box" src={boxImages[i]} alt="" widths={[240,360,480]} sizes="(max-width: 700px) 55vw, 260px" loading="lazy" /><Image class="home-product-front" src={productImages[i]} alt={urun.ad} widths={[320,480,640]} sizes="(max-width: 700px) 55vw, 300px" loading="lazy" /></> : <><Image class="home-product-set-spray" src={sprey} alt="Valerian sprey" widths={[240,360,480]} sizes="(max-width: 700px) 42vw, 210px" loading="lazy" /><Image class="home-product-set-gel" src={jel} alt="Valerian jel" widths={[240,360,480]} sizes="(max-width: 700px) 42vw, 210px" loading="lazy" /></>}</div><div class="home-product-copy"><span class="home-product-hand">{urun.elYazisi}</span><span class="home-product-number">0{i+1} / 03</span><h3>{urun.kisaAd}</h3><p>{urun.ozet}</p><div class="home-product-links"><a href={`/${urun.slug}/`}>İncele ↗</a><a href={urun.kanallar[0].url} target="_blank" rel="noopener sponsored" aria-label={`${urun.kisaAd} satın al, yeni sekme`}>Satın al ↗</a></div></div></article>)}</div></section>
+  <section class="home-reviews"><div class="container"><div class="home-section-intro"><p class="home-kicker">Gerçek yorumlar</p><h2>Kullananların <em>sözleri.</em></h2></div><div class="home-review-rail" data-drag-rail>{safeReviews.map((item) => <blockquote class="home-review"><span class="home-quote" aria-hidden="true">“</span><p>{item.metin}</p><footer><strong>{item.ad}</strong><span>{item.tarih} · {item.kaynak}</span></footer></blockquote>)}</div><p class="home-review-source">Yorumlar Trendyol’daki müşteri değerlendirmelerinden alınmıştır. <a href={yorumKaynak.url} target="_blank" rel="noopener">Kaynağı gör ↗</a></p></div></section>
+  <section class="home-videos container"><div class="home-section-intro"><p class="home-kicker">İzleyin</p><h2>Valerian <em>harekette.</em></h2></div><div class="home-video-grid">{videolar.map((video) => <Video video={video} />)}</div><a class="home-more" href="/videolar/">Tüm videolar ↗</a></section>
+  <section class="home-faq container"><div class="home-section-intro"><p class="home-kicker">Merak edilenler</p><h2>Sık sorulan <em>sorular.</em></h2></div><SSS sorular={questions} /><a class="home-more" href="/sss/">Tüm sorular ↗</a></section>
+  <section class="home-cta"><div class="container"><p class="home-kicker">Bir sonraki adım</p><h2>Valerian’ı <em>nereden alırım?</em></h2><p>Ürünlerimize satış kanallarımızdan ulaşabilirsiniz.</p><KanalDugmeleri urun={urunler[2]} /><a class="home-more" href="/nereden-alinir/">Tüm satış kanalları ↗</a></div></section>
+  <div class="home-mobile-buy" data-home-buy><span>Valerian ürünleri</span><a href="/nereden-alinir/">Nereden alınır ↗</a></div>
+  <script>import '../scripts/anasayfa.ts';</script>
 </Base>
+

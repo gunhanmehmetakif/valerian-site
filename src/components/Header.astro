@@ -1,7 +1,6 @@
 ﻿---
-import { site } from '../data/site';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo/logo.png';
 const links = [['Ürünler','/urunler/'],['Kullanım rehberi','/kullanim-rehberi/'],['Videolar','/videolar/'],['Yorumlar','/yorumlar/'],['SSS','/sss/']];
 ---
-<header class="site-header" data-header><div class="container header-inner"><a class="logo" href="/" aria-label="Valerian ana sayfa"><Image src={logo} alt="Valerian" width={128} height={60} widths={[128,256,384]} sizes="128px" loading="eager" /></a><nav class="desktop-nav" aria-label="Ana menü">{links.map(([label,href]) => <a href={href}>{label}</a>)}</nav><a class="button button-dark header-buy" href="/nereden-alinir/">Nereden alınır</a><details class="mobile-nav"><summary>Menü</summary><nav aria-label="Mobil menü">{links.map(([label,href]) => <a href={href}>{label}</a>)}<a href="/nereden-alinir/">Nereden alınır</a></nav></details></div></header>
+<header class="site-header" data-header><div class="container header-inner"><a class="logo" href="/" aria-label="Valerian ana sayfa"><Image src={logo} alt="Valerian" width={128} height={60} widths={[128,256,384]} sizes="128px" loading="eager" /></a><nav class="desktop-nav" aria-label="Ana menü">{links.map(([label,href]) => <a href={href}>{label}</a>)}</nav><a class="button button-outline header-buy" href="/nereden-alinir/">Nereden alınır ↗</a><details class="mobile-nav"><summary><span class="menu-open">Menü</span><span class="menu-close">Kapat</span></summary><nav aria-label="Mobil menü">{links.map(([label,href]) => <a href={href}>{label}</a>)}<a href="/nereden-alinir/">Nereden alınır</a></nav></details></div></header>

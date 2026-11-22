@@ -1,38 +1,38 @@
-# DURUM (güncelleme: 2026-11-15)
+# DURUM (güncelleme: 2026-11-22)
 
 ## Ne
-Valerian (Dağcı Doğal markası) ayak bakım ürünleri için tanıtım sitesi. Satış sitede yok; ziyaretçi pazaryerlerine ve dagcidogal.com'a yönlendirilir. Astro 7 statik site.
+Valerian (Dağcı Doğal) ayak bakım ürünleri tanıtım sitesi. Satış yok, pazaryerlerine yönlendirme var. Astro 7 statik. Canlı: https://valeriankozmetik.com (Coolify `valerian-site`, `main` push → deploy). Canlıda hâlâ ESKİ tasarım var.
 
-## Şu an
-- İkinci tasarım turu bitti (GPT işçisi kodladı, ana oturum düzeltti): lacivert hero, renkli ürün kartları, kaydırmayla ilerleyen rutin bölümü, kayan içerik şeridi, video rayı, yorum duvarı, sayfa geçişleri.
-- 15 sayfa: ana sayfa, 3 ürün, ürünler, kullanım rehberi, videolar, yorumlar, SSS, nereden alınır, hakkımızda, iletişim, KVKK, çerez, 404.
-- İçerik iki dosyada: `src/data/site.ts` (site, ürünler), `src/data/icerik.ts` (videolar, yorumlar, SSS, içerikler, rutin). Listeye eklenen öğe sayfalarda kendiliğinden görünür.
-- Ürün rehberi PDF'i okundu: 10 gerçek Trendyol yorumu (adlar maskeli), 21 soru, 12 içerik, 6 adımlı rutin alındı. Yüksek çözünürlüklü ürün görselleri PDF'ten çıkarılıp arka planı temizlendi.
-- Kontrol edildi: build (15 sayfa); ana sayfa ve jel sayfası masaüstü 1440 + mobil 390 ekran görüntüsü; görünür metinde yasak kelime yok; JSON-LD'de Review/Offer yok; her sayfada tek H1.
-- Kontrol edilmedi: diğer sayfaların görünümü, gerçek telefon, animasyonların canlı akışı (yalnız bitmiş kare görüldü), Lighthouse, Rich Results testi.
-- Önizleme: `npx astro preview --port 4329`.
-- Yayın: Coolify projesi `valerian`, uygulama `valerian-site` (uuid ufmth4l9gq0lxx6ik3qxvfyv), canlı adres https://valeriankozmetik.com (www → ana adrese yönlenir). Repo: github.com/gunhanmehmetakif/valerian-site (private), `main`e push sonrası Coolify deploy. Dockerfile + nginx.conf kökte.
+## Şu an: baştan yeniden tasarım (2026-11-21 başladı)
+Kararlar PRD karar kaydında (2026-11-21, 2026-11-22). Örnek siteler `örn/` (Thornfield, Serene, the act, Tarragon, PanPan).
+- Yön: krem zemin, dev serif "Valerian" kelimesi, önünde havada ürün, çevresinde uçuşan içerikler (aloe, petek, nane, limon, portakal, damla). GSAP + ScrollTrigger; telefonda sade, hareket azaltma açıksa animasyon kapalı.
+- Yazı: Instrument Serif (başlık, latin-ext), Figtree (metin), Caveat (ambalaj el yazısı). Renk: krem #F4F0E8, lacivert #14283C, sprey yeşili #56A200, jel mavisi #34A6DD.
+- Görseller `src/assets/sahne/`: GPT'nin gerçek fotoğraf referansıyla ürettiği şişe, tüp ve iki kutu (saydam) + 9 içerik parçası. Üretim görevleri `tasarim/gorsel-gorevleri/`.
+- **Ana sayfa (commit'siz)**: `src/pages/index.astro`, `src/scripts/anasayfa.ts`, `global.css` (`.home-*`), Header/Footer/Base. Hero: iki ürün birlikte (seçici yok, satış linki yok, ürün görseli ürün sayfasına tıklanır), metin ve düğmeler sahnenin altında. Rutin ve İçerikler masaüstünde pinli ve ekrana tam sığıyor. Telefonda pin yok.
+- Doğrulama: build hatasız (15 sayfa). Agent'lar 1280/1440/1920/390/360'ta Playwright ekran görüntüsüyle kontrol etti. Kullanıcı hero ve rutini tarayıcıda gördü, beğendi, düzeltme istedi (yapıldı).
+- Diğer 14 sayfa eski tasarımda (yalnız header ve footer yeni).
+
+## Yarım kalan iş: "Bir günün hikâyesi" (Rutin bölümünün yerine)
+Kullanıcı kararı 2026-11-22 (son): video ve mekân arka planı İPTAL. Saydam kesik ayak fotoğrafları sitenin krem zemininde yürür (yandan, soldan sağa, ayak ortada); kaydırmaya bağlı kare değişimi + hafif animasyon (saat, duraklar, zemin kararır, yağmur, ayakkabı belirir, şikâyet balonları, gerçek sprey görseli, "Bugün kimse bir şey demedi.").
+- Deneme: `tasarim/hikaye-site/onizleme.html` (çalışıyor, ekran görüntüsüyle kontrol edildi, kullanıcı onayı bekliyor). Kareler `kareler/` (GPT, saydam PNG: y1-y4 yürüme, d1 ayakkabılı, d2 çoraplı, d3 çıplak, a1 ayakkabı çifti), `hazirla.py` hizalar → `kareler-hazir/*.webp`, `uret.py`+`calistir.sh` üretir.
+- Yürüme 4 kare, biraz kesik; akıcılık için 8 kare olabilir. Eski Flow planı (`tasarim/hikaye/`) kullanılmıyor.
 
 ## Sıradaki
-1. Kullanıcı geri bildirimi; kalan sayfaların görsel kontrolü.
-2. Örnek kalan veriler: resmî unvan, adres, e-posta (`site.ts`'te `ornek: true`).
-3. Logo dosyası gelince metin logonun yerine konacak.
-4. Rehber yazıları (Google için), sonra yayın: alan adı yönlendirmeleri, barındırma, Search Console.
-5. İngilizce sürüm (ikinci aşama).
+1. Kullanıcı `tasarim/hikaye-site/onizleme.html`'i onaylarsa: yürüme karelerini 8'e çıkar, gelistirici ile ana sayfanın Rutin bölümüne taşı.
+2. Onaydan sonra `gelistirici` (Claude): Rutin bölümünü hikâyeye çevir (masaüstünde pin, ekrana tam sığar; mobilde dikey sahneler).
+3. Telefonda İçerikler bölümü: yana kaydırmalı büyük kartlar. Ana sayfanın kalanını gözden geçir.
+4. Ana sayfa onayı → ürün sayfaları → kalan 11 sayfa.
+5. Lighthouse, gerçek telefon testi. Commit ve canlıya yayın yalnız kullanıcı onayıyla.
 
-## Kullanıcıdan beklenenler
-- Kutunun arkasındaki içerik listesi (INCI): `bilgi.txt` ile PDF farklı içerik sayıyor.
-- Telefon teyidi: PDF 0501 377 83 41 (sitede bu), önceki WhatsApp 0549 450 24 44.
-- Resmî unvan, adres, e-posta; logo (SVG/PNG); saydam arka planlı ürün görselleri; set görseli.
-- GMP belgesi, TİTCK bildirimi, üretici firma, marka tescil sahibi.
-- Yeni videolar ve yorumlar; jel ve set için Hepsiburada linkleri.
-- Kararlar: ana alan adı (`valeriankozmetik.com` önerildi), barındırma, `HOSGELDIN10` ve `dogadanevarsa.com` güncel mi.
+## Çalışma düzeni (bu proje)
+- Kod ve araştırma işçisi **Claude agent'ları** (kota.js'ye bakılmaz). Görsel üretimi GPT `gorselci` (`calistir.js --agent gorselci`).
+- Önizleme: `npm run build`, sonra `npx astro preview --port 4329`. Bu ortamda preview bazen çıktı vermeden kapanıyor; yedek: `node tasarim/serve.cjs` (dist'i 4329'da sunar).
+- Ekran görüntüsü: geçici klasörde `npm i playwright-core`; Chrome `C:/Program Files/Google/Chrome/Application/chrome.exe`; örnek `tasarim/shot.cjs`. Agent'lar görevi bitirmeden kendi ekran görüntülerine bakıp kontrol eder.
 
-## Bilinen sorunlar / riskler
-- PDF'in mantar, egzama, sedef, siğil, genital bölge, hayvan kullanımı bölümleri siteye alınmadı (kozmetikte ilaç iddiası riski; bkz. BULGULAR 4). Karar kullanıcıda.
-- 3 yorum sağlık sonucu anlattığı için alınmadı.
-- Pazaryeri ilan başlıklarında "mantar", "kaşıntı giderici" geçiyor.
-- Animasyon videosunda mikrop çağrışımlı sahneler ve "1 Haftada Hızlı Çözüm" yazısı; spor videosunda GMP yazısı.
-- Ürün görsellerinin kenarında hafif gölge izi (otomatik kesim).
-- Hareket betiği 3 KB (hedef 2 KB idi).
-- www yönlendirmesi 302 (Coolify); kalıcı 301 için Cloudflare yönlendirme kuralı düşünülebilir. Search Console henüz eklenmedi.
+## Kullanıcıdan beklenenler (eski, hâlâ açık)
+INCI listesi, telefon teyidi (0501 377 83 41 / 0549 450 24 44), resmî unvan ve adres, GMP/TİTCK belgeleri, jel ve set için Hepsiburada linkleri.
+
+## Bilinen sorunlar
+- Hero'daki dev "Valerian" kelimesi açık yeşil (#D3E1C0); kullanıcı koyusunu isterse etiket yerleşimi değişmeli.
+- Sprey şişesi görselinin yan küçük yazısı anlamsız harfler (GPT).
+- Videolarda GMP yazısı ve "1 Haftada" ifadesi (eski risk). www yönlendirmesi 302.
