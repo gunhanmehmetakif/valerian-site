@@ -1,20 +1,44 @@
-﻿const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+import { initMenu } from './menu';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let controller = new AbortController();
+let observers: IntersectionObserver[] = [];
+
+// Items inside a horizontally scrolling rail must not wait for a reveal.
+function inHorizontalRail(item: Element) {
+  for (let el = item.parentElement; el && el !== document.body; el = el.parentElement) {
+    const { overflowX } = getComputedStyle(el);
+    if ((overflowX === 'auto' || overflowX === 'scroll') && el.scrollWidth > el.clientWidth) return true;
+  }
+  return false;
+}
+
 function init() {
+  observers.forEach((observer) => observer.disconnect());
+  observers = [];
   document.documentElement.classList.toggle('js', !reduce.matches);
   const header = document.querySelector<HTMLElement>('[data-header]');
   const onScroll = () => header?.classList.toggle('is-compact', scrollY > 20);
   onScroll();
   addEventListener('scroll', onScroll, { passive: true, signal: controller.signal });
   if (reduce.matches) return;
-  const reveal = new IntersectionObserver((entries, observer) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) return;
-      target.classList.add('is-visible');
-      observer.unobserve(target);
-    });
-  }, { threshold: .12 });
+  const reveal = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add('is-visible');
+        observer.unobserve(target);
+      });
+    },
+    { threshold: 0.12 },
+  );
+  observers.push(reveal);
   document.querySelectorAll('[data-belir]').forEach((item, index) => {
-    (item as HTMLElement).style.transitionDelay = `${index % 4 * 70}ms`;
+    if (inHorizontalRail(item)) {
+      item.classList.add('is-visible');
+      return;
+    }
+    (item as HTMLElement).style.transitionDelay = `${(index % 4) * 70}ms`;
     reveal.observe(item);
   });
   const counters = new IntersectionObserver((entries, observer) => {
@@ -31,33 +55,29 @@ function init() {
       observer.unobserve(target);
     });
   });
+  observers.push(counters);
   document.querySelectorAll('[data-count]').forEach((item) => counters.observe(item));
   const visual = document.querySelector<HTMLElement>('[data-routine-visual]');
   const steps = document.querySelectorAll<HTMLElement>('[data-routine-step]');
   if (visual && steps.length) {
-    const routineObserver = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        steps.forEach((step) => step.classList.toggle('is-active', step === target));
-        const product = (target as HTMLElement).dataset.product;
-        if (product) visual.dataset.active = product;
-      });
-    }, { rootMargin: '-30% 0px -45% 0px' });
+    const routineObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          steps.forEach((step) => step.classList.toggle('is-active', step === target));
+          const product = (target as HTMLElement).dataset.product;
+          if (product) visual.dataset.active = product;
+        });
+      },
+      { rootMargin: '-30% 0px -45% 0px' },
+    );
+    observers.push(routineObserver);
     steps.forEach((item) => routineObserver.observe(item));
   }
-  if (matchMedia('(hover: hover)').matches) {
-    const art = document.querySelector<HTMLElement>('.hero-art');
-    art?.addEventListener('pointermove', (event) => {
-      const box = art.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width - .5;
-      const y = (event.clientY - box.top) / box.height - .5;
-      art.querySelectorAll<HTMLElement>('[data-parallax]').forEach((item, index) => {
-        item.style.translate = `${x * (index ? -12 : 12)}px ${y * (index ? -12 : 12)}px`;
-      });
-    }, { signal: controller.signal });
-    art?.addEventListener('pointerleave', () => art.querySelectorAll<HTMLElement>('[data-parallax]').forEach((item) => item.style.translate = ''), { signal: controller.signal });
-  }
 }
-let controller = new AbortController();
-document.addEventListener('astro:page-load', () => { controller.abort(); controller = new AbortController(); init(); });
-if (document.readyState !== 'loading') init();
+document.addEventListener('astro:page-load', () => {
+  controller.abort();
+  controller = new AbortController();
+  init();
+  initMenu();
+});

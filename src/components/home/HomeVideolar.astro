@@ -1,0 +1,58 @@
+---
+import Video from '../ui/Video.astro';
+import { videolar } from '../../data/icerik';
+---
+
+<section class="home-videos container">
+  <div class="home-section-intro">
+    <p class="home-kicker">İzleyin</p>
+    <h2>
+      Valerian <em>harekette.</em>
+    </h2>
+  </div>
+  <div class="home-video-grid">
+    {videolar.map((video) => (
+      <Video video={video} />
+    ))}
+  </div>
+  <a class="home-more" href="/videolar/">
+    Tüm videolar ↗
+  </a>
+</section>
+
+<style>
+  .home-videos {
+    padding-block: clamp(72px, 10vw, 112px);
+  }
+
+  /* Videos */
+  .home-video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .home-video-grid :global(.video-block.dikey) {
+    max-width: 360px;
+    justify-self: center;
+  }
+
+  .home-video-grid :global(.video-frame) {
+    border-radius: var(--radius);
+  }
+
+  .home-video-grid :global(figcaption strong) {
+    color: var(--ink);
+  }
+
+  @media (max-width: 700px) {
+    .home-video-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .home-video-grid :global(.video-block.dikey) {
+      max-width: 260px;
+    }
+  }
+</style>

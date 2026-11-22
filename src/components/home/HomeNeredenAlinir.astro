@@ -1,0 +1,51 @@
+---
+import KanalDugmeleri from '../ui/KanalDugmeleri.astro';
+import { urunler } from '../../data/site';
+---
+
+<section class="home-cta">
+  <div class="container">
+    <p class="home-kicker">Bir sonraki adım</p>
+    <h2>
+      Valerian’ı <em>nereden alırım?</em>
+    </h2>
+    <p>Ürünlerimize satış kanallarımızdan ulaşabilirsiniz.</p>
+    <KanalDugmeleri urun={urunler[2]} />
+    <a class="home-more" href="/nereden-alinir/">
+      Tüm satış kanalları ↗
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Where to buy */
+  .home-cta {
+    padding-block: clamp(72px, 10vw, 112px);
+    background: #e7ecdd;
+    text-align: center;
+  }
+
+  .home-cta .container {
+    display: grid;
+    justify-items: center;
+  }
+
+  .home-cta h2 {
+    max-width: 800px;
+    margin: 16px auto;
+  }
+
+  .home-cta > div > p:nth-of-type(2) {
+    color: var(--muted);
+    margin: 0 auto 26px;
+  }
+
+  .home-cta :global(.channels) {
+    justify-content: center;
+  }
+
+  .home-cta :global(.channel) {
+    background: var(--surface);
+    border-radius: 999px;
+  }
+</style>

@@ -1,6 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import PageHero from '../components/legacy/PageHero.astro';
 import { site } from '../data/site';
 ---
-<Base title={`İletişim | ${site.marka}`} description="Valerian ayak bakım ürünleriyle ilgili sorularınız için WhatsApp hattımıza yazın; e-posta adresimize ve sosyal medya hesaplarımıza ulaşın."><PageHero eyebrow="Bize ulaşın" title="İletişim" text="Sorularınız için bize yazabilirsiniz." /><div class="container section plain-page"><h2>İletişim bilgileri</h2><p>{site.resmiUnvan.deger}</p><p>{site.adres.deger}</p><p><a href={`mailto:${site.eposta.deger}`}>{site.eposta.deger}</a></p><p><a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp · {site.whatsappGorunen}</a></p><h2>Sosyal medya</h2><ul>{site.sosyal.map((item)=><li><a href={item.url} target="_blank" rel="noopener">{item.ad}</a></li>)}</ul></div></Base>
+
+<Base
+  title={`İletişim | ${site.marka}`}
+  description="Valerian ayak bakım ürünleriyle ilgili sorularınız için WhatsApp hattımıza yazın; e-posta adresimize ve sosyal medya hesaplarımıza ulaşın."
+>
+  <PageHero eyebrow="Bize ulaşın" title="İletişim" text="Sorularınız için bize yazabilirsiniz." />
+  <div class="container section plain-page">
+    <h2>İletişim bilgileri</h2>
+    <p>{site.resmiUnvan.deger}</p>
+    <p>{site.adres.deger}</p>
+    <p>
+      <a href={`mailto:${site.eposta.deger}`}>{site.eposta.deger}</a>
+    </p>
+    <p>
+      <a href={site.whatsapp} target="_blank" rel="noopener">
+        WhatsApp · {site.whatsappGorunen}
+      </a>
+    </p>
+    <h2>Sosyal medya</h2>
+    <ul>
+      {site.sosyal.map((item) => (
+        <li>
+          <a href={item.url} target="_blank" rel="noopener">
+            {item.ad}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

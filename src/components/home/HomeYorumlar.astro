@@ -1,0 +1,108 @@
+---
+import { yorumlar, yorumKaynak } from '../../data/icerik';
+const safeReviews = [yorumlar[4], yorumlar[5], yorumlar[6], yorumlar[8]];
+---
+
+<section class="home-reviews">
+  <div class="container">
+    <div class="home-section-intro">
+      <p class="home-kicker">Gerçek yorumlar</p>
+      <h2>
+        Kullananların <em>sözleri.</em>
+      </h2>
+    </div>
+    <div class="home-review-rail" data-drag-rail>
+      {safeReviews.map((item) => (
+        <blockquote class="home-review">
+          <span class="home-quote" aria-hidden="true">
+            “
+          </span>
+          <p>{item.metin}</p>
+          <footer>
+            <strong>{item.ad}</strong>
+            <span>
+              {item.tarih} · {item.kaynak}
+            </span>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+    <p class="home-review-source">
+      Yorumlar Trendyol’daki müşteri değerlendirmelerinden alınmıştır.{' '}
+      <a href={yorumKaynak.url} target="_blank" rel="noopener">
+        Kaynağı gör ↗
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Reviews */
+  .home-reviews {
+    padding-block: clamp(72px, 10vw, 112px);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .home-reviews .home-section-intro em {
+    color: #d7e9c4;
+  }
+
+  .home-review-rail {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    cursor: grab;
+    user-select: none;
+    padding-bottom: 18px;
+    scrollbar-color: #9bacb8 transparent;
+  }
+
+  .home-review-rail:active {
+    cursor: grabbing;
+  }
+
+  .home-review {
+    flex: 0 0 min(440px, 85vw);
+    min-height: 340px;
+    scroll-snap-align: start;
+    background: #22394e;
+    border: 1px solid #596c7e;
+    border-radius: var(--radius);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-quote {
+    font: 5rem / 0.7 var(--serif);
+  }
+
+  .home-review p {
+    font: 1.65rem / 1.25 var(--serif);
+    margin: 20px 0 auto;
+  }
+
+  .home-review footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid #596c7e;
+    margin-top: 28px;
+    padding-top: 18px;
+    font-size: 0.75rem;
+  }
+
+  .home-review-source {
+    font-size: 0.75rem;
+    margin-top: 22px;
+  }
+
+  .home-review-source a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: white;
+  }
+</style>

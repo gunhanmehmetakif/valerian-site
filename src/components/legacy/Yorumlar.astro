@@ -1,0 +1,45 @@
+﻿---
+import { yorumlar, yorumKaynak } from '../../data/icerik';
+interface Props {
+  limit?: number;
+  featured?: boolean;
+}
+const { limit, featured = false } = Astro.props;
+const first = featured ? yorumlar.find((item) => item.one) : undefined;
+const liste = (featured ? yorumlar.filter((item) => item !== first) : yorumlar).slice(0, limit);
+---
+
+<div class="reviews">
+  {first && (
+    <blockquote class="review-feature" data-belir="mask">
+      <p class="stars" aria-label={`5 üzerinden ${first.puan}`}>
+        {'★'.repeat(first.puan)}
+      </p>
+      <p>“{first.metin}”</p>
+      <footer>
+        {first.ad} · {first.tarih} · {first.kaynak}
+      </footer>
+    </blockquote>
+  )}
+  <div class="review-list">
+    {liste.map((item) => (
+      <blockquote data-belir="up">
+        <p class="stars" aria-label={`5 üzerinden ${item.puan}`}>
+          {'★'.repeat(item.puan)}
+        </p>
+        <p>“{item.metin}”</p>
+        <footer>
+          {item.ad} · {item.tarih}
+          <br />
+          {item.kaynak}
+        </footer>
+      </blockquote>
+    ))}
+  </div>
+  <p class="review-source">
+    Yorumlar Trendyol’daki müşteri değerlendirmelerinden alınmıştır.{' '}
+    <a href={yorumKaynak.url} target="_blank" rel="noopener">
+      Kaynağı gör
+    </a>
+  </p>
+</div>

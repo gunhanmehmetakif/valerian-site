@@ -1,8 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Rutin from '../components/Rutin.astro';
-import UrunGorsel from '../components/UrunGorsel.astro';
+import PageHero from '../components/legacy/PageHero.astro';
+import Rutin from '../components/legacy/Rutin.astro';
+import UrunGorsel from '../components/legacy/UrunGorsel.astro';
 import { site, urunler } from '../data/site';
 ---
-<Base title={`Kullanım rehberi | ${site.marka}`} description="Valerian sprey ve jelin temiz, kuru ayaklara hangi sırayla uygulanacağını öğrenin; günlük ayak bakım rutininizi adım adım planlayın."><PageHero eyebrow="Günlük rutin" title="Valerian nasıl kullanılır" text={site.aciklama} /><Rutin /><section class="section container"><div class="section-heading"><h2>Kullanım adımları</h2></div>{urunler.map((urun)=><article class="guide-product" data-belir="up"><div class="guide-image"><UrunGorsel urun={urun} /></div><div><h3>{urun.kisaAd}</h3><p>{urun.ozet}</p><ol class="guide-list">{urun.kullanim.map((item)=><li>{item}</li>)}</ol><a class="text-link" href={`/${urun.slug}/`}>Ürünü incele</a></div></article>)}</section></Base>
+
+<Base
+  title={`Kullanım rehberi | ${site.marka}`}
+  description="Valerian sprey ve jelin temiz, kuru ayaklara hangi sırayla uygulanacağını öğrenin; günlük ayak bakım rutininizi adım adım planlayın."
+>
+  <PageHero eyebrow="Günlük rutin" title="Valerian nasıl kullanılır" text={site.aciklama} />
+  <Rutin />
+  <section class="section container">
+    <div class="section-heading">
+      <h2>Kullanım adımları</h2>
+    </div>
+    {urunler.map((urun) => (
+      <article class="guide-product" data-belir="up">
+        <div class="guide-image">
+          <UrunGorsel urun={urun} />
+        </div>
+        <div>
+          <h3>{urun.kisaAd}</h3>
+          <p>{urun.ozet}</p>
+          <ol class="guide-list">
+            {urun.kullanim.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ol>
+          <a class="text-link" href={`/${urun.slug}/`}>
+            Ürünü incele
+          </a>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>

@@ -1,11 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import SSS from '../components/SSS.astro';
-import JsonLd from '../components/JsonLd.astro';
+import PageHero from '../components/legacy/PageHero.astro';
+import SSS from '../components/ui/SSS.astro';
+import JsonLd from '../components/ui/JsonLd.astro';
 import { site } from '../data/site';
 import { sss } from '../data/icerik';
-const slug = (value: string) => value.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const data = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:sss.flatMap((group)=>group.sorular.map((item)=>({'@type':'Question',name:item.soru,acceptedAnswer:{'@type':'Answer',text:item.cevap}})))};
+const slug = (value: string) =>
+  value
+    .toLocaleLowerCase('tr')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: sss.flatMap((group) =>
+    group.sorular.map((item) => ({
+      '@type': 'Question',
+      name: item.soru,
+      acceptedAnswer: { '@type': 'Answer', text: item.cevap },
+    })),
+  ),
+};
 ---
-<Base title={`Sık sorulan sorular | ${site.marka}`} description="Valerian sprey ve jel hakkında merak edilenleri inceleyin; kullanım sırası, içerikler, güvenli kullanım ve sipariş sorularına yanıt bulun."><JsonLd slot="head" data={data} /><PageHero eyebrow="Merak ettikleriniz" title="Sık sorulan sorular" /><div class="container section"><nav class="category-links" aria-label="Soru kategorileri">{sss.map((group)=><a href={`#${slug(group.kategori)}`}>{group.kategori}</a>)}</nav>{sss.map((group)=><section class="faq-group" id={slug(group.kategori)}><h2>{group.kategori}</h2><SSS sorular={group.sorular} /></section>)}</div></Base>
+
+<Base
+  title={`Sık sorulan sorular | ${site.marka}`}
+  description="Valerian sprey ve jel hakkında merak edilenleri inceleyin; kullanım sırası, içerikler, güvenli kullanım ve sipariş sorularına yanıt bulun."
+>
+  <JsonLd slot="head" data={data} />
+  <PageHero eyebrow="Merak ettikleriniz" title="Sık sorulan sorular" />
+  <div class="container section">
+    <nav class="category-links" aria-label="Soru kategorileri">
+      {sss.map((group) => (
+        <a href={`#${slug(group.kategori)}`}>{group.kategori}</a>
+      ))}
+    </nav>
+    {sss.map((group) => (
+      <section class="faq-group" id={slug(group.kategori)}>
+        <h2>{group.kategori}</h2>
+        <SSS sorular={group.sorular} />
+      </section>
+    ))}
+  </div>
+</Base>

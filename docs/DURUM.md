@@ -1,16 +1,22 @@
 # DURUM (güncelleme: 2026-11-22)
 
 ## Ne
-Valerian (Dağcı Doğal) ayak bakım ürünleri tanıtım sitesi. Satış yok, pazaryerlerine yönlendirme var. Astro 7 statik. Canlı: https://valeriankozmetik.com (Coolify `valerian-site`, `main` push → deploy). Canlıda hâlâ ESKİ tasarım var.
+Valerian (Dağcı Doğal) ayak bakım ürünleri tanıtım sitesi. Satış yok, pazaryerlerine yönlendirme var. Astro 7 statik. Canlı: https://valeriankozmetik.com (Coolify `valerian-site`, `main` push → deploy). 2026-11-22 yeni ana sayfa canlıda (commit da9e32e); diğer 14 sayfa eski tasarımda. `tasarim/`, `örn/`, `.impeccable/` repoya girmez (.gitignore).
 
 ## Şu an: baştan yeniden tasarım (2026-11-21 başladı)
 Kararlar PRD karar kaydında (2026-11-21, 2026-11-22). Örnek siteler `örn/` (Thornfield, Serene, the act, Tarragon, PanPan).
 - Yön: krem zemin, dev serif "Valerian" kelimesi, önünde havada ürün, çevresinde uçuşan içerikler (aloe, petek, nane, limon, portakal, damla). GSAP + ScrollTrigger; telefonda sade, hareket azaltma açıksa animasyon kapalı.
 - Yazı: Instrument Serif (başlık, latin-ext), Figtree (metin), Caveat (ambalaj el yazısı). Renk: krem #F4F0E8, lacivert #14283C, sprey yeşili #56A200, jel mavisi #34A6DD.
 - Görseller `src/assets/sahne/`: GPT'nin gerçek fotoğraf referansıyla ürettiği şişe, tüp ve iki kutu (saydam) + 9 içerik parçası. Üretim görevleri `tasarim/gorsel-gorevleri/`.
-- **Ana sayfa (commit'siz)**: `src/pages/index.astro`, `src/scripts/anasayfa.ts`, `global.css` (`.home-*`), Header/Footer/Base. Hero: iki ürün birlikte (seçici yok, satış linki yok, ürün görseli ürün sayfasına tıklanır), metin ve düğmeler sahnenin altında. Rutin ve İçerikler masaüstünde pinli ve ekrana tam sığıyor. Telefonda pin yok.
+- **Ana sayfa (canlıda)**: `src/pages/index.astro`, `src/scripts/anasayfa.ts`, `global.css` (`.home-*`), Header/Footer/Base. Hero: iki ürün birlikte (seçici yok, satış linki yok, ürün görseli ürün sayfasına tıklanır), metin ve düğmeler sahnenin altında. Rutin ve İçerikler masaüstünde pinli ve ekrana tam sığıyor. Telefonda pin yok.
 - Doğrulama: build hatasız (15 sayfa). Agent'lar 1280/1440/1920/390/360'ta Playwright ekran görüntüsüyle kontrol etti. Kullanıcı hero ve rutini tarayıcıda gördü, beğendi, düzeltme istedi (yapıldı).
 - Diğer 14 sayfa eski tasarımda (yalnız header ve footer yeni).
+
+## 2026-11-22 (akşam): yapı düzenleme + hata düzeltme (commit edilmedi)
+- Kod yapısı bölündü (PRD karar kaydı): `styles/tokens|base|legacy|home.css`, `components/layout|home|ui|legacy/`, `scripts/home/`, `scripts/menu.ts`. Prettier + `astro check` (0 hata). Taşıma piksel karşılaştırmasıyla doğrulandı (15 sayfa × 390/1440, fark 0).
+- Mobil menü `<dialog>` ile yeniden yazıldı (kaydırınca çökme, alt çubuğun üste binmesi, kaydırma kilidi, Esc düzeldi; her sayfada aynı krem tasarım). 390/360/820'de 12 senaryo testi geçti.
+- Ana sayfa: rutin altındaki tekrar eden ürün kartları kaldırıldı (her genişlikte), içerik kartları telefonda düzeldi, set kartı taşması, SSS zemini, 44px dokunma alanları, footer tekrar cümlesi. `site.ts` çift init ve observer sızıntısı düzeldi.
+- Açık: gerçek iPhone'da menü testi; değişiklikler commit/deploy bekliyor (kullanıcı onayı).
 
 ## Yarım kalan iş: "Bir günün hikâyesi" (Rutin bölümünün yerine)
 Kullanıcı kararı 2026-11-22 (son): video ve mekân arka planı İPTAL. Saydam kesik ayak fotoğrafları sitenin krem zemininde yürür (yandan, soldan sağa, ayak ortada); kaydırmaya bağlı kare değişimi + hafif animasyon (saat, duraklar, zemin kararır, yağmur, ayakkabı belirir, şikâyet balonları, gerçek sprey görseli, "Bugün kimse bir şey demedi.").

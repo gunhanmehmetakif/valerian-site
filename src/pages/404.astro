@@ -2,4 +2,16 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
-<Base title={`Sayfa bulunamadı | ${site.marka}`} description="Aradığınız Valerian sayfası bulunamadı. Ana sayfaya dönerek ayak bakım ürünlerini, kullanım rehberini ve iletişim bilgilerini inceleyebilirsiniz."><div class="container section plain-page"><h1>Sayfa bulunamadı</h1><p>Aradığınız sayfa bulunamadı.</p><a class="button" href="/">Ana sayfaya dön</a></div></Base>
+
+<Base
+  title={`Sayfa bulunamadı | ${site.marka}`}
+  description="Aradığınız Valerian sayfası bulunamadı. Ana sayfaya dönerek ayak bakım ürünlerini, kullanım rehberini ve iletişim bilgilerini inceleyebilirsiniz."
+>
+  <div class="container section plain-page">
+    <h1>Sayfa bulunamadı</h1>
+    <p>Aradığınız sayfa bulunamadı.</p>
+    <a class="button" href="/">
+      Ana sayfaya dön
+    </a>
+  </div>
+</Base>

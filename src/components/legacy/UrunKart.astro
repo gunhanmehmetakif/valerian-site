@@ -1,0 +1,27 @@
+﻿---
+import type { Urun } from '../../data/site';
+import UrunGorsel from './UrunGorsel.astro';
+import Ayakizi from '../ui/Ayakizi.astro';
+interface Props {
+  urun: Urun;
+}
+const { urun } = Astro.props;
+---
+
+<article class:list={['product-card', urun.tema]} data-belir="scale">
+  <div class="card-art">
+    <Ayakizi />
+    <UrunGorsel urun={urun} transition />
+  </div>
+  <div class="card-copy">
+    <span class="eyebrow">{urun.miktar}</span>
+    <div class="card-heading">
+      <h3>{urun.kisaAd}</h3>
+      <span class="hand">{urun.elYazisi}</span>
+    </div>
+    <p>{urun.ozet}</p>
+    <a class="text-link" href={`/${urun.slug}/`}>
+      İncele{' '}
+    </a>
+  </div>
+</article>

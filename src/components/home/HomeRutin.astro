@@ -1,0 +1,246 @@
+---
+import { Image } from 'astro:assets';
+import { rutin } from '../../data/icerik';
+import sprey from '../../assets/sahne/sprey-sise.webp';
+import jel from '../../assets/sahne/jel-tup.webp';
+---
+
+<section class="home-routine" id="rutin" aria-labelledby="routine-title">
+  <div class="home-routine-night" aria-hidden="true"></div>
+  <div class="home-routine-inner container">
+    <div class="home-routine-copy">
+      <div class="home-routine-head">
+        <p class="home-kicker">Günlük rutin</p>
+        <h2 id="routine-title">
+          Gündüz sprey,
+          <br />
+          <em>akşam jel.</em>
+        </h2>
+      </div>
+      <div class="home-routine-steps">
+        {rutin.map((step, i) => (
+          <article class="home-routine-step" data-routine-step>
+            <span>
+              0{i + 1} / 0{rutin.length}
+            </span>
+            <h3>{step.baslik}</h3>
+            <p>{step.metin}</p>
+          </article>
+        ))}
+      </div>
+      <div class="home-routine-progress" aria-hidden="true">
+        {rutin.map(() => (
+          <i class="home-routine-dot"></i>
+        ))}
+      </div>
+    </div>
+    <div class="home-routine-visual" aria-hidden="true">
+      <div class="home-routine-glow"></div>
+      <Image
+        class="home-routine-spray"
+        src={sprey}
+        alt=""
+        widths={[320, 480, 640, 800]}
+        sizes="(max-width: 900px) 40vw, 420px"
+        loading="lazy"
+      />
+      <Image
+        class="home-routine-gel"
+        src={jel}
+        alt=""
+        widths={[320, 480, 640, 800]}
+        sizes="(max-width: 900px) 40vw, 420px"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Routine: flow layout by default, pinned layout when .is-pinned is set by the script */
+  .home-routine {
+    position: relative;
+    background: var(--surface);
+    padding-block: clamp(72px, 10vw, 112px);
+    overflow: hidden;
+    transition: color 0.5s;
+  }
+
+  .home-routine-night,
+  .home-routine-visual,
+  .home-routine-progress {
+    display: none;
+  }
+
+  .home-routine-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-routine-head h2 {
+    margin: 14px 0 8px;
+  }
+
+  .home-routine-steps {
+    display: grid;
+    margin-top: 24px;
+    max-width: 640px;
+  }
+
+  .home-routine-step {
+    padding: 22px 0;
+    border-top: 1px solid rgb(20 40 60 / 0.17);
+  }
+
+  .home-routine-step > span {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .home-routine-step h3 {
+    margin: 9px 0;
+    font-size: 2rem;
+  }
+
+  .home-routine-step p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    transition: color 0.5s;
+  }
+
+  .home-routine-dot {
+    display: block;
+    flex: 1;
+    max-width: 44px;
+    height: 4px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.22;
+  }
+
+  .home-routine-dot:first-child {
+    opacity: 1;
+  }
+
+  .home-routine-glow {
+    position: absolute;
+    width: min(85%, 70svh);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgb(86 162 0 / 0.18), transparent 70%);
+  }
+
+  .home-routine-visual img {
+    position: absolute;
+    height: min(66svh, 640px);
+    width: auto;
+    max-width: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 25px 22px rgb(20 40 60 / 0.15));
+  }
+
+  .home-routine-gel {
+    opacity: 0;
+  }
+
+  .home-routine.is-pinned {
+    height: 100svh;
+    padding: 0;
+    display: flex;
+  }
+
+  .home-routine.is-pinned .home-routine-night {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .home-routine.is-pinned .home-routine-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6%;
+    align-items: center;
+    width: min(100% - 32px, 1280px);
+    height: 100%;
+    padding-top: 84px;
+    padding-bottom: 24px;
+  }
+
+  .home-routine.is-pinned .home-routine-copy {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 3.4svh, 34px);
+    min-width: 0;
+  }
+
+  .home-routine.is-pinned .home-routine-head h2 {
+    margin: 10px 0 0;
+    font-size: clamp(2rem, min(4vw, 7.4svh), 3.4rem);
+  }
+
+  .home-routine.is-pinned .home-routine-steps {
+    display: grid;
+    margin: 0;
+    max-width: 540px;
+    padding: clamp(18px, 3.2svh, 34px) clamp(22px, 2.4vw, 36px);
+    border: 1px solid rgb(20 40 60 / 0.14);
+    border-radius: var(--radius);
+    background: var(--cream);
+    transition:
+      background 0.5s,
+      border-color 0.5s;
+  }
+
+  .home-routine.is-pinned .home-routine-step {
+    grid-area: 1/1;
+    border-top: 0;
+    padding: 0;
+  }
+
+  .home-routine.is-pinned .home-routine-step:not(:first-child) {
+    opacity: 0;
+  }
+
+  .home-routine.is-pinned .home-routine-step h3 {
+    font-size: clamp(1.6rem, min(2.6vw, 5svh), 2.4rem);
+  }
+
+  .home-routine.is-pinned .home-routine-progress {
+    display: flex;
+    gap: 8px;
+    max-width: 540px;
+  }
+
+  .home-routine.is-pinned .home-routine-visual {
+    display: grid;
+    place-items: center;
+    position: relative;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .home-routine.is-pinned.is-night {
+    color: var(--cream);
+  }
+
+  .home-routine.is-night .home-routine-step p,
+  .home-routine.is-night .home-routine-step > span {
+    color: #dee7ee;
+  }
+
+  .home-routine.is-pinned.is-night .home-routine-steps {
+    background: rgb(255 255 255 / 0.07);
+    border-color: rgb(255 255 255 / 0.2);
+  }
+
+  .home-routine.is-night .home-routine-head em {
+    color: #cfe6b4;
+  }
+
+  .home-routine.is-night .home-routine-glow {
+    background: radial-gradient(circle, rgb(52 166 221 / 0.35), transparent 70%);
+  }
+</style>

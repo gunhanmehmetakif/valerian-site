@@ -1,0 +1,29 @@
+﻿---
+import type { Video as VideoType } from '../../data/icerik';
+interface Props {
+  video: VideoType;
+}
+const { video } = Astro.props;
+---
+
+<figure class:list={['video-block', video.yon]} data-belir="scale">
+  <div class="video-frame">
+    <video
+      controls
+      preload="none"
+      playsinline
+      poster={video.kapak}
+      width={video.genislik}
+      height={video.yukseklik}
+      aria-label={video.baslik}
+    >
+      <source src={video.dosya} type="video/mp4" />
+      Tarayıcınız videoyu oynatamıyor.
+    </video>
+    <span class="video-length">{video.sureGorunen}</span>
+  </div>
+  <figcaption>
+    <strong>{video.baslik}</strong>
+    <span>{video.aciklama}</span>
+  </figcaption>
+</figure>

@@ -1,0 +1,58 @@
+:root {
+  /* Brand palette */
+  --yesil: #56a200;
+  --yesil-koyu: #3f7a00;
+  --yesil-acik: #eaf4dc;
+  --mavi: #34a6dd;
+  --mavi-koyu: #14709f;
+  --mavi-acik: #e1f1fa;
+  --lacivert: #17324f;
+  --lacivert-koyu: #0f2338;
+  --lime: #ddf04a;
+  --metin-ikincil: #4d6276;
+  --zemin: #ffffff;
+  --yuzey: #f2f5f4;
+  --cizgi: #d5dedd;
+
+  /* Per-product accent (overridden by body[data-tema]) */
+  --vurgu: var(--lacivert);
+  --vurgu-koyu: var(--lacivert-koyu);
+  --vurgu-acik: var(--yuzey);
+
+  /* Home palette */
+  --cream: #f4f0e8;
+  --surface: #fbf9f4;
+  --ink: #14283c;
+  --muted: #4a5868;
+  --green-text: #3d7400;
+  --blue-text: #1c6f9c;
+
+  /* Type */
+  --f-baslik: 'Bricolage Grotesque Variable', sans-serif;
+  --f-metin: 'Figtree Variable', sans-serif;
+  --f-elyazisi: 'Caveat', cursive;
+  --serif: 'Instrument Serif', Georgia, serif;
+
+  /* Shape and motion */
+  --r-kucuk: 8px;
+  --r-orta: 20px;
+  --r-buyuk: 36px;
+  --r-hap: 999px;
+  --radius: 28px;
+  --shadow: 0 26px 70px rgb(20 40 60 / 0.12);
+  --sure: 240ms;
+  --sure-uzun: 700ms;
+  --egri: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body[data-tema='sprey'] {
+  --vurgu: var(--yesil);
+  --vurgu-koyu: var(--yesil-koyu);
+  --vurgu-acik: var(--yesil-acik);
+}
+
+body[data-tema='jel'] {
+  --vurgu: var(--mavi);
+  --vurgu-koyu: var(--mavi-koyu);
+  --vurgu-acik: var(--mavi-acik);
+}

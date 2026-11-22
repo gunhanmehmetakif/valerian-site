@@ -126,7 +126,8 @@ export const urunler: Urun[] = [
       },
       {
         soru: 'Sprey ile jel birlikte kullanılabilir mi?',
-        cevap: 'Evet. Sprey gün içinde pratik uygulama için, jel ise masajla uygulanan bakım için tasarlanmıştır. İkisi set olarak da satılır.',
+        cevap:
+          'Evet. Sprey gün içinde pratik uygulama için, jel ise masajla uygulanan bakım için tasarlanmıştır. İkisi set olarak da satılır.',
       },
       {
         soru: 'Çantada taşınır mı?',
@@ -239,4 +240,3 @@ export const urunler: Urun[] = [
     sss: [],
   },
 ];
-

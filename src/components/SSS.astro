@@ -1,6 +1,0 @@
-﻿---
-import type { Soru } from '../data/icerik';
-interface Props { sorular: Soru[] }
-const { sorular } = Astro.props;
----
-<div class="faq">{sorular.map((item) => <details data-belir="up"><summary>{item.soru}</summary><div class="faq-answer"><p>{item.cevap}</p></div></details>)}</div>

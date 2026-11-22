@@ -1,0 +1,43 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import * as altCubuk from './altCubuk';
+import * as hero from './hero';
+import * as icerikler from './icerikler';
+import * as rail from './rail';
+import * as rutin from './rutin';
+
+gsap.registerPlugin(ScrollTrigger);
+let media: gsap.MatchMedia | undefined;
+let controller: AbortController | undefined;
+let cleanups: Array<() => void> = [];
+
+function cleanup() {
+  controller?.abort();
+  cleanups.forEach((fn) => fn());
+  media?.revert();
+  media = undefined;
+  controller = undefined;
+  cleanups = [];
+}
+
+function init() {
+  cleanup();
+  const heroEl = document.querySelector<HTMLElement>('.home-hero');
+  if (!heroEl) return;
+  controller = new AbortController();
+  const signal = controller.signal;
+  cleanups.push(altCubuk.init(heroEl), rail.init(signal));
+
+  const pinned = '(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)';
+  media = gsap.matchMedia();
+  media.add(pinned, () => {
+    const undo = [hero.init(heroEl, signal), rutin.init(), icerikler.init()];
+    return () => undo.forEach((fn) => fn());
+  });
+  media.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => icerikler.initMobile());
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true, signal });
+}
+
+document.addEventListener('astro:before-swap', cleanup);
+document.addEventListener('astro:page-load', init);
+if (document.readyState !== 'loading') init();

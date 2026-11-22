@@ -1,0 +1,47 @@
+---
+---
+
+<div class="home-mobile-buy" data-home-buy>
+  <span>Valerian ürünleri</span>
+  <a href="/nereden-alinir/">Nereden alınır ↗</a>
+</div>
+
+<style>
+  /* Mobile buy bar (shown after the hero scrolls away) */
+  .home-mobile-buy {
+    display: none;
+  }
+
+  @media (max-width: 700px) {
+    .home-mobile-buy {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 16px calc(9px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 1px solid rgb(20 40 60 / 0.2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transform: translateY(110%);
+      transition: transform 0.3s;
+    }
+
+    .home-mobile-buy.is-visible {
+      transform: none;
+    }
+
+    .home-mobile-buy a {
+      padding: 10px 16px;
+      background: var(--ink);
+      border-radius: 999px;
+      color: white;
+      text-decoration: none;
+    }
+  }
+</style>

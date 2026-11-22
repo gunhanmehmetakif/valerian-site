@@ -7,11 +7,13 @@ Dağcı Doğal'ın Valerian ayak bakım ürünleri (sprey 35 ml, jel 25 ml, set)
 2. Gerektiğinde bölüm bölüm: `docs/PRD.md` (karar kaydı), `docs/BULGULAR.md`, `docs/IFADELER.md` (yasal ifade kuralları), `PRODUCT.md` (ürün ve marka özeti).
 
 ## Yapı
-- Astro 7 statik site. `src/pages/` (15 sayfa), `src/components/`, `src/layouts/Base.astro`, `src/styles/global.css`.
+- Astro 7 statik site. `src/pages/` (15 sayfa), `src/layouts/Base.astro`.
+- Bileşenler: `src/components/layout/` (Header, MobilMenu, Footer), `home/` (ana sayfa bölümleri, Home*), `ui/` (ortak: Video, SSS, KanalDugmeleri, JsonLd, Ayakizi), `legacy/` (eski tasarımın bileşenleri; sayfalar yenilendikçe silinir).
+- Stil: `src/styles/tokens.css` (tek renk/ölçü takımı), `base.css`, `home.css` (ana sayfa ortakları), `legacy.css` (eski 14 sayfa). Bileşene ait stil bileşenin kendi `<style>` bloğunda; alt bileşen içine `:global()`.
 - İçerik: `src/data/site.ts` (site ve ürünler), `src/data/icerik.ts` (video, yorum, SSS, içerikler, rutin). Sayfalar veriyi buradan okur.
-- Ana sayfa animasyonu: `src/scripts/anasayfa.ts` (GSAP + ScrollTrigger, ClientRouter geçişlerinde temizlenir).
+- Script: `src/scripts/site.ts` (genel), `src/scripts/home/` (GSAP + ScrollTrigger, bölüm başına modül, `index.ts` ClientRouter geçişlerinde kurar/temizler).
 - Görseller: `src/assets/sahne/` (yeni tasarım, saydam WebP), `src/assets/urun/` (eski). Tasarım çalışma dosyaları: `tasarim/`. Örnek siteler: `örn/`.
-- Komutlar: `npm run build`, `npx astro preview --port 4329`.
+- Komutlar: `npm run build`, `npm run check` (astro check), `npm run format`, `npx astro preview --port 4329`.
 - Yayın: Dockerfile + nginx.conf → Coolify (`valerian-site`), `main`e push sonrası deploy. Push yalnız kullanıcı onayıyla.
 
 ## Kurallar

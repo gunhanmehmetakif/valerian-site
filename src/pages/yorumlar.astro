@@ -1,7 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Yorumlar from '../components/Yorumlar.astro';
+import PageHero from '../components/legacy/PageHero.astro';
+import Yorumlar from '../components/legacy/Yorumlar.astro';
 import { site } from '../data/site';
 ---
-<Base title={`Müşteri yorumları | ${site.marka}`} description="Valerian ayak bakım ürünleri hakkında Trendyol kullanıcılarının paylaştığı yorumları okuyun; sprey ve jel deneyimlerine kendi sözleriyle göz atın."><PageHero eyebrow="Deneyimler" title="Müşteri yorumları" text="Kullananların kendi sözleri." /><section class="section review-section"><div class="container"><Yorumlar featured /></div></section></Base>
+
+<Base
+  title={`Müşteri yorumları | ${site.marka}`}
+  description="Valerian ayak bakım ürünleri hakkında Trendyol kullanıcılarının paylaştığı yorumları okuyun; sprey ve jel deneyimlerine kendi sözleriyle göz atın."
+>
+  <PageHero eyebrow="Deneyimler" title="Müşteri yorumları" text="Kullananların kendi sözleri." />
+  <section class="section review-section">
+    <div class="container">
+      <Yorumlar featured />
+    </div>
+  </section>
+</Base>

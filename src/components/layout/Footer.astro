@@ -1,0 +1,181 @@
+﻿---
+import { site } from '../../data/site';
+import { Image } from 'astro:assets';
+import logoBeyaz from '../../assets/logo/logo-beyaz.png';
+import Ayakizi from '../ui/Ayakizi.astro';
+const links = [
+  ['Ürünler', '/urunler/'],
+  ['Kullanım rehberi', '/kullanim-rehberi/'],
+  ['Videolar', '/videolar/'],
+  ['Yorumlar', '/yorumlar/'],
+  ['SSS', '/sss/'],
+  ['Nereden alınır', '/nereden-alinir/'],
+  ['Hakkımızda', '/hakkimizda/'],
+  ['İletişim', '/iletisim/'],
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-foot">
+    <Ayakizi />
+  </div>
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div>
+        <a class="footer-logo" href="/" aria-label="Valerian ana sayfa">
+          <Image src={logoBeyaz} alt="Valerian" width={260} height={122} widths={[260, 520]} sizes="260px" />
+        </a>
+        <p>{site.aciklama}</p>
+      </div>
+      <div class="footer-columns">
+        <nav aria-label="Sayfalar">
+          {links.map(([label, href]) => (
+            <a href={href}>{label}</a>
+          ))}
+        </nav>
+        <nav aria-label="Sosyal medya">
+          <a href={site.whatsapp} target="_blank" rel="noopener">
+            WhatsApp · {site.whatsappGorunen}
+          </a>
+          {site.sosyal.map((item) => (
+            <a href={item.url} target="_blank" rel="noopener">
+              {item.ad}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class:list={{ 'v2-placeholder': site.resmiUnvan.ornek && site.adres.ornek && site.eposta.ornek }}>
+        {site.resmiUnvan.deger} · {site.adres.deger} · <a href={`mailto:${site.eposta.deger}`}>{site.eposta.deger}</a>
+      </span>
+      <span>
+        <a href="/kvkk/">KVKK</a> <a href="/cerez-politikasi/">Çerez politikası</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--surface);
+    padding: 96px 0 32px;
+  }
+
+  .site-footer a:hover {
+    color: var(--lime);
+  }
+
+  .footer-foot {
+    position: absolute;
+    right: -60px;
+    bottom: -120px;
+    width: 420px;
+    opacity: 0.08;
+    transform: rotate(-24deg);
+    pointer-events: none;
+  }
+
+  .footer-inner {
+    position: relative;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) 1fr;
+    gap: 72px;
+  }
+
+  .footer-top p {
+    margin-top: 24px;
+    max-width: 560px;
+  }
+
+  .footer-logo {
+    display: inline-block;
+    font: 800 clamp(68px, 9vw, 140px) / 0.9 var(--f-baslik);
+    letter-spacing: -0.075em;
+    text-decoration: none;
+  }
+
+  .footer-logo :global(img) {
+    width: min(260px, 70vw);
+    height: auto;
+    max-height: none;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .footer-columns nav {
+    display: grid;
+    align-content: start;
+    gap: 0;
+  }
+
+  .footer-columns a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    border-top: 1px solid rgb(255 255 255 / 0.22);
+    margin-top: 80px;
+    padding-top: 24px;
+    font-size: 14px;
+  }
+
+  .footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-right: 16px;
+  }
+
+  .footer-bottom > span:empty,
+  .v2-placeholder {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-columns {
+      max-width: 650px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .footer-top {
+      gap: 48px;
+    }
+
+    .footer-logo {
+      font-size: 68px;
+    }
+
+    .footer-bottom {
+      display: grid;
+      margin-top: 48px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .footer-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

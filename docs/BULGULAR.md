@@ -25,3 +25,5 @@
 | 21 | TR öğrenci teklifi AI Plus (Pro değil): ayda 200 Flow kredisi. Flow'da ilk+son kareden video var (Veo 3.1 Lite 10 kredi/klip ≈20 klip/ay, 720p, 4-8 sn). Görünür filigran kapatılabiliyor. | support.google.com/flow 16352836, 16526234, 16353333; blog.google TR 28.08.2026 | doğrulanmadı (web, orta) | 2026-11-22 |
 | 22 | Sora 26.04.2026'da kapandı; ChatGPT Plus ile video üretimi yok. Flow içeriğinin ticari kullanımı: Google sahiplik iddia etmiyor, ek şartlar okunmadı. | openai.com/index/sora-2; support.google.com/flow | doğrulandı (Sora), açık (ticari) | 2026-11-22 |
 | 23 | GPT görsel düzenleme, ana kareyi referans alıp aynı kamera/ortamla ardışık kareler üretebiliyor (ayakkabı çıkarma dizisi, 3 kare tutarlı). | tasarim/hikaye-deneme/ | doğrulandı (gözle) | 2026-11-22 |
+| 24 | `backdrop-filter` olan atada `position:fixed` öğe viewport yerine o atayı kapsayıcı alır; ana sayfada kaydırınca mobil menü 64px'e çöktü. | Playwright ölçümü (nav 775→64px) | doğrulandı | 2026-11-22 |
+| 25 | Fontsource `instrument-serif/latin-ext-400.css` tüm aralığı (U+0-10FFFF) kapsıyor; ASCII eksik değil. | document.fonts ölçümü | doğrulandı | 2026-11-22 |

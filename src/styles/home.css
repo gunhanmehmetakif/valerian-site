@@ -1,0 +1,106 @@
+/* Home page. Classes are prefixed `home-`; shared pieces only; section styles live in components/home/. */
+
+/* Page-level overrides (body.is-home) */
+.is-home {
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.is-home h1,
+.is-home h2,
+.is-home h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  word-spacing: 0.04em;
+}
+
+.is-home h1 {
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+}
+
+.is-home h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.is-home h3 {
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+}
+
+.is-home em {
+  font-weight: 400;
+}
+
+/* Shared pieces */
+.home-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.home-section-intro {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.home-section-intro h2 {
+  margin-top: 12px;
+  line-height: 1.05;
+}
+
+.home-section-intro em {
+  color: var(--green-text);
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 23px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform 0.3s,
+    background 0.3s,
+    color 0.3s;
+}
+
+.home-button:hover {
+  color: white;
+  transform: translateY(-2px);
+}
+
+.home-button-outline {
+  background: transparent;
+  color: var(--ink);
+}
+
+.home-button-outline:hover {
+  background: var(--ink);
+  color: white;
+}
+
+.home-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 28px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid;
+}
+
+@media (max-width: 700px) {
+  .is-home {
+    padding-bottom: 65px;
+  }
+}

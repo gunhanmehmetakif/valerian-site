@@ -1,0 +1,57 @@
+---
+import SSS from '../ui/SSS.astro';
+import { sss } from '../../data/icerik';
+const questions = sss[0].sorular.slice(0, 2).concat(sss[1].sorular.slice(0, 2));
+---
+
+<section class="home-faq">
+  <div class="container home-faq-inner">
+    <div class="home-section-intro">
+      <p class="home-kicker">Merak edilenler</p>
+      <h2>
+        Sık sorulan <em>sorular.</em>
+      </h2>
+    </div>
+    <SSS sorular={questions} />
+    <a class="home-more" href="/sss/">
+      Tüm sorular ↗
+    </a>
+  </div>
+</section>
+
+<style>
+  /* FAQ */
+  .home-faq {
+    padding-block: clamp(72px, 10vw, 112px);
+    background: var(--surface);
+  }
+
+  .home-faq-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    column-gap: 8%;
+  }
+
+  .home-faq .home-more {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .home-faq :global(.faq) {
+    width: 100%;
+  }
+
+  .home-faq :global(.faq summary) {
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .home-faq-inner {
+      display: block;
+    }
+
+    .home-faq :global(.faq) {
+      max-width: none;
+    }
+  }
+</style>

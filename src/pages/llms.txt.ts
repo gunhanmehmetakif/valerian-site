@@ -6,9 +6,7 @@ const url = (path: string) => new URL(`/${path}/`, site.url).href;
 
 export const GET: APIRoute = () => {
   const summary = site.aciklama.split('. ')[0] + '.';
-  const products = urunler.map((urun) =>
-    `- [${urun.ad}](${url(urun.slug)}): ${urun.ozet}, ${urun.miktar}`
-  );
+  const products = urunler.map((urun) => `- [${urun.ad}](${url(urun.slug)}): ${urun.ozet}, ${urun.miktar}`);
   const channels = [...new Set(urunler.flatMap((urun) => urun.kanallar.map((kanal) => kanal.ad)))];
   const pages = [
     ['Kullanım rehberi', 'kullanim-rehberi', `${rutin.length} adımlı rutin: ${rutin[0].metin}`],
