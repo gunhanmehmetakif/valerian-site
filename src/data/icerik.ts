@@ -327,3 +327,56 @@ export const yorumlar: Yorum[] = [
     metin: 'Gördüğüm en iyi ürün. İlk kullanımda süper ötesi, teşekkürler.',
   },
 ];
+
+// Family group chat re-enactment on the home page. Messages appear as the section scrolls.
+export type SohbetKisi = 'Ayşe' | 'Annem' | 'Babam';
+
+export type SohbetOge =
+  | { tur: 'ayrac'; metin: string }
+  | { tur: 'mesaj'; kisi: SohbetKisi; metin: string; saat: string }
+  | { tur: 'ben'; metin: string; saat: string }
+  | { tur: 'foto'; kisi: SohbetKisi; metin: string; saat: string }
+  | { tur: 'kart'; kisi: SohbetKisi; baslik: string; alt: string; metin: string; saat: string }
+  | { tur: 'yaziyor' };
+
+export const sohbet: SohbetOge[] = [
+  { tur: 'ayrac', metin: 'Salı' },
+  { tur: 'mesaj', kisi: 'Ayşe', metin: 'Eve girdim, antrede beni bir koku karşıladı.', saat: '19:02' },
+  { tur: 'mesaj', kisi: 'Annem', metin: 'Kerem geldi.', saat: '19:02' },
+  { tur: 'foto', kisi: 'Annem', metin: 'Ayakkabılar balkona çıkarıldı.', saat: '19:03' },
+  { tur: 'mesaj', kisi: 'Babam', metin: 'Balkon kapısını da kapatın. Komşu da duydu.', saat: '19:04' },
+  { tur: 'ben', metin: 'On iki saat ayaktaydım ama…', saat: '19:05' },
+  { tur: 'yaziyor' },
+  {
+    tur: 'kart',
+    kisi: 'Ayşe',
+    baslik: 'Valerian Sprey + Jel',
+    alt: 'Ayak bakım seti',
+    metin: 'Sana bunu aldım. Sabah ayağa ve ayakkabının içine sprey, akşam jel.',
+    saat: '19:07',
+  },
+  { tur: 'ben', metin: 'Tamam, bu akşam başlıyorum.', saat: '19:08' },
+  { tur: 'ayrac', metin: 'Cumartesi' },
+  { tur: 'mesaj', kisi: 'Annem', metin: 'Ayakkabılar içeri alındı.', saat: '11:20' },
+  { tur: 'mesaj', kisi: 'Babam', metin: 'Balkon yine çamaşırların.', saat: '11:21' },
+  { tur: 'mesaj', kisi: 'Ayşe', metin: 'Komşu da bugün bir şey duymadı 🙂', saat: '11:24' },
+];
+
+// Benefits next to the floating product scene on the home page.
+export const faydalar = [
+  {
+    ikon: 'koku',
+    baslik: 'Koku azalır',
+    metin: 'Sprey, ayakta ve ayakkabıda oluşan kokuyu azaltmaya yardımcı olur. Ayakkabının içine de sıkılabilir.',
+  },
+  {
+    ikon: 'ferahlik',
+    baslik: 'Ferahlık hissi',
+    metin: 'İçindeki mentol, uygulamadan sonra serin ve ferah bir his bırakır.',
+  },
+  {
+    ikon: 'gece',
+    baslik: 'Gece jel, sabah rahat',
+    metin: 'Jel ince bir tabaka hâlinde sürülür; kuru görünümlü cildi nemlendirir ve yumuşatır.',
+  },
+] as const;

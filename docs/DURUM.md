@@ -1,4 +1,4 @@
-# DURUM (güncelleme: 2026-11-22)
+# DURUM (güncelleme: 2026-11-23)
 
 ## Ne
 Valerian (Dağcı Doğal) ayak bakım ürünleri tanıtım sitesi. Satış yok, pazaryerlerine yönlendirme var. Astro 7 statik. Canlı: https://valeriankozmetik.com (Coolify `valerian-site`, `main` push → deploy). 2026-11-22 yeni ana sayfa canlıda (commit da9e32e); diğer 14 sayfa eski tasarımda. `tasarim/`, `örn/`, `.impeccable/` repoya girmez (.gitignore).
@@ -18,17 +18,16 @@ Kararlar PRD karar kaydında (2026-11-21, 2026-11-22). Örnek siteler `örn/` (T
 - Ana sayfa: rutin altındaki tekrar eden ürün kartları kaldırıldı (her genişlikte), içerik kartları telefonda düzeldi, set kartı taşması, SSS zemini, 44px dokunma alanları, footer tekrar cümlesi. `site.ts` çift init ve observer sızıntısı düzeldi.
 - Açık: gerçek iPhone'da menü testi; değişiklikler commit/deploy bekliyor (kullanıcı onayı).
 
-## Yarım kalan iş: "Bir günün hikâyesi" (Rutin bölümünün yerine)
-Kullanıcı kararı 2026-11-22 (son): video ve mekân arka planı İPTAL. Saydam kesik ayak fotoğrafları sitenin krem zemininde yürür (yandan, soldan sağa, ayak ortada); kaydırmaya bağlı kare değişimi + hafif animasyon (saat, duraklar, zemin kararır, yağmur, ayakkabı belirir, şikâyet balonları, gerçek sprey görseli, "Bugün kimse bir şey demedi.").
-- Deneme: `tasarim/hikaye-site/onizleme.html` (çalışıyor, ekran görüntüsüyle kontrol edildi, kullanıcı onayı bekliyor). Kareler `kareler/` (GPT, saydam PNG: y1-y4 yürüme, d1 ayakkabılı, d2 çoraplı, d3 çıplak, a1 ayakkabı çifti), `hazirla.py` hizalar → `kareler-hazir/*.webp`, `uret.py`+`calistir.sh` üretir.
-- Yürüme 4 kare, biraz kesik; akıcılık için 8 kare olabilir. Eski Flow planı (`tasarim/hikaye/`) kullanılmıyor.
+## 2026-11-23: Ana sayfa 2. bölümü yenilendi (commit edilmedi)
+Kullanıcı kararı (PRD): Rutin ve "Bir günün hikâyesi" iptal. Hero'dan sonra `HomeSohbet` ("Evin grubu": CSS sticky sohbet penceresi, kaydırdıkça mesaj; veri `icerik.ts` `sohbet`) + `HomeFayda` ("Ne işe yarar": ürün, uçuşan içerikler, üç fayda; veri `faydalar`). Script `scripts/home/sohbet.ts`, `fayda.ts`; `HomeRutin`/`rutin.ts` silindi (`rutin` verisi kullanım rehberi için duruyor). Önce telefon, buton yok. Önizleme dosyaları `tasarim/bolum2/` (onizleme.html eski A/C/D, onizleme-2.html seçilen).
+- Doğrulama: build (15 sayfa) ve check 0 hata; 360/390/1280/1440/1920 + hareket azaltma ekran görüntüsü kontrolü.
+- Açık: kullanıcının tarayıcıda görmesi, gerçek telefonda sticky/adres çubuğu testi, commit/deploy onayı.
 
 ## Sıradaki
-1. Kullanıcı `tasarim/hikaye-site/onizleme.html`'i onaylarsa: yürüme karelerini 8'e çıkar, gelistirici ile ana sayfanın Rutin bölümüne taşı.
-2. Onaydan sonra `gelistirici` (Claude): Rutin bölümünü hikâyeye çevir (masaüstünde pin, ekrana tam sığar; mobilde dikey sahneler).
-3. Telefonda İçerikler bölümü: yana kaydırmalı büyük kartlar. Ana sayfanın kalanını gözden geçir.
-4. Ana sayfa onayı → ürün sayfaları → kalan 11 sayfa.
-5. Lighthouse, gerçek telefon testi. Commit ve canlıya yayın yalnız kullanıcı onayıyla.
+1. Kullanıcı 2. bölümü tarayıcıda onaylasın; gerekirse ince ayar.
+2. Telefonda İçerikler bölümü: yana kaydırmalı büyük kartlar. Ana sayfanın kalanını gözden geçir.
+3. Ana sayfa onayı → ürün sayfaları → kalan 11 sayfa.
+4. Lighthouse, gerçek telefon testi. Commit ve canlıya yayın yalnız kullanıcı onayıyla.
 
 ## Çalışma düzeni (bu proje)
 - Kod ve araştırma işçisi **Claude agent'ları** (kota.js'ye bakılmaz). Görsel üretimi GPT `gorselci` (`calistir.js --agent gorselci`).

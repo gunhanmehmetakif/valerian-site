@@ -1,10 +1,11 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as altCubuk from './altCubuk';
+import * as fayda from './fayda';
 import * as hero from './hero';
 import * as icerikler from './icerikler';
 import * as rail from './rail';
-import * as rutin from './rutin';
+import * as sohbet from './sohbet';
 
 gsap.registerPlugin(ScrollTrigger);
 let media: gsap.MatchMedia | undefined;
@@ -31,10 +32,13 @@ function init() {
   const pinned = '(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)';
   media = gsap.matchMedia();
   media.add(pinned, () => {
-    const undo = [hero.init(heroEl, signal), rutin.init(), icerikler.init()];
+    const undo = [hero.init(heroEl, signal), icerikler.init()];
     return () => undo.forEach((fn) => fn());
   });
   media.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => icerikler.initMobile());
+  media.add('(prefers-reduced-motion: no-preference)', () => sohbet.init());
+  media.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => fayda.init(1));
+  media.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => fayda.init(0.5));
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true, signal });
 }
 

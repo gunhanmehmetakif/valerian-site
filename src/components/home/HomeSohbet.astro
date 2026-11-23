@@ -1,0 +1,549 @@
+---
+import { Image } from 'astro:assets';
+import { sohbet, type SohbetKisi } from '../../data/icerik';
+import ayakkabi from '../../assets/sahne/ayakkabi.webp';
+import sprey from '../../assets/sahne/sprey-sise.webp';
+import jel from '../../assets/sahne/jel-tup.webp';
+
+const kisiRenk: Record<SohbetKisi, string> = { Annem: 'c1', Ayşe: 'c2', Babam: 'c3' };
+const avatars = [
+  { harf: 'A', renk: 'bg1' },
+  { harf: 'Ay', renk: 'bg2' },
+  { harf: 'B', renk: 'bg3' },
+  { harf: 'K', renk: 'bg4' },
+];
+---
+
+<section class="home-sohbet" id="sohbet" aria-labelledby="sohbet-title">
+  <header class="container home-sohbet-head">
+    <p class="home-kicker">Hikâye · Bir aile sohbeti</p>
+    <h2 id="sohbet-title">
+      Evin grubunda bugün <em>tek bir konu</em> vardı.
+    </h2>
+    <p>Kaydırdıkça mesajlar gelir. Herkesin evinde benzeri yaşanmıştır.</p>
+  </header>
+  <div class="home-sohbet-track" data-sohbet-track>
+    <div class="home-sohbet-stick">
+      <div class="home-sohbet-side">
+        <p class="home-kicker">Sabah sprey · Akşam jel</p>
+        <h3>Koku konuşulur. Çözüm genelde grupta bulunur.</h3>
+      </div>
+      <div
+        class="chat"
+        role="group"
+        aria-label="Canlandırma: bir aile mesaj grubunda ayakkabı kokusu ve Valerian üzerine konuşma"
+      >
+        <div class="chat-top">
+          <div class="chat-av" aria-hidden="true">
+            {avatars.map((a) => (
+              <span class={a.renk}>{a.harf}</span>
+            ))}
+          </div>
+          <div>
+            <b>Ev</b>
+            <small>Annem, Ayşe, Babam, Kerem</small>
+          </div>
+        </div>
+        <ol class="msgs">
+          {sohbet.map((o) => {
+            if (o.tur === 'ayrac')
+              return (
+                <li class="m sep" data-msg>
+                  {o.metin}
+                </li>
+              );
+            if (o.tur === 'yaziyor') {
+              return (
+                <li class="m typing" data-msg data-typing aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </li>
+              );
+            }
+            if (o.tur === 'ben') {
+              return (
+                <li class="m me" data-msg>
+                  {o.metin}
+                  <span class="tm">{o.saat}</span>
+                </li>
+              );
+            }
+            if (o.tur === 'foto') {
+              return (
+                <li class="m photo" data-msg>
+                  <span class={`who ${kisiRenk[o.kisi]}`}>{o.kisi}</span>
+                  <Image
+                    src={ayakkabi}
+                    alt="Balkona çıkarılmış ayakkabılar"
+                    widths={[220, 440]}
+                    sizes="220px"
+                    loading="lazy"
+                  />
+                  {o.metin}
+                  <span class="tm">{o.saat}</span>
+                </li>
+              );
+            }
+            if (o.tur === 'kart') {
+              return (
+                <li class="m card" data-msg>
+                  <span class={`who ${kisiRenk[o.kisi]}`}>{o.kisi}</span>
+                  <div class="pc">
+                    <div class="im" aria-hidden="true">
+                      <Image src={sprey} alt="" widths={[120, 240]} sizes="64px" loading="lazy" />
+                      <Image src={jel} alt="" widths={[120, 240]} sizes="64px" loading="lazy" />
+                    </div>
+                    <div>
+                      <b>{o.baslik}</b>
+                      <span>{o.alt}</span>
+                    </div>
+                  </div>
+                  <p>
+                    {o.metin}
+                    <span class="tm">{o.saat}</span>
+                  </p>
+                </li>
+              );
+            }
+            return (
+              <li class="m" data-msg>
+                <span class={`who ${kisiRenk[o.kisi]}`}>{o.kisi}</span>
+                {o.metin}
+                <span class="tm">{o.saat}</span>
+              </li>
+            );
+          })}
+        </ol>
+        <div class="chat-in" aria-hidden="true">
+          <span>Mesaj yaz</span>
+          <i></i>
+        </div>
+      </div>
+      <div class="home-sohbet-side r">
+        <p>Sprey kokuyu azaltmaya yardımcı olur, ayakkabının içine de sıkılır. Jel kuru görünümlü cildi nemlendirir.</p>
+      </div>
+      <p class="home-sohbet-note">Canlandırmadır.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-sohbet {
+    position: relative;
+    background: var(--surface);
+  }
+
+  .home-sohbet-head {
+    display: grid;
+    gap: 12px;
+    max-width: 760px;
+    margin-inline: auto;
+    padding-block: 64px 24px;
+  }
+
+  .home-sohbet-head h2 {
+    line-height: 1;
+  }
+
+  .home-sohbet-head em {
+    color: var(--green-text);
+  }
+
+  .home-sohbet-head .home-kicker {
+    color: var(--green-text);
+  }
+
+  .home-sohbet-head p:last-child {
+    color: var(--muted);
+    max-width: 46ch;
+  }
+
+  /* Static layout by default (no JS, reduced motion): every message visible, no sticky track */
+  .home-sohbet-stick {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    padding: 8px 16px 40px;
+  }
+
+  .home-sohbet-side {
+    display: none;
+  }
+
+  .home-sohbet-note {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .home-sohbet.is-live .home-sohbet-track {
+    height: 340svh;
+  }
+
+  .home-sohbet.is-live .home-sohbet-stick {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 76px 16px calc(66px + env(safe-area-inset-bottom));
+  }
+
+  .chat {
+    width: 100%;
+    max-width: 420px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background: #ede7db;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgb(20 40 60 / 0.16);
+    border: 1px solid #dcd4c6;
+  }
+
+  .home-sohbet.is-live .chat {
+    height: min(100%, 760px);
+    min-height: 0;
+  }
+
+  .chat-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .chat-av {
+    display: flex;
+  }
+
+  .chat-av span {
+    width: 30px;
+    height: 30px;
+    margin-left: -8px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .chat-av span:first-child {
+    margin-left: 0;
+  }
+
+  .chat-top b {
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  .chat-top small {
+    font-size: 0.75rem;
+    color: #b9c3cd;
+  }
+
+  .msgs {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 12px 6px;
+    list-style: none;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .m {
+    max-width: 82%;
+    padding: 8px 12px 6px;
+    align-self: flex-start;
+    background: #fff;
+    border-radius: 16px 16px 16px 4px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    box-shadow: 0 1px 1px rgb(20 40 60 / 0.08);
+  }
+
+  /* Live mode: hidden messages stay readable by screen readers, only visually removed */
+  .home-sohbet.is-live .m:not(.show) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .home-sohbet.is-live .m.show {
+    animation: sohbet-pop 0.35s var(--egri);
+  }
+
+  .m.typing {
+    display: none;
+    padding: 12px 14px;
+  }
+
+  .home-sohbet.is-live .m.typing.show {
+    display: block;
+  }
+
+  .m.typing i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: #9aa4ae;
+    animation: sohbet-dot 1s infinite;
+  }
+
+  .m.typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .m.typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .who {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .tm {
+    display: block;
+    margin-top: 2px;
+    text-align: right;
+    font-size: 0.7rem;
+    color: #6f7a85;
+  }
+
+  .m.me {
+    align-self: flex-end;
+    background: #dcebc7;
+    border-radius: 16px 4px 16px 16px;
+  }
+
+  .m.sep {
+    align-self: center;
+    padding: 4px 12px;
+    background: #e0d8c9;
+    border-radius: 999px;
+    box-shadow: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .m.photo :global(img) {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 4px 0;
+    border-radius: 10px;
+    background: #d9d1c2;
+    object-fit: cover;
+    object-position: 50% 85%;
+  }
+
+  .m.card {
+    padding: 6px;
+  }
+
+  .m.card .who {
+    padding: 2px 6px 0;
+  }
+
+  .pc {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    background: var(--cream);
+    border-radius: 12px;
+  }
+
+  .im {
+    display: flex;
+    align-items: end;
+    height: 84px;
+  }
+
+  .im :global(img) {
+    height: 100%;
+    width: auto;
+  }
+
+  .im :global(img + img) {
+    height: 80%;
+    margin-left: -8px;
+  }
+
+  .pc b {
+    display: block;
+    font-size: 0.875rem;
+  }
+
+  .pc span {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .m.card p {
+    padding: 6px 6px 0;
+  }
+
+  .chat-in {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px 12px;
+  }
+
+  .chat-in span {
+    flex: 1;
+    padding: 9px 14px;
+    background: #fff;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    color: #6f7a85;
+  }
+
+  .chat-in i {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--green-text);
+  }
+
+  .c1 {
+    color: #c0582e;
+  }
+
+  .c2 {
+    color: #1c6f9c;
+  }
+
+  .c3 {
+    color: #7a4fa0;
+  }
+
+  .bg1 {
+    background: #f2c9b5;
+    color: #7a2f12;
+  }
+
+  .bg2 {
+    background: #bfe0f1;
+    color: #0f4f70;
+  }
+
+  .bg3 {
+    background: #dccceb;
+    color: #4a2b66;
+  }
+
+  .bg4 {
+    background: #cfe3b4;
+    color: #2e5600;
+  }
+
+  @keyframes sohbet-pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sohbet-dot {
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .home-sohbet-head {
+      padding-top: 96px;
+    }
+
+    .home-sohbet-stick {
+      grid-template-columns: minmax(0, 1fr) 420px minmax(0, 1fr);
+      gap: 56px;
+      max-width: 1280px;
+      margin-inline: auto;
+      margin-inline: auto;
+      padding-inline: 40px;
+    }
+
+    .home-sohbet.is-live .home-sohbet-stick {
+      padding-top: 88px;
+      padding-bottom: 24px;
+      padding-inline: 40px;
+    }
+
+    .home-sohbet-side {
+      display: grid;
+      gap: 14px;
+      align-self: center;
+    }
+
+    .home-sohbet-side.r {
+      align-self: end;
+      padding-bottom: 12svh;
+    }
+
+    .home-sohbet-side .home-kicker {
+      color: var(--green-text);
+    }
+
+    .home-sohbet-side h3 {
+      font-size: 2.5rem;
+      line-height: 1.02;
+    }
+
+    .home-sohbet-side p:not(.home-kicker) {
+      color: var(--muted);
+    }
+
+    .chat {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .home-sohbet-side:not(.r) {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .home-sohbet-side.r {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .home-sohbet-note {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m.typing i,
+    .home-sohbet.is-live .m.show {
+      animation: none;
+    }
+  }
+</style>

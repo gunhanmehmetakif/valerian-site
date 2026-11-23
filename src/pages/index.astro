@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import JsonLd from '../components/ui/JsonLd.astro';
 import HomeHero from '../components/home/HomeHero.astro';
-import HomeRutin from '../components/home/HomeRutin.astro';
+import HomeSohbet from '../components/home/HomeSohbet.astro';
+import HomeFayda from '../components/home/HomeFayda.astro';
 import HomeIcerikler from '../components/home/HomeIcerikler.astro';
 import HomeUrunler from '../components/home/HomeUrunler.astro';
 import HomeYorumlar from '../components/home/HomeYorumlar.astro';
@@ -39,7 +40,8 @@ const structured = [
 <Base title={`${site.marka} | Günlük ayak bakımı`} description={site.aciklama} tema="notr" home>
   <JsonLd slot="head" data={structured} />
   <HomeHero />
-  <HomeRutin />
+  <HomeSohbet />
+  <HomeFayda />
   <HomeIcerikler />
   <HomeUrunler />
   <HomeYorumlar />

@@ -1,0 +1,360 @@
+---
+import { Image } from 'astro:assets';
+import { faydalar } from '../../data/icerik';
+import aloe from '../../assets/sahne/aloe.webp';
+import petek from '../../assets/sahne/petek.webp';
+import portakal from '../../assets/sahne/portakal.webp';
+import sprey from '../../assets/sahne/sprey-sise.webp';
+import jel from '../../assets/sahne/jel-tup.webp';
+import nane from '../../assets/sahne/nane.webp';
+import nane2 from '../../assets/sahne/nane-2.webp';
+import limon from '../../assets/sahne/limon.webp';
+import damla from '../../assets/sahne/damla.webp';
+import damla2 from '../../assets/sahne/damla-2.webp';
+import damla3 from '../../assets/sahne/damla-3.webp';
+
+// speed = parallax travel in px, rot = rotation in degrees, w = width in % of the scene
+const items = [
+  { cls: 'aloe', src: aloe, w: 30, speed: -90, rot: -10 },
+  { cls: 'petek', src: petek, w: 20, speed: -60, rot: 8 },
+  { cls: 'portakal', src: portakal, w: 17, speed: -120, rot: 14 },
+  { cls: 'spray', src: sprey, w: 34, speed: -30, rot: 0, product: true },
+  { cls: 'gel', src: jel, w: 27, speed: -50, rot: 0, product: true },
+  { cls: 'nane', src: nane, w: 20, speed: -140, rot: -16 },
+  { cls: 'nane2', src: nane2, w: 17, speed: -110, rot: 18 },
+  { cls: 'limon', src: limon, w: 18, speed: -70, rot: -12 },
+  { cls: 'd1', src: damla, w: 4.5, speed: -200, rot: 0 },
+  { cls: 'd2', src: damla2, w: 3.5, speed: -170, rot: 0 },
+  { cls: 'd3', src: damla3, w: 3, speed: -230, rot: 0 },
+];
+const etiketler = [
+  { cls: 'aloe', metin: 'Aloe vera' },
+  { cls: 'propolis', metin: 'Propolis' },
+  { cls: 'mentol', metin: 'Mentol' },
+  { cls: 'narenciye', metin: 'Narenciye yağları' },
+];
+---
+
+<section class="home-fayda" id="fayda" aria-labelledby="fayda-title">
+  <div class="container home-fayda-in">
+    <div class="home-fayda-vis" aria-hidden="true">
+      <div class="home-fayda-blob"></div>
+      <div class="home-fayda-blob b2"></div>
+      {items.map((it) => (
+        <div
+          class:list={['it', `it-${it.cls}`, { prod: it.product }]}
+          data-speed={it.speed}
+          data-rot={it.rot}
+          data-product={it.product ? '' : undefined}
+        >
+          <Image
+            src={it.src}
+            alt=""
+            widths={[160, 320, 480, 640]}
+            sizes={`(max-width: 899px) ${Math.max(4, Math.round(it.w * 0.9))}vw, ${Math.round(it.w * 6.2)}px`}
+            loading="lazy"
+          />
+        </div>
+      ))}
+      {etiketler.map((e) => (
+        <span class={`lbl l-${e.cls}`}>{e.metin}</span>
+      ))}
+    </div>
+    <div class="home-fayda-copy">
+      <p class="home-kicker">Neden Valerian</p>
+      <h2 id="fayda-title">
+        Kapalı ayakkabıda geçen günler için <em>iki adımlık bakım.</em>
+      </h2>
+      <ul class="ben">
+        {faydalar.map((f) => (
+          <li>
+            {f.ikon === 'koku' && (
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23" fill="#E3EFD2" />
+                <path
+                  d="M15 29c4-1 7-5 7-10m4 14c3-2 8-3 9-9M19 35c3 0 7-1 9-3"
+                  stroke="#3D7400"
+                  stroke-width="2.4"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            )}
+            {f.ikon === 'ferahlik' && (
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23" fill="#DCEEF8" />
+                <path
+                  d="M24 12c5 7 9 12 9 16a9 9 0 0 1-18 0c0-4 4-9 9-16z"
+                  fill="none"
+                  stroke="#1C6F9C"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            )}
+            {f.ikon === 'gece' && (
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23" fill="#EFE8DA" />
+                <path
+                  d="M16 31c0-8 6-13 16-14-1 10-7 15-15 15m-1-1 8-8"
+                  stroke="#14283C"
+                  stroke-width="2.4"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            )}
+            <div>
+              <h3>{f.baslik}</h3>
+              <p>{f.metin}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-fayda {
+    position: relative;
+    background: var(--surface);
+    overflow: hidden;
+    padding-block: clamp(64px, 12svh, 140px);
+  }
+
+  .home-fayda-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 88px);
+    align-items: center;
+  }
+
+  .home-fayda-vis {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    justify-self: center;
+  }
+
+  .home-fayda-blob {
+    position: absolute;
+    inset: 14% 10% 6% 12%;
+    background: #e3efd2;
+    border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+  }
+
+  .home-fayda-blob.b2 {
+    inset: 40% 2% 4% 46%;
+    background: #dceef8;
+    border-radius: 58% 42% 50% 50% / 46% 54% 46% 54%;
+    opacity: 0.9;
+  }
+
+  .it {
+    position: absolute;
+    z-index: 4;
+  }
+
+  .it :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .it-spray {
+    left: 24%;
+    bottom: 6%;
+    width: 34%;
+    z-index: 3;
+    filter: drop-shadow(0 26px 30px rgb(20 40 60 / 0.22));
+  }
+
+  .it-gel {
+    left: 56%;
+    bottom: 4%;
+    width: 27%;
+    z-index: 3;
+    rotate: -8deg;
+    filter: drop-shadow(0 22px 26px rgb(20 40 60 / 0.22));
+  }
+
+  .it-aloe {
+    left: -2%;
+    top: 6%;
+    width: 30%;
+    z-index: 1;
+  }
+
+  .it-petek {
+    right: 2%;
+    top: 2%;
+    width: 20%;
+    z-index: 1;
+  }
+
+  .it-portakal {
+    left: 32%;
+    top: -1%;
+    width: 17%;
+    z-index: 1;
+  }
+
+  .it-nane {
+    left: 0;
+    top: 46%;
+    width: 20%;
+  }
+
+  .it-nane2 {
+    right: -2%;
+    top: 40%;
+    width: 17%;
+  }
+
+  .it-limon {
+    left: 4%;
+    bottom: -2%;
+    width: 18%;
+  }
+
+  .it-d1 {
+    left: 52%;
+    top: 22%;
+    width: 4.5%;
+  }
+
+  .it-d2 {
+    left: 20%;
+    top: 30%;
+    width: 3.5%;
+  }
+
+  .it-d3 {
+    right: 14%;
+    top: 30%;
+    width: 3%;
+  }
+
+  .lbl {
+    position: absolute;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--f-elyazisi);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .lbl::before {
+    content: '';
+    width: 22px;
+    height: 1.5px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .l-aloe {
+    left: 4%;
+    top: 30%;
+  }
+
+  .l-propolis {
+    right: 3%;
+    top: 26%;
+  }
+
+  .l-mentol {
+    left: 1%;
+    top: 66%;
+  }
+
+  /* Phone: keep the label clear of the honeycomb image */
+  .l-narenciye {
+    left: 30%;
+    top: 19%;
+  }
+
+  .home-fayda-copy {
+    display: grid;
+    gap: 28px;
+    min-width: 0;
+  }
+
+  .home-fayda-copy .home-kicker {
+    color: var(--green-text);
+  }
+
+  .home-fayda-copy h2 {
+    line-height: 0.98;
+  }
+
+  .home-fayda-copy em {
+    color: var(--green-text);
+  }
+
+  .ben {
+    display: grid;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ben li {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .ben svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ben h3 {
+    margin: 2px 0 6px;
+    font-family: var(--f-elyazisi);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .ben p {
+    max-width: 46ch;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    .home-fayda-in {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    .home-fayda-vis {
+      width: min(100%, 78svh);
+    }
+
+    .lbl {
+      font-size: clamp(1.2rem, 1.6vw, 1.7rem);
+    }
+
+    .l-narenciye {
+      left: 49%;
+      top: 9%;
+    }
+
+    .ben h3 {
+      font-size: clamp(2rem, 2.3vw, 2.4rem);
+    }
+
+    .ben p {
+      font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    }
+  }
+</style>
