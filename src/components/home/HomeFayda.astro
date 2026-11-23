@@ -18,8 +18,8 @@ const items = [
   { cls: 'aloe', src: aloe, w: 30, speed: -90, rot: -10 },
   { cls: 'petek', src: petek, w: 20, speed: -60, rot: 8 },
   { cls: 'portakal', src: portakal, w: 17, speed: -120, rot: 14 },
-  { cls: 'spray', src: sprey, w: 34, speed: -30, rot: 0, product: true },
-  { cls: 'gel', src: jel, w: 27, speed: -50, rot: 0, product: true },
+  { cls: 'spray', src: sprey, w: 42, speed: -30, rot: 0, product: true },
+  { cls: 'gel', src: jel, w: 34, speed: -50, rot: 0, product: true },
   { cls: 'nane', src: nane, w: 20, speed: -140, rot: -16 },
   { cls: 'nane2', src: nane2, w: 17, speed: -110, rot: 18 },
   { cls: 'limon', src: limon, w: 18, speed: -70, rot: -12 },
@@ -47,13 +47,15 @@ const etiketler = [
           data-rot={it.rot}
           data-product={it.product ? '' : undefined}
         >
-          <Image
-            src={it.src}
-            alt=""
-            widths={[160, 320, 480, 640]}
-            sizes={`(max-width: 899px) ${Math.max(4, Math.round(it.w * 0.9))}vw, ${Math.round(it.w * 6.2)}px`}
-            loading="lazy"
-          />
+          <div class="fl">
+            <Image
+              src={it.src}
+              alt=""
+              widths={[160, 320, 480, 640]}
+              sizes={`(max-width: 899px) ${Math.max(4, Math.round(it.w * 0.9))}vw, ${Math.round(it.w * 6.2)}px`}
+              loading="lazy"
+            />
+          </div>
         </div>
       ))}
       {etiketler.map((e) => (
@@ -161,10 +163,19 @@ const etiketler = [
     height: auto;
   }
 
+  .fl {
+    will-change: transform;
+  }
+
+  /* Hidden while the copies in the ingredients section carry the products */
+  .home-fayda.is-handoff .it[data-product] {
+    visibility: hidden;
+  }
+
   .it-spray {
-    left: 24%;
+    left: 14%;
     bottom: 6%;
-    width: 34%;
+    width: 42%;
     z-index: 3;
     filter: drop-shadow(0 26px 30px rgb(20 40 60 / 0.22));
   }
@@ -172,7 +183,7 @@ const etiketler = [
   .it-gel {
     left: 56%;
     bottom: 4%;
-    width: 27%;
+    width: 34%;
     z-index: 3;
     rotate: -8deg;
     filter: drop-shadow(0 22px 26px rgb(20 40 60 / 0.22));
@@ -200,38 +211,38 @@ const etiketler = [
   }
 
   .it-nane {
-    left: 0;
-    top: 46%;
-    width: 20%;
-  }
-
-  .it-nane2 {
-    right: -2%;
-    top: 40%;
-    width: 17%;
-  }
-
-  .it-limon {
-    left: 4%;
-    bottom: -2%;
+    left: -3%;
+    top: 44%;
     width: 18%;
   }
 
+  .it-nane2 {
+    right: -4%;
+    top: 37%;
+    width: 15%;
+  }
+
+  .it-limon {
+    left: -2%;
+    bottom: -2%;
+    width: 16%;
+  }
+
   .it-d1 {
-    left: 52%;
-    top: 22%;
+    left: 66%;
+    top: 36%;
     width: 4.5%;
   }
 
   .it-d2 {
-    left: 20%;
-    top: 30%;
+    left: 46%;
+    top: 27%;
     width: 3.5%;
   }
 
   .it-d3 {
-    right: 14%;
-    top: 30%;
+    left: 52%;
+    top: 33%;
     width: 3%;
   }
 
@@ -242,7 +253,7 @@ const etiketler = [
     align-items: center;
     gap: 6px;
     font-family: var(--f-elyazisi);
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
@@ -251,7 +262,7 @@ const etiketler = [
 
   .lbl::before {
     content: '';
-    width: 22px;
+    width: 18px;
     height: 1.5px;
     background: currentColor;
     opacity: 0.6;
@@ -259,23 +270,22 @@ const etiketler = [
 
   .l-aloe {
     left: 4%;
-    top: 30%;
+    top: 34%;
   }
 
   .l-propolis {
-    right: 3%;
-    top: 26%;
+    right: 2%;
+    top: 30%;
   }
 
   .l-mentol {
     left: 1%;
-    top: 66%;
+    top: 65%;
   }
 
-  /* Phone: keep the label clear of the honeycomb image */
   .l-narenciye {
-    left: 30%;
-    top: 19%;
+    left: 32%;
+    top: 17%;
   }
 
   .home-fayda-copy {
@@ -344,9 +354,13 @@ const etiketler = [
       font-size: clamp(1.2rem, 1.6vw, 1.7rem);
     }
 
-    .l-narenciye {
-      left: 49%;
-      top: 9%;
+    .lbl::before {
+      width: 22px;
+    }
+
+    .l-propolis {
+      right: 24%;
+      top: 22%;
     }
 
     .ben h3 {

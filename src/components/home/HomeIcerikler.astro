@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { urunler } from '../../data/site';
 import sprey from '../../assets/sahne/sprey-sise.webp';
+import jel from '../../assets/sahne/jel-tup.webp';
 import aloe from '../../assets/sahne/aloe.webp';
 import petek from '../../assets/sahne/petek.webp';
 import nane from '../../assets/sahne/nane.webp';
@@ -15,6 +16,14 @@ const featured = [
   { image: portakal, data: urunler[0].icerik[6] },
 ];
 const other = [urunler[0].icerik[2], urunler[0].icerik[3], urunler[1].icerik[3]];
+
+// Which products contain an ingredient, derived from the product ingredient lists
+const [spreyUrun, jelUrun] = urunler;
+const hangiUrun = (ad: string) =>
+  [
+    { cls: 'sprey', ad: 'Sprey', urun: spreyUrun },
+    { cls: 'jel', ad: 'Jel', urun: jelUrun },
+  ].filter((u) => u.urun.icerik.some((i) => i.ad === ad));
 ---
 
 <section class="home-ingredients" id="icerikler" aria-labelledby="ingredients-title">
@@ -26,14 +35,30 @@ const other = [urunler[0].icerik[2], urunler[0].icerik[3], urunler[1].icerik[3]]
       </h2>
     </div>
     <div class="home-ingredient-stage">
-      <Image
-        class="home-ingredient-bottle"
-        src={sprey}
-        alt="Valerian Ayak Bakım Spreyi"
-        widths={[320, 480, 640]}
-        sizes="(max-width: 900px) 50vw, 360px"
-        loading="lazy"
-      />
+      <div class="home-ingredient-prods">
+        <div class="ic-slot ic-spray" data-ic-slot>
+          <div class="ic-prod" data-ic-prod="spray" data-rot="0">
+            <Image
+              src={sprey}
+              alt="Valerian Ayak Bakım Spreyi"
+              widths={[240, 360, 480, 640]}
+              sizes="(max-width: 899px) 30vw, 380px"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="ic-slot ic-gel" data-ic-slot>
+          <div class="ic-prod" data-ic-prod="gel" data-rot="-4">
+            <Image
+              src={jel}
+              alt="Valerian Ayak Bakım Jeli"
+              widths={[240, 360, 480, 640]}
+              sizes="(max-width: 899px) 30vw, 380px"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
       <div class="home-ingredient-items">
         {featured.map((item, i) => (
           <article class="home-ingredient-item" data-ingredient>
@@ -45,7 +70,17 @@ const other = [urunler[0].icerik[2], urunler[0].icerik[3], urunler[1].icerik[3]]
               loading="lazy"
             />
             <div>
-              <span>0{i + 1}</span>
+              <div class="meta">
+                <span class="no">0{i + 1}</span>
+                <span class="rz">
+                  {hangiUrun(item.data.ad).map((u, k) => (
+                    <Fragment>
+                      {k > 0 && ' · '}
+                      <b class={u.cls}>{u.ad}</b>
+                    </Fragment>
+                  ))}
+                </span>
+              </div>
               <h3>{item.data.ad}</h3>
               <p>{item.data.not}</p>
             </div>
@@ -54,9 +89,17 @@ const other = [urunler[0].icerik[2], urunler[0].icerik[3], urunler[1].icerik[3]]
       </div>
     </div>
     <div class="home-other-ingredients">
-      <span>Formülde ayrıca</span>
+      <span class="lead">Formülde ayrıca</span>
       {other.map((item) => (
-        <span>{item.ad}</span>
+        <span class="chip">
+          {item.ad}
+          {hangiUrun(item.ad).map((u) => (
+            <Fragment>
+              {' · '}
+              <b class={u.cls}>{u.ad}</b>
+            </Fragment>
+          ))}
+        </span>
       ))}
     </div>
   </div>
@@ -69,8 +112,32 @@ const other = [urunler[0].icerik[2], urunler[0].icerik[3], urunler[1].icerik[3]]
     padding-block: clamp(72px, 10vw, 112px);
   }
 
-  .home-ingredient-bottle {
-    display: none;
+  /* Two products side by side: a row on small screens, centred in the stage when pinned */
+  .home-ingredient-prods {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .ic-slot {
+    width: min(30vw, 130px);
+  }
+
+  .ic-gel {
+    width: min(28vw, 120px);
+  }
+
+  .ic-prod {
+    will-change: transform;
+    filter: drop-shadow(0 14px 16px rgb(20 40 60 / 0.18));
+  }
+
+  .ic-prod :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .home-ingredient-items {
@@ -94,9 +161,30 @@ const other = [urunler[0].icerik[2], urunler[0].icerik[3], urunler[1].icerik[3]]
     object-fit: contain;
   }
 
-  .home-ingredient-item span {
+  .home-ingredient-item .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
     font-size: 0.65rem;
     color: var(--muted);
+  }
+
+  .rz {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .rz b {
+    font-weight: 700;
+  }
+
+  b.sprey {
+    color: var(--green-text);
+  }
+
+  b.jel {
+    color: var(--blue-text);
   }
 
   .home-ingredient-item h3 {
@@ -124,7 +212,12 @@ const other = [urunler[0].icerik[2], urunler[0].icerik[3], urunler[1].icerik[3]]
     font-size: 0.76rem;
   }
 
-  .home-other-ingredients span:first-child {
+  .home-other-ingredients .chip .rz,
+  .home-other-ingredients .chip b {
+    font-size: 0.68rem;
+  }
+
+  .home-other-ingredients .lead {
     border: 0;
     padding-inline: 0;
     font-weight: 700;
@@ -162,17 +255,21 @@ const other = [urunler[0].icerik[2], urunler[0].icerik[3], urunler[1].icerik[3]]
     min-height: 0;
   }
 
-  .home-ingredients.is-pinned .home-ingredient-bottle {
-    display: block;
+  .home-ingredients.is-pinned .home-ingredient-prods {
     position: absolute;
-    left: 50%;
-    top: 0;
-    height: 100%;
-    width: auto;
-    max-width: 30%;
-    transform: translateX(-50%);
-    object-fit: contain;
-    filter: drop-shadow(0 25px 25px rgb(20 40 60 / 0.16));
+    inset: 0;
+    align-items: center;
+    gap: clamp(8px, 1.4vw, 24px);
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .home-ingredients.is-pinned .ic-slot {
+    width: min(19vw, 40svh, 380px);
+  }
+
+  .home-ingredients.is-pinned .ic-gel {
+    width: min(18vw, 37svh, 356px);
   }
 
   .home-ingredients.is-pinned .home-ingredient-items {

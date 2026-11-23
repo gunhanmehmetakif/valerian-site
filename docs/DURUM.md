@@ -21,10 +21,11 @@ Kararlar PRD karar kaydında (2026-11-21, 2026-11-22). Örnek siteler `örn/` (T
 ## 2026-11-23: Ana sayfa 2. bölümü yenilendi (commit edilmedi)
 Kullanıcı kararı (PRD): Rutin ve "Bir günün hikâyesi" iptal. Hero'dan sonra `HomeSohbet` ("Evin grubu": CSS sticky sohbet penceresi, kaydırdıkça mesaj; veri `icerik.ts` `sohbet`) + `HomeFayda` ("Ne işe yarar": ürün, uçuşan içerikler, üç fayda; veri `faydalar`). Script `scripts/home/sohbet.ts`, `fayda.ts`; `HomeRutin`/`rutin.ts` silindi (`rutin` verisi kullanım rehberi için duruyor). Önce telefon, buton yok. Önizleme dosyaları `tasarim/bolum2/` (onizleme.html eski A/C/D, onizleme-2.html seçilen).
 - Doğrulama: build (15 sayfa) ve check 0 hata; 360/390/1280/1440/1920 + hareket azaltma ekran görüntüsü kontrolü.
-- Açık: kullanıcının tarayıcıda görmesi, gerçek telefonda sticky/adres çubuğu testi, commit/deploy onayı.
+- Canlıda (9c8606d). Ardından: Fayda ürünleri büyüdü + idle float, İçerikler iki ürünlü + ürün rozetleri (site.ts'ten), Fayda→İçerikler ürün geçişi (`scripts/home/gecis.ts`).
+- Açık: gerçek telefonda sticky/adres çubuğu ve geçiş testi.
 
 ## Sıradaki
-1. Kullanıcı 2. bölümü tarayıcıda onaylasın; gerekirse ince ayar.
+1. Gerçek telefonda 2. bölüm ve geçiş testi; gerekirse ince ayar.
 2. Telefonda İçerikler bölümü: yana kaydırmalı büyük kartlar. Ana sayfanın kalanını gözden geçir.
 3. Ana sayfa onayı → ürün sayfaları → kalan 11 sayfa.
 4. Lighthouse, gerçek telefon testi. Commit ve canlıya yayın yalnız kullanıcı onayıyla.
