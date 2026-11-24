@@ -18,7 +18,7 @@ const boxImages = [spreyKutu, jelKutu];
   </div>
   <div class="home-product-grid">
     {urunler.map((urun, i) => (
-      <article class:list={['home-product-card', urun.tema]}>
+      <article class:list={['home-product-card', urun.tema]} data-gecis-kapsam>
         <div class="home-product-art">
           {i < 2 ? (
             <>
@@ -32,6 +32,7 @@ const boxImages = [spreyKutu, jelKutu];
               />
               <Image
                 class="home-product-front"
+                data-gecis={urun.tema}
                 src={productImages[i]}
                 alt={urun.ad}
                 widths={[320, 480, 640]}
@@ -43,6 +44,7 @@ const boxImages = [spreyKutu, jelKutu];
             <>
               <Image
                 class="home-product-set-spray"
+                data-gecis="sprey"
                 src={sprey}
                 alt="Valerian sprey"
                 widths={[240, 360, 480]}
@@ -51,6 +53,7 @@ const boxImages = [spreyKutu, jelKutu];
               />
               <Image
                 class="home-product-set-gel"
+                data-gecis="jel"
                 src={jel}
                 alt="Valerian jel"
                 widths={[240, 360, 480]}

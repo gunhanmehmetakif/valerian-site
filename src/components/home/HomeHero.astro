@@ -54,8 +54,8 @@ const productImages = [sprey, jel];
     </div>
     <div class="home-hero-products">
       {urunler.slice(0, 2).map((urun, i) => (
-        <figure class:list={['home-hero-product', urun.tema]}>
-          <a class="home-hero-art" href={`/${urun.slug}/`}>
+        <figure class:list={['home-hero-product', urun.tema]} data-gecis-kapsam>
+          <a class="home-hero-art" href={`/${urun.slug}/`} data-gecis={urun.tema}>
             <Image
               src={productImages[i]}
               alt={urun.kisaAd}

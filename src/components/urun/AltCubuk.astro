@@ -1,0 +1,188 @@
+---
+import type { Urun } from '../../data/site';
+import SatinAlPaneli from './SatinAlPaneli.astro';
+interface Props {
+  urun: Urun;
+}
+const { urun } = Astro.props;
+---
+
+<div class="u-bar" data-u-bar inert>
+  <button type="button" class="u-bar-btn" data-u-bar-open aria-haspopup="dialog" aria-controls="u-buy-dialog">
+    <span class="u-bar-name">{urun.kisaAd}</span>
+    <span class="u-bar-go">Satın al</span>
+  </button>
+</div>
+
+<dialog id="u-buy-dialog" class="u-sheet" aria-labelledby="u-sheet-title" data-u-sheet>
+  <div class="u-sheet-head">
+    <div>
+      <h2 id="u-sheet-title">Satın al</h2>
+      <p>{urun.kisaAd}</p>
+    </div>
+    <button type="button" class="u-sheet-close" data-u-sheet-close>
+      Kapat
+    </button>
+  </div>
+  <SatinAlPaneli urun={urun} id="satin-al-liste" compact />
+</dialog>
+
+<style>
+  .u-bar,
+  .u-sheet {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .u-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 45;
+      display: block;
+      transform: translateY(160%);
+      opacity: 0;
+      transition:
+        transform 0.35s var(--egri),
+        opacity 0.25s;
+      pointer-events: none;
+    }
+
+    .u-bar.is-visible {
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .u-bar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 56px;
+      padding: 6px 6px 6px 22px;
+      background: var(--ink);
+      border: 0;
+      border-radius: var(--r-hap);
+      box-shadow: 0 14px 34px rgb(20 40 60 / 0.35);
+      color: var(--cream);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .u-bar-btn:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 3px;
+    }
+
+    .u-bar-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.95rem;
+    }
+
+    .u-bar-go {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 22px;
+      background: var(--yesil);
+      border-radius: var(--r-hap);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .u-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86dvh;
+      margin: auto auto 0;
+      padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+      border: 0;
+      border-radius: 28px 28px 0 0;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .u-sheet[open] {
+      display: block;
+      animation: u-sheet-in 280ms var(--egri);
+    }
+
+    .u-sheet[open].is-closing {
+      animation: u-sheet-out 220ms ease forwards;
+    }
+
+    .u-sheet::backdrop {
+      background: rgb(20 40 60 / 0.55);
+    }
+
+    .u-sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .u-sheet-head h2 {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .u-sheet-head p {
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .u-sheet-close {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 16px;
+      background: transparent;
+      border: 1px solid var(--ink);
+      border-radius: var(--r-hap);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .u-sheet-close:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+  }
+
+  @keyframes u-sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes u-sheet-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .u-bar {
+      transition: none;
+    }
+
+    .u-sheet[open],
+    .u-sheet[open].is-closing {
+      animation: none;
+    }
+  }
+</style>

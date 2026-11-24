@@ -1,4 +1,4 @@
-# DURUM (güncelleme: 2026-11-23)
+# DURUM (güncelleme: 2026-11-24)
 
 ## Ne
 Valerian (Dağcı Doğal) ayak bakım ürünleri tanıtım sitesi. Satış yok, pazaryerlerine yönlendirme var. Astro 7 statik. Canlı: https://valeriankozmetik.com (Coolify `valerian-site`, `main` push → deploy). 2026-11-22 yeni ana sayfa canlıda (commit da9e32e); diğer 14 sayfa eski tasarımda. `tasarim/`, `örn/`, `.impeccable/` repoya girmez (.gitignore).
@@ -12,11 +12,7 @@ Kararlar PRD karar kaydında (2026-11-21, 2026-11-22). Örnek siteler `örn/` (T
 - Doğrulama: build hatasız (15 sayfa). Agent'lar 1280/1440/1920/390/360'ta Playwright ekran görüntüsüyle kontrol etti. Kullanıcı hero ve rutini tarayıcıda gördü, beğendi, düzeltme istedi (yapıldı).
 - Diğer 14 sayfa eski tasarımda (yalnız header ve footer yeni).
 
-## 2026-11-22 (akşam): yapı düzenleme + hata düzeltme (commit edilmedi)
-- Kod yapısı bölündü (PRD karar kaydı): `styles/tokens|base|legacy|home.css`, `components/layout|home|ui|legacy/`, `scripts/home/`, `scripts/menu.ts`. Prettier + `astro check` (0 hata). Taşıma piksel karşılaştırmasıyla doğrulandı (15 sayfa × 390/1440, fark 0).
-- Mobil menü `<dialog>` ile yeniden yazıldı (kaydırınca çökme, alt çubuğun üste binmesi, kaydırma kilidi, Esc düzeldi; her sayfada aynı krem tasarım). 390/360/820'de 12 senaryo testi geçti.
-- Ana sayfa: rutin altındaki tekrar eden ürün kartları kaldırıldı (her genişlikte), içerik kartları telefonda düzeldi, set kartı taşması, SSS zemini, 44px dokunma alanları, footer tekrar cümlesi. `site.ts` çift init ve observer sızıntısı düzeldi.
-- Açık: gerçek iPhone'da menü testi; değişiklikler commit/deploy bekliyor (kullanıcı onayı).
+## 2026-11-22: yapı bölündü (styles/components/scripts), mobil menü `<dialog>`, ana sayfa düzeltmeleri. Canlıda.
 
 ## 2026-11-23: Ana sayfa 2. bölümü yenilendi (commit edilmedi)
 Kullanıcı kararı (PRD): Rutin ve "Bir günün hikâyesi" iptal. Hero'dan sonra `HomeSohbet` ("Evin grubu": CSS sticky sohbet penceresi, kaydırdıkça mesaj; veri `icerik.ts` `sohbet`) + `HomeFayda` ("Ne işe yarar": ürün, uçuşan içerikler, üç fayda; veri `faydalar`). Script `scripts/home/sohbet.ts`, `fayda.ts`; `HomeRutin`/`rutin.ts` silindi (`rutin` verisi kullanım rehberi için duruyor). Önce telefon, buton yok. Önizleme dosyaları `tasarim/bolum2/` (onizleme.html eski A/C/D, onizleme-2.html seçilen).
@@ -24,10 +20,15 @@ Kullanıcı kararı (PRD): Rutin ve "Bir günün hikâyesi" iptal. Hero'dan sonr
 - Canlıda (9c8606d). Ardından: Fayda ürünleri büyüdü + idle float, İçerikler iki ürünlü + ürün rozetleri (site.ts'ten), Fayda→İçerikler ürün geçişi (`scripts/home/gecis.ts`).
 - Açık: gerçek telefonda sticky/adres çubuğu ve geçiş testi.
 
+## 2026-11-24: Ürün sayfası yeni tasarımda (canlıya alındı)
+Plan artifact'ı: https://claude.ai/artifact/NJMszVPCZ2MKGDaxMG95Zd (kalan sayfalar, sıra, örnek tasarımlar, açık kararlar). `[slug].astro` + `components/urun/*` + `scripts/urun/*`; kanal kaydı `site.ts` (`kanalBilgi`, dagcidogal önde); `Base.astro` productBar yerine `slot="bottom"`; ana sayfa→ürün paylaşılan görsel geçişi `scripts/gecisUrun.ts`. Ekran görüntüleri `tasarim/urun-sayfasi/`, `tasarim/urun-gecis/`.
+- Bilinen: telefonda karttan gelip geri dönünce görsel önce hero'ya iner, sonra sayfa karta atlar; masaüstünde karttan geri dönünce sayfa en üstte açılır. `legacy.css` `.mobile-buy` kuralları artık kullanılmıyor.
+- Açık kararlar (artifact "Kararlar"): platform listesi ve linkleri, ürünler gündüz/gece düzeni, SSS sohbet görünümü, WhatsApp konuları, "23 yıl", 404 esprisi. Ana sayfa ürün kartı "Satın al" hâlâ Trendyol'a gidiyor.
+
 ## Sıradaki
 1. Gerçek telefonda 2. bölüm ve geçiş testi; gerekirse ince ayar.
 2. Telefonda İçerikler bölümü: yana kaydırmalı büyük kartlar. Ana sayfanın kalanını gözden geçir.
-3. Ana sayfa onayı → ürün sayfaları → kalan 11 sayfa.
+3. Sıradaki adım: Ürünler + Nereden alınır (plan adım 2), sonra kalan sayfalar planın sırasıyla.
 4. Lighthouse, gerçek telefon testi. Commit ve canlıya yayın yalnız kullanıcı onayıyla.
 
 ## Çalışma düzeni (bu proje)

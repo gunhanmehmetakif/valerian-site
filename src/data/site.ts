@@ -30,6 +30,23 @@ export const site = {
 
 export type Kanal = { ad: string; url: string; not?: string };
 
+// Per-channel display info, keyed by channel name (Kanal.ad).
+// New platform: drop its logo into src/assets/kanal/ and add one line here (logo = file name; omit for a text-only channel).
+// `bizim` marks our own store (always listed first and featured); `sira` orders the others.
+export type KanalBilgi = { logo?: string; bizim?: boolean; sira: number };
+
+export const kanalBilgi: Record<string, KanalBilgi> = {
+  'dagcidogal.com': { logo: 'dagcidogal.webp', bizim: true, sira: 0 },
+  Trendyol: { logo: 'trendyol.svg', sira: 1 },
+  Hepsiburada: { logo: 'hepsiburada.svg', sira: 2 },
+};
+
+// Own store first, then by `sira`; unknown channels go last in their given order.
+export function siraliKanallar(kanallar: Kanal[]): Kanal[] {
+  const rank = (k: Kanal) => (kanalBilgi[k.ad]?.bizim ? -1 : (kanalBilgi[k.ad]?.sira ?? 99));
+  return [...kanallar].sort((a, b) => rank(a) - rank(b));
+}
+
 export type Urun = {
   slug: string;
   tema: 'sprey' | 'jel' | 'set';

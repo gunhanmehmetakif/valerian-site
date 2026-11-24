@@ -1,0 +1,371 @@
+---
+import { Image } from 'astro:assets';
+import { site, type Urun } from '../../data/site';
+import SatinAlPaneli from './SatinAlPaneli.astro';
+import { ucusanlar } from './icerikGorsel';
+import sprey from '../../assets/sahne/sprey-sise.webp';
+import jel from '../../assets/sahne/jel-tup.webp';
+interface Props {
+  urun: Urun;
+  icerik: { ad: string; not: string }[];
+}
+const { urun, icerik } = Astro.props;
+const floats = ucusanlar(icerik);
+const isSet = urun.tema === 'set';
+const products = isSet ? [sprey, jel] : urun.tema === 'jel' ? [jel] : [sprey];
+const productAlts = isSet
+  ? ['Valerian Ayak Bakım Spreyi 35 ml', 'Valerian Ayak Bakım Jeli 25 ml']
+  : [`${urun.ad} ${urun.miktar}`];
+const productClass = (i: number) => (isSet ? (i === 0 ? 'sprey' : 'jel') : urun.tema);
+---
+
+<section class="u-sahne" aria-labelledby="u-baslik">
+  <div class="container">
+    <nav class="u-crumbs" aria-label="Kırıntı yolu">
+      <a href="/">Ana sayfa</a>
+      <span aria-hidden="true">/</span>
+      <a href="/urunler/">Ürünler</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{urun.kisaAd}</span>
+    </nav>
+  </div>
+  <div class="u-stage" data-u-stage>
+    <div class="u-halo" aria-hidden="true"></div>
+    <span class="u-word" aria-hidden="true" data-u-word>
+      {urun.elYazisi}
+    </span>
+    {floats.map((image, i) => (
+      <div class={`u-float u-float-${i + 1}`} data-depth={(i % 3) + 1} data-u-float>
+        <Image src={image} alt="" widths={[120, 240, 360]} sizes="(max-width: 700px) 70px, 160px" loading="eager" />
+      </div>
+    ))}
+    <div class:list={['u-products', { 'is-set': isSet }]} data-u-products>
+      {products.map((image, i) => (
+        <div
+          class={`u-product u-product-${productClass(i)}`}
+          data-u-product
+          style={`view-transition-name: urun-${productClass(i)}`}
+        >
+          <Image
+            src={image}
+            alt={productAlts[i]}
+            widths={[320, 480, 640, 800]}
+            sizes="(max-width: 700px) 60vw, 420px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="container u-info">
+    <div class="u-info-copy" data-u-copy>
+      <p class="u-kicker">
+        {site.marka} · {urun.miktar}
+      </p>
+      <h1 id="u-baslik">{urun.kisaAd}</h1>
+      <p class="u-ozet">{urun.ozet}</p>
+    </div>
+    <div class="u-info-buy" data-u-panel>
+      <SatinAlPaneli urun={urun} id="satin-al" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .u-sahne {
+    --stage-h: clamp(330px, calc(100svh - 480px), 580px);
+    --ph: min(calc(var(--stage-h) - 8px), 52vw);
+    position: relative;
+    overflow: hidden;
+    padding-bottom: clamp(36px, 5vw, 64px);
+  }
+
+  .u-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    min-height: 44px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .u-crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .u-crumbs a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .u-crumbs [aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .u-stage {
+    position: relative;
+    height: var(--stage-h);
+    isolation: isolate;
+  }
+
+  .u-halo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(48vw, 560px, calc(var(--stage-h) * 1.2));
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--t-halo), transparent 70%);
+    z-index: -1;
+  }
+
+  .u-word {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    font: 600 min(calc(var(--stage-h) * 0.85), 34vw) / 1 var(--f-elyazisi);
+    white-space: nowrap;
+    color: var(--t-word);
+    z-index: 0;
+    user-select: none;
+  }
+
+  .u-products {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .u-product {
+    flex: none;
+    height: var(--ph);
+    filter: drop-shadow(0 28px 22px rgb(20 40 60 / 0.2));
+  }
+
+  .u-product :global(img) {
+    display: block;
+    width: auto;
+    height: 100%;
+  }
+
+  .u-product-sprey {
+    transform: rotate(-5deg);
+  }
+
+  .u-product-jel {
+    transform: rotate(5deg);
+  }
+
+  .is-set .u-product-sprey {
+    position: relative;
+    z-index: 1;
+  }
+
+  .is-set .u-product-jel {
+    position: relative;
+    z-index: 2;
+    margin-left: calc(var(--ph) * -0.1);
+    transform: translateY(3%) rotate(6deg);
+  }
+
+  /* Floating ingredient pieces: nine slots, filled in order */
+  .u-float {
+    position: absolute;
+    z-index: 1;
+    width: clamp(60px, 9vw, 140px);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .u-float :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 16px 16px rgb(20 40 60 / 0.1));
+  }
+
+  .u-float-1 {
+    left: 9%;
+    top: 4%;
+  }
+
+  .u-float-2 {
+    right: 11%;
+    top: 3%;
+  }
+
+  .u-float-3 {
+    left: 17%;
+    bottom: 4%;
+  }
+
+  .u-float-4 {
+    right: 18%;
+    bottom: 5%;
+  }
+
+  .u-float-5 {
+    left: 2%;
+    top: 36%;
+    width: clamp(60px, 8vw, 118px);
+  }
+
+  .u-float-6 {
+    right: 1%;
+    top: 38%;
+    width: clamp(60px, 8vw, 118px);
+  }
+
+  .u-float-7 {
+    left: 28%;
+    top: 8%;
+    width: 60px;
+  }
+
+  .u-float-8 {
+    right: 30%;
+    top: 9%;
+    width: 72px;
+  }
+
+  .u-float-9 {
+    right: 6%;
+    bottom: 7%;
+    width: 54px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .u-float :global(img) {
+      animation: u-bob 7s ease-in-out infinite;
+    }
+
+    .u-float:nth-of-type(2n) :global(img) {
+      animation-delay: -3s;
+    }
+
+    .u-product :global(img) {
+      animation: u-bob 6s ease-in-out infinite;
+    }
+
+    @keyframes u-bob {
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+  }
+
+  .u-info {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+    margin-top: clamp(12px, 2vw, 24px);
+  }
+
+  .u-kicker {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    color: var(--t-accent);
+  }
+
+  .u-info-copy h1 {
+    margin-top: 8px;
+    font-size: clamp(2.3rem, 4.4vw, 4rem);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .u-ozet {
+    margin-top: 14px;
+    max-width: 38ch;
+    font-size: 1.08rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 1239px) and (min-width: 901px) {
+    .u-float-5,
+    .u-float-6,
+    .u-float-9 {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .u-sahne {
+      --stage-h: clamp(300px, 46svh, 410px);
+      --ph: min(calc(var(--stage-h) - 30px), 70vw);
+    }
+
+    .u-info {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .u-word {
+      font-size: min(calc(var(--stage-h) * 0.8), 52vw);
+    }
+
+    .u-halo {
+      width: min(80vw, calc(var(--stage-h) * 1.2));
+    }
+
+    /* Phones: four floating pieces, about 22% of the width each, two per side */
+    .u-float {
+      width: clamp(96px, 30vw, 125px);
+    }
+
+    .u-float-5,
+    .u-float-6,
+    .u-float-7,
+    .u-float-8,
+    .u-float-9 {
+      display: none;
+    }
+
+    .u-float-1 {
+      left: -3%;
+      top: 2%;
+    }
+
+    .u-float-2 {
+      right: -3%;
+      top: 25%;
+      bottom: auto;
+    }
+
+    .u-float-3 {
+      left: -2%;
+      top: auto;
+      bottom: 3%;
+    }
+
+    .u-float-4 {
+      right: -2%;
+      top: auto;
+      bottom: 1%;
+    }
+
+    .is-set .u-products {
+      --ph: min(calc(var(--stage-h) - 50px), 60vw);
+    }
+
+    .is-set .u-product-jel {
+      margin-left: calc(var(--ph) * -0.14);
+    }
+  }
+</style>

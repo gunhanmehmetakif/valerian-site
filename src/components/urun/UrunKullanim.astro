@@ -1,0 +1,104 @@
+---
+import Ayakizi from '../ui/Ayakizi.astro';
+import UrunBaslik from './UrunBaslik.astro';
+interface Props {
+  adimlar: string[];
+}
+const { adimlar } = Astro.props;
+---
+
+<section class="u-use" aria-labelledby="u-use-baslik">
+  <div class="container">
+    <UrunBaslik kicker="Adım adım" baslik="Nasıl kullanılır?" id="u-use-baslik" />
+    <ol class="u-steps" style={`--n: ${adimlar.length}`}>
+      {adimlar.map((adim, i) => (
+        <li class="u-step" data-u-step>
+          <span class="u-step-foot" aria-hidden="true" style={`--flip: ${i % 2 ? -1 : 1}`}>
+            <Ayakizi />
+          </span>
+          <span class="u-step-no">{String(i + 1).padStart(2, '0')}</span>
+          <p>{adim}</p>
+        </li>
+      ))}
+    </ol>
+    <a class="home-button home-button-outline u-use-link" href="/kullanim-rehberi/">
+      Kullanım rehberini gör ↗
+    </a>
+  </div>
+</section>
+
+<style>
+  .u-use {
+    padding-block: clamp(56px, 8vw, 96px);
+    background: var(--surface);
+  }
+
+  .u-steps {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .u-step {
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+    padding: 24px 26px 28px;
+    background: var(--t-zemin);
+    border-radius: var(--radius);
+  }
+
+  .u-step-foot {
+    position: absolute;
+    right: 14px;
+    top: 10px;
+    width: 74px;
+    height: 118px;
+    color: var(--t-accent);
+    opacity: 0.16;
+    transform: scaleX(var(--flip)) rotate(calc(var(--flip) * 12deg));
+  }
+
+  .u-step-no {
+    position: relative;
+    display: block;
+    font: 400 clamp(3.4rem, 6vw, 5rem) / 1 var(--serif);
+    color: var(--t-accent);
+  }
+
+  .u-step p {
+    position: relative;
+    margin-top: 16px;
+    padding-right: 48px;
+    font-size: 1.04rem;
+  }
+
+  .u-use-link {
+    margin-top: 28px;
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 800px) {
+    .u-steps {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .u-step {
+      min-height: 0;
+      padding: 18px 20px 22px;
+    }
+
+    .u-step-no {
+      font-size: 3rem;
+    }
+
+    .u-step-foot {
+      width: 52px;
+      height: 84px;
+    }
+  }
+</style>

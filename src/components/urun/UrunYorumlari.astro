@@ -1,0 +1,102 @@
+---
+import { yorumlar, yorumKaynak } from '../../data/icerik';
+import UrunBaslik from './UrunBaslik.astro';
+// Same four reviews the home page shows (no health-result claims, see docs/IFADELER.md).
+const secilen = [yorumlar[4], yorumlar[5], yorumlar[6], yorumlar[8]];
+---
+
+<section class="u-reviews" aria-labelledby="u-reviews-baslik">
+  <div class="container">
+    <UrunBaslik kicker="Gerçek yorumlar" baslik="Kullananlar ne diyor?" id="u-reviews-baslik" />
+    <div class="u-review-grid">
+      {secilen.map((item) => (
+        <blockquote class="u-review">
+          <span class="u-quote" aria-hidden="true">
+            “
+          </span>
+          <p>{item.metin}</p>
+          <footer>
+            <strong>{item.ad}</strong>
+            <span>
+              {item.tarih} · {item.kaynak}
+            </span>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+    <p class="u-review-source">
+      Yorumlar Trendyol’daki müşteri değerlendirmelerinden alınmıştır.{' '}
+      <a href={yorumKaynak.url} target="_blank" rel="noopener">
+        Kaynağı gör ↗
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .u-reviews {
+    padding-block: clamp(56px, 8vw, 96px);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .u-reviews :global(.u-intro .u-kicker) {
+    color: #d7e9c4;
+  }
+
+  .u-review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .u-review {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background: #22394e;
+    border: 1px solid #596c7e;
+    border-radius: var(--radius);
+  }
+
+  .u-quote {
+    font: 4.4rem / 0.7 var(--serif);
+  }
+
+  .u-review p {
+    margin: 16px 0 auto;
+    font: 1.5rem / 1.25 var(--serif);
+  }
+
+  .u-review footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #596c7e;
+    font-size: 0.78rem;
+  }
+
+  .u-review-source {
+    margin-top: 20px;
+    font-size: 0.78rem;
+  }
+
+  .u-review-source a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #fff;
+  }
+
+  @media (max-width: 760px) {
+    .u-review-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .u-review p {
+      font-size: 1.3rem;
+    }
+  }
+</style>

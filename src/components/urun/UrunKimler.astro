@@ -1,0 +1,63 @@
+---
+import Ayakizi from '../ui/Ayakizi.astro';
+import UrunBaslik from './UrunBaslik.astro';
+interface Props {
+  kimler: string[];
+}
+const { kimler } = Astro.props;
+---
+
+<section class="u-kimler" aria-labelledby="u-kimler-baslik">
+  <div class="container">
+    <UrunBaslik kicker="Size uyar mı" baslik="Kimler tercih eder?" id="u-kimler-baslik" />
+    <ul class="u-kimler-list">
+      {kimler.map((item) => (
+        <li>
+          <span class="u-kimler-icon" aria-hidden="true">
+            <Ayakizi />
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .u-kimler {
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+
+  .u-kimler-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .u-kimler-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: var(--surface);
+    border: 1px solid rgb(20 40 60 / 0.12);
+    border-radius: var(--r-orta);
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  .u-kimler-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 11px;
+    background: var(--t-zemin);
+    border-radius: 50%;
+    color: var(--t-accent);
+  }
+</style>

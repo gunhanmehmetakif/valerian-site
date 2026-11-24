@@ -15,6 +15,7 @@ Dağcı Doğal'ın Valerian ayak bakım ürünleri (sprey 35 ml, jel 25 ml, set)
 - Görseller: `src/assets/sahne/` (yeni tasarım, saydam WebP), `src/assets/urun/` (eski). Tasarım çalışma dosyaları: `tasarim/`. Örnek siteler: `örn/`.
 - Komutlar: `npm run build`, `npm run check` (astro check), `npm run format`, `npx astro preview --port 4329`.
 - Yayın: Dockerfile + nginx.conf → Coolify (`valerian-site`), `main`e push sonrası deploy. Push yalnız kullanıcı onayıyla.
+- **Her deploy öncesi sürüm artırılır** (kullanıcı kararı 2026-11-24): `src/layouts/Base.astro`'daki ikon bağlantılarında `?v=N` sayısı bir artırılır (`/favicon.svg?v=N`, `/apple-touch-icon.png?v=N`), sonra build + push. Sebep: Cloudflare `public/` dosyalarını 4 saat önbellekte tutuyor, tarayıcı da favicon'u saklıyor; adres değişmezse yeni dosya görünmez. `public/`e sabit adla yeni dosya eklenirse onun bağlantısı da `?v=N` alır.
 
 ## Kurallar
 - Kozmetik ürün: tedavi, mantar, antibakteriyel gibi iddialar yasak. Her metin ve görsel `docs/IFADELER.md`'ye uyar. Uydurma yorum, fiyat ya da belge kullanılmaz.

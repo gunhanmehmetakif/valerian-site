@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import { siraliKanallar, urunler, type Urun } from '../../data/site';
+import UrunBaslik from './UrunBaslik.astro';
+import sprey from '../../assets/sahne/sprey-sise.webp';
+import jel from '../../assets/sahne/jel-tup.webp';
+import spreyKutu from '../../assets/sahne/sprey-kutu.webp';
+import jelKutu from '../../assets/sahne/jel-kutu.webp';
+interface Props {
+  urun: Urun;
+}
+const { urun } = Astro.props;
+// Other products: sprey page -> jel, jel page -> sprey, set page -> both.
+const others = urunler.filter((item) => item.slug !== urun.slug && item.tema !== 'set');
+const art = { sprey: [spreyKutu, sprey], jel: [jelKutu, jel] } as const;
+---
+
+<section class="u-cross" aria-labelledby="u-cross-baslik">
+  <div class="container">
+    <UrunBaslik kicker="Rutini tamamlayın" baslik="Diğer ürünler" id="u-cross-baslik" />
+    <div class="u-cross-grid">
+      {others.map((item) => {
+        const [box, front] = art[item.tema as 'sprey' | 'jel'];
+        return (
+          <article class:list={['u-cross-card', item.tema]}>
+            <div class="u-cross-art">
+              <Image
+                class="u-cross-box"
+                src={box}
+                alt=""
+                widths={[240, 360, 480]}
+                sizes="(max-width: 700px) 55vw, 260px"
+                loading="lazy"
+              />
+              <Image
+                class="u-cross-front"
+                src={front}
+                alt={item.ad}
+                widths={[320, 480, 640]}
+                sizes="(max-width: 700px) 55vw, 300px"
+                loading="lazy"
+              />
+            </div>
+            <div class="u-cross-copy">
+              <span class="u-cross-hand">{item.elYazisi}</span>
+              <h3>{item.kisaAd}</h3>
+              <p>{item.ozet}</p>
+              <div class="u-cross-links">
+                <a href={`/${item.slug}/`}>İncele ↗</a>
+                <a
+                  href={siraliKanallar(item.kanallar)[0].url}
+                  target="_blank"
+                  rel="noopener sponsored"
+                  aria-label={`${item.kisaAd} satın al, yeni sekme`}
+                >
+                  Satın al ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .u-cross {
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+
+  .u-cross-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 400px));
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .u-cross-card {
+    min-width: 0;
+    background: #edf2e6;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .u-cross-card.jel {
+    background: #e7f3f8;
+  }
+
+  .u-cross-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 320px;
+  }
+
+  .u-cross-art :global(img) {
+    position: absolute;
+    max-width: 70%;
+    height: 85%;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 14px rgb(20 40 60 / 0.14));
+    transition: transform 0.5s;
+  }
+
+  .u-cross-art :global(.u-cross-box) {
+    transform: translate(-14%, -2%) rotate(-7deg);
+    opacity: 0.8;
+  }
+
+  .u-cross-art :global(.u-cross-front) {
+    transform: translate(14%, 4%) rotate(5deg);
+  }
+
+  .u-cross-card:hover .u-cross-art :global(.u-cross-front) {
+    transform: translate(14%, -4%) rotate(10deg);
+  }
+
+  .u-cross-copy {
+    padding: 0 28px 30px;
+  }
+
+  .u-cross-hand {
+    font: 600 2.8rem var(--f-elyazisi);
+    color: var(--green-text);
+  }
+
+  .jel .u-cross-hand {
+    color: var(--blue-text);
+  }
+
+  .u-cross-copy h3 {
+    margin: 4px 0 10px;
+  }
+
+  .u-cross-copy p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .u-cross-links {
+    display: flex;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .u-cross-links a {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 5px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .u-cross-links a:last-child {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  @media (max-width: 700px) {
+    .u-cross-art {
+      height: 280px;
+    }
+  }
+</style>

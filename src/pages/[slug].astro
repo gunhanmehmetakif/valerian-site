@@ -1,23 +1,27 @@
 ﻿---
 import type { GetStaticPaths } from 'astro';
 import Base from '../layouts/Base.astro';
-import UrunGorsel from '../components/legacy/UrunGorsel.astro';
-import UrunKart from '../components/legacy/UrunKart.astro';
-import KanalDugmeleri from '../components/ui/KanalDugmeleri.astro';
 import Video from '../components/ui/Video.astro';
-import Yorumlar from '../components/legacy/Yorumlar.astro';
 import SSS from '../components/ui/SSS.astro';
 import JsonLd from '../components/ui/JsonLd.astro';
-import Ayakizi from '../components/ui/Ayakizi.astro';
+import UrunSahne from '../components/urun/UrunSahne.astro';
+import UrunBaslik from '../components/urun/UrunBaslik.astro';
+import UrunIcindekiler from '../components/urun/UrunIcindekiler.astro';
+import UrunKullanim from '../components/urun/UrunKullanim.astro';
+import UrunKimler from '../components/urun/UrunKimler.astro';
+import UrunYorumlari from '../components/urun/UrunYorumlari.astro';
+import UrunCapraz from '../components/urun/UrunCapraz.astro';
+import AltCubuk from '../components/urun/AltCubuk.astro';
 import { site, urunler, type Urun } from '../data/site';
 import { videolar, sss } from '../data/icerik';
-import spreyImage from '../assets/urun/sprey.webp';
-import jelImage from '../assets/urun/jel.webp';
+import spreyImage from '../assets/sahne/sprey-sise.webp';
+import jelImage from '../assets/sahne/jel-tup.webp';
 export const getStaticPaths = (() =>
   urunler.map((urun) => ({ params: { slug: urun.slug }, props: { urun } }))) satisfies GetStaticPaths;
 const { urun } = Astro.props as { urun: Urun };
 const productVideos = videolar.filter((video) => video.urunler.includes(urun.slug));
 const questions = [...urun.sss, ...(sss.find((item) => item.kategori === 'Kullanım')?.sorular ?? [])];
+// The set has no list of its own: it shows the union of both products' ingredients.
 const ingredients = urun.icerik.length
   ? urun.icerik
   : [
@@ -72,165 +76,181 @@ const structured = [
 ];
 ---
 
-<Base
-  title={urun.baslik}
-  description={urun.meta}
-  tema={urun.tema}
-  type="product"
-  image={productImages[0]}
-  productBar={{ name: urun.kisaAd }}
->
+<Base title={urun.baslik} description={urun.meta} tema={urun.tema} type="product" image={productImages[0]}>
   <JsonLd slot="head" data={structured} />
-  <section class="product-hero">
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Kırıntı yolu">
-        <a href="/">Ana sayfa</a>
-        <span>/</span>
-        <a href="/urunler/">Ürünler</a>
-        <span>/</span>
-        <span>{urun.kisaAd}</span>
-      </nav>
-      <div class="product-hero-grid">
-        <div class="product-info" data-belir="mask">
-          <h1>{urun.kisaAd}</h1>
-          <span class="hand">{urun.elYazisi}</span>
-          <p class="amount">{urun.miktar}</p>
-          <p class="lead">{urun.ozet}</p>
-        </div>
-        <div class="product-visual">
-          <Ayakizi />
-          <UrunGorsel urun={urun} eager transition />
-        </div>
-        <div class="product-buy">
-          <KanalDugmeleri urun={urun} id="satin-al" />
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section container content-grid">
-    <div data-belir="up">
-      <h2>{urun.kisaAd}</h2>
-      {urun.paragraflar.map((p) => (
-        <p>{p}</p>
-      ))}
-    </div>
-    <div data-belir="up">
-      <h2>Özellikler</h2>
-      <ul class="feature-list">
-        {urun.ozellikler.map((item) => (
-          <li>
-            <Ayakizi />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-  <section class="section section-soft">
-    <div class="container">
-      <div class="section-heading">
-        <h2>İçindekiler</h2>
-      </div>
-      <dl class="ingredients">
-        {ingredients.map((item) => (
-          <div data-belir="up">
-            <dt>{item.ad}</dt>
-            <dd>{item.not}</dd>
+  <div class={`urun-page ${urun.tema}`}>
+    <UrunSahne urun={urun} icerik={ingredients} />
+    <UrunIcindekiler icerik={ingredients} />
+    <UrunKullanim adimlar={urun.kullanim} />
+    <UrunKimler kimler={urun.kimler} />
+    {productVideos.length > 0 && (
+      <section class="u-video" aria-labelledby="u-video-baslik">
+        <div class="container">
+          <UrunBaslik kicker="İzleyin" baslik="Ürünü görün" id="u-video-baslik" />
+          <div class="u-video-grid">
+            {productVideos.map((video) => (
+              <Video video={video} />
+            ))}
           </div>
-        ))}
-      </dl>
-    </div>
-  </section>
-  <section class="section container">
-    <div class="section-heading">
-      <h2>Nasıl kullanılır?</h2>
-    </div>
-    <ol class="use-steps">
-      {urun.kullanim.map((item, index) => (
-        <li data-belir="up">
-          <strong>{String(index + 1).padStart(2, '0')}</strong>
-          <p>{item}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-  <section class="section section-soft">
-    <div class="container content-grid">
-      <div>
-        <h2>Kimler tercih eder?</h2>
-        <ul class="feature-list">
-          {urun.kimler.map((item) => (
-            <li>
-              <Ayakizi />
-              {item}
-            </li>
+        </div>
+      </section>
+    )}
+    <UrunYorumlari />
+    <section class="u-faq" aria-labelledby="u-faq-baslik">
+      <div class="container u-faq-inner">
+        <UrunBaslik kicker="Merak edilenler" baslik="Sık sorulan sorular" id="u-faq-baslik" />
+        <div>
+          <SSS sorular={questions} />
+          <a class="home-more" href="/sss/">
+            Tüm sorular ↗
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="u-warn" aria-labelledby="u-warn-baslik">
+      <div class="container">
+        <h2 id="u-warn-baslik">Uyarılar</h2>
+        <ul>
+          {urun.uyarilar.map((item) => (
+            <li>{item}</li>
           ))}
         </ul>
       </div>
-      <div>
-        <h2>Günlük rutinde yeri</h2>
-        <p>{urun.ozet}</p>
-        <a class="text-link" href="/kullanim-rehberi/">
-          Kullanım rehberini gör
-        </a>
-      </div>
-    </div>
-  </section>
-  {productVideos.length > 0 && (
-    <section class="section container">
-      <div class="section-heading">
-        <h2>Ürünü görün</h2>
-      </div>
-      <div class="video-rail">
-        {productVideos.map((video) => (
-          <Video video={video} />
-        ))}
-      </div>
     </section>
-  )}
-  <section class="section review-section">
-    <div class="container">
-      <div class="section-heading">
-        <h2>Kullananlar ne diyor?</h2>
-      </div>
-      <Yorumlar limit={4} />
-      <a class="section-link" href="/yorumlar/">
-        Tüm yorumlar
-      </a>
-    </div>
-  </section>
-  <section class="section container">
-    <div class="section-heading">
-      <h2>Sık sorulan sorular</h2>
-    </div>
-    <SSS sorular={questions} />
-    <a class="section-link" href="/sss/">
-      Tüm sorular
-    </a>
-  </section>
-  <section class="section section-soft">
-    <div class="container">
-      <h2>Uyarılar</h2>
-      <ul class="feature-list">
-        {urun.uyarilar.map((item) => (
-          <li>
-            <Ayakizi />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-  <section class="section container">
-    <div class="section-heading">
-      <h2>Diğer ürünler</h2>
-    </div>
-    <div class="product-grid">
-      {urunler
-        .filter((item) => item.slug !== urun.slug)
-        .map((item) => (
-          <UrunKart urun={item} />
-        ))}
-    </div>
-  </section>
+    <UrunCapraz urun={urun} />
+  </div>
+  <AltCubuk slot="bottom" urun={urun} />
+  <script>
+    import '../scripts/urun';
+  </script>
 </Base>
+
+<style>
+  .urun-page {
+    --t-zemin: #edf2e6;
+    --t-accent: var(--green-text);
+    --t-word: #d3e1c0;
+    --t-halo: rgb(86 162 0 / 0.2);
+  }
+
+  .urun-page.jel {
+    --t-zemin: #e7f3f8;
+    --t-accent: var(--blue-text);
+    --t-word: #cde4f1;
+    --t-halo: rgb(52 166 221 / 0.2);
+  }
+
+  .urun-page.set {
+    --t-zemin: #eeeae1;
+    --t-accent: var(--ink);
+    --t-word: #d8d0bb;
+    --t-halo: rgb(20 40 60 / 0.08);
+  }
+
+  .u-video {
+    padding-block: clamp(56px, 8vw, 96px);
+    background: var(--surface);
+  }
+
+  .u-video-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .u-video-grid :global(.video-block) {
+    flex: 1 1 420px;
+    max-width: 640px;
+  }
+
+  .u-video-grid :global(.video-block.dikey) {
+    flex: 0 1 300px;
+  }
+
+  .u-video-grid :global(.video-frame) {
+    border-radius: var(--radius);
+  }
+
+  .u-video-grid :global(figcaption strong) {
+    color: var(--ink);
+  }
+
+  .u-faq {
+    padding-block: clamp(56px, 8vw, 96px);
+    background: var(--surface);
+  }
+
+  .u-faq-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    column-gap: 8%;
+    align-items: start;
+  }
+
+  .u-faq :global(.faq) {
+    max-width: none;
+  }
+
+  .u-faq :global(.faq summary) {
+    font-weight: 600;
+  }
+
+  .u-warn {
+    padding-block: 36px 8px;
+  }
+
+  .u-warn h2 {
+    font: 800 0.7rem / 1 var(--f-metin);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .u-warn ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .u-faq-inner {
+      display: block;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Product page: cream surface and the home page type scale */
+  body:has(.urun-page) {
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 1.0625rem;
+  }
+
+  body:has(.urun-page) .site-header {
+    background: var(--cream);
+  }
+
+  .urun-page h1,
+  .urun-page h2,
+  .urun-page h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    word-spacing: 0.04em;
+  }
+
+  .urun-page .u-warn h2 {
+    font-family: var(--f-metin);
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    font-size: 0.7rem;
+  }
+</style>
