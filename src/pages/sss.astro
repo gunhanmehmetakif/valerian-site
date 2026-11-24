@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/legacy/PageHero.astro';
-import SSS from '../components/ui/SSS.astro';
+import SssHero from '../components/sss/SssHero.astro';
+import SssListe from '../components/sss/SssListe.astro';
+import type { Baglanti } from '../components/sss/tipler';
 import JsonLd from '../components/ui/JsonLd.astro';
 import { site } from '../data/site';
 import { sss } from '../data/icerik';
@@ -9,7 +10,7 @@ const slug = (value: string) =>
   value
     .toLocaleLowerCase('tr')
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 const data = {
@@ -23,6 +24,30 @@ const data = {
     })),
   ),
 };
+
+// Related links per question; the answer texts in the data stay untouched.
+const rehber: Baglanti = { href: '/kullanim-rehberi/', etiket: 'Kullanım rehberi' };
+const sprey: Baglanti = { href: '/ayak-bakim-spreyi/', etiket: 'Ayak bakım spreyi' };
+const jel: Baglanti = { href: '/ayak-bakim-jeli/', etiket: 'Ayak bakım jeli' };
+const set: Baglanti = { href: '/ayak-bakim-seti/', etiket: 'Ayak bakım seti' };
+const alinir: Baglanti = { href: '/nereden-alinir/', etiket: 'Nereden alınır' };
+const baglantilar: Record<string, Baglanti[]> = {
+  'Sprey ve jel hangi sırayla kullanılır?': [rehber],
+  'Günde kaç kez kullanabilirim?': [rehber],
+  'Sabah mı akşam mı uygulamalıyım?': [rehber],
+  'Sprey ayakkabının içine sıkılır mı?': [sprey],
+  'Yalnızca sprey ya da yalnızca jel kullanabilir miyim?': [jel, sprey],
+  'Ürünlerin içinde neler var?': [set],
+  'Sprey ile jel arasındaki fark nedir?': [sprey, jel],
+  'Valerian ürünlerini nereden alabilirim?': [alinir],
+  'Fiyat ve kargo bilgisi nerede?': [alinir],
+};
+const gruplar = sss.map((group) => ({
+  id: slug(group.kategori),
+  kategori: group.kategori,
+  sorular: group.sorular.map((item) => ({ ...item, baglantilar: baglantilar[item.soru] ?? [] })),
+}));
+const toplam = sss.reduce((sum, group) => sum + group.sorular.length, 0);
 ---
 
 <Base
@@ -30,18 +55,9 @@ const data = {
   description="Valerian sprey ve jel hakkında merak edilenleri inceleyin; kullanım sırası, içerikler, güvenli kullanım ve sipariş sorularına yanıt bulun."
 >
   <JsonLd slot="head" data={data} />
-  <PageHero eyebrow="Merak ettikleriniz" title="Sık sorulan sorular" />
-  <div class="container section">
-    <nav class="category-links" aria-label="Soru kategorileri">
-      {sss.map((group) => (
-        <a href={`#${slug(group.kategori)}`}>{group.kategori}</a>
-      ))}
-    </nav>
-    {sss.map((group) => (
-      <section class="faq-group" id={slug(group.kategori)}>
-        <h2>{group.kategori}</h2>
-        <SSS sorular={group.sorular} />
-      </section>
-    ))}
-  </div>
+  <SssHero toplam={toplam} kategori={sss.length} />
+  <SssListe gruplar={gruplar} whatsapp={site.whatsapp} telefon={site.whatsappGorunen} />
+  <script>
+    import '../scripts/sss/index.ts';
+  </script>
 </Base>

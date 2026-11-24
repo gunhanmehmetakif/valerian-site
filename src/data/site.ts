@@ -33,10 +33,11 @@ export type Kanal = { ad: string; url: string; not?: string };
 // Per-channel display info, keyed by channel name (Kanal.ad).
 // New platform: drop its logo into src/assets/kanal/ and add one line here (logo = file name; omit for a text-only channel).
 // `bizim` marks our own store (always listed first and featured); `sira` orders the others.
-export type KanalBilgi = { logo?: string; bizim?: boolean; sira: number };
+// `magaza` = our store page URL on that platform (used by /nereden-alinir/); channels without it are not listed there.
+export type KanalBilgi = { logo?: string; bizim?: boolean; sira: number; magaza?: string };
 
 export const kanalBilgi: Record<string, KanalBilgi> = {
-  'dagcidogal.com': { logo: 'dagcidogal.webp', bizim: true, sira: 0 },
+  'dagcidogal.com': { logo: 'dagcidogal.webp', bizim: true, sira: 0, magaza: 'https://dagcidogal.com' },
   Trendyol: { logo: 'trendyol.svg', sira: 1 },
   Hepsiburada: { logo: 'hepsiburada.svg', sira: 2 },
 };

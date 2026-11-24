@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import RehberIkon from './RehberIkon.astro';
+import sprey from '../../assets/sahne/sprey-sise.webp';
+import jel from '../../assets/sahne/jel-tup.webp';
+interface Props {
+  urun?: 'sprey' | 'jel' | null;
+  ikon?: 'damla' | 'havlu' | 'halka' | 'ay';
+  href?: string; // product page; the picture then links there with the shared-element transition
+}
+const { urun = null, ikon, href } = Astro.props;
+const Sise = href ? 'a' : 'div';
+const linkProps = href
+  ? { href, tabindex: -1, 'data-gecis-kapsam': '', 'aria-label': 'Ürün sayfasına git' }
+  : {};
+const dots = [
+  [12, 44, 4],
+  [40, 30, 3],
+  [44, 58, 3.5],
+  [78, 22, 3],
+  [82, 46, 4.5],
+  [76, 70, 3],
+  [116, 12, 3],
+  [120, 40, 3.5],
+  [118, 68, 3],
+];
+---
+
+<div class:list={['r-g', urun ? 'urun' : 'ikon']}>
+  {
+    urun && (
+      <Sise class:list={['r-sise', urun, { 'is-link': !!href }]} {...linkProps}>
+        <Image
+          src={urun === 'sprey' ? sprey : jel}
+          alt={urun === 'sprey' ? 'Valerian Ayak Bakım Spreyi' : 'Valerian Ayak Bakım Jeli'}
+          width={520}
+          loading="eager"
+          data-gecis={href ? urun : undefined}
+        />
+        {urun === 'sprey' && (
+          <svg class="r-mist" viewBox="0 0 150 90" aria-hidden="true">
+            {dots.map(([x, y, r], i) => (
+              <circle cx={x} cy={y} r={r} style={`--i: ${i}`} />
+            ))}
+          </svg>
+        )}
+      </Sise>
+    )
+  }
+  {ikon && <RehberIkon ad={ikon} />}
+</div>
+
+<style>
+  .r-g {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .r-sise {
+    position: relative;
+    height: 100%;
+    aspect-ratio: 814 / 1200;
+  }
+
+  .r-sise.is-link {
+    display: block;
+    cursor: pointer;
+  }
+
+  .r-sise img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 22px 26px rgb(20 40 60 / 0.2));
+  }
+
+  .r-mist {
+    position: absolute;
+    left: 54%;
+    top: 3%;
+    width: 78%;
+    height: auto;
+    fill: var(--yesil);
+    opacity: 0;
+  }
+
+  :global(.is-on) .r-mist {
+    opacity: 1;
+  }
+
+  .r-mist circle {
+    opacity: 0.6;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  :global(.is-on) .r-mist circle {
+    animation: r-puff 2.4s ease-out calc(var(--i) * 0.12s) infinite;
+  }
+
+  .ikon > :global(svg) {
+    width: var(--ikon, 60%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  @keyframes r-puff {
+    from {
+      opacity: 0;
+      transform: translateX(-26px) scale(0.3);
+    }
+    35% {
+      opacity: 0.7;
+    }
+    to {
+      opacity: 0;
+      transform: translateX(16px) scale(1.2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .r-mist circle {
+      animation: none !important;
+    }
+  }
+</style>

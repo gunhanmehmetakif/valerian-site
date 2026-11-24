@@ -1,0 +1,255 @@
+---
+import { Image } from 'astro:assets';
+import sprey from '../../assets/sahne/sprey-sise.webp';
+interface Props {
+  toplam: number;
+  kategori: number;
+}
+const { toplam, kategori } = Astro.props;
+---
+
+<section class="ss-hero" aria-labelledby="ss-baslik">
+  <div class="ss-hero-in">
+    <div class="ss-head">
+      <p class="ss-eyebrow">Merak ettikleriniz</p>
+      <h1 id="ss-baslik">Sık sorulan sorular</h1>
+    </div>
+    <p class="ss-lead">
+      Kullanım, içerik, güvenli kullanım ve sipariş hakkında {toplam} kısa cevap. Aradığınız kelimeyi yazın ya da konuya
+      atlayın.
+    </p>
+    <div class="ss-art" aria-hidden="true">
+      <div class="ss-daire"></div>
+      <span class="ss-soru">?</span>
+      <Image
+        src={sprey}
+        alt=""
+        width={420}
+        widths={[180, 300, 420]}
+        sizes="(min-width: 900px) 300px, 150px"
+        loading="eager"
+        class="ss-sise"
+      />
+      <span class="ss-etiket">merak etmeyin</span>
+    </div>
+    <form class="ss-ara" role="search" data-ss-form>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input
+        id="ss-q"
+        type="search"
+        placeholder="Örn. sprey, leke, hamilelik"
+        aria-label="Sorularda ara"
+        autocomplete="off"
+        enterkeyhint="search"
+        data-ss-input
+      />
+      <button type="button" hidden aria-label="Aramayı temizle" data-ss-temizle>×</button>
+      <p class="ss-durum" role="status" aria-live="polite" data-ss-durum data-varsayilan={`${kategori} konuda ${toplam} soru`}>
+        {kategori} konuda {toplam} soru
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .ss-hero {
+    background: var(--cream);
+    padding: 40px 0 16px;
+    overflow: clip;
+  }
+  .ss-hero-in {
+    width: min(100% - 32px, 960px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-areas:
+      'head art'
+      'lead art'
+      'ara  ara';
+    column-gap: 32px;
+    align-items: center;
+  }
+  .ss-head {
+    grid-area: head;
+    align-self: end;
+  }
+  .ss-eyebrow {
+    margin: 0 0 8px;
+    font: 600 28px/1 var(--f-elyazisi);
+    color: var(--green-text);
+    transform: rotate(-2deg);
+    transform-origin: left;
+    display: inline-block;
+  }
+  h1 {
+    margin: 0;
+    font: 400 clamp(46px, 7vw, 84px) / 0.98 var(--serif);
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .ss-lead {
+    grid-area: lead;
+    align-self: start;
+    margin: 18px 0 0;
+    max-width: 48ch;
+    color: var(--muted);
+    font-size: 17px;
+  }
+  .ss-art {
+    grid-area: art;
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1;
+    container-type: inline-size;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+  }
+  .ss-daire {
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    background: #e3ecd6;
+  }
+  .ss-soru {
+    position: absolute;
+    z-index: 1;
+    right: -7%;
+    top: -2%;
+    font: 400 100cqw / 1 var(--serif);
+    color: #b9d29b;
+    user-select: none;
+  }
+  .ss-art :global(.ss-sise) {
+    position: relative;
+    z-index: 2;
+    height: 92%;
+    width: auto;
+    max-width: none;
+    transform: rotate(-11deg);
+    filter: drop-shadow(0 18px 18px rgb(20 40 60 / 0.2));
+  }
+  .ss-etiket {
+    position: absolute;
+    z-index: 3;
+    left: -2%;
+    bottom: 12%;
+    padding: 8px 20px 10px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--ink);
+    font: 600 30px/1 var(--f-elyazisi);
+    transform: rotate(-8deg);
+    box-shadow: 0 8px 18px rgb(20 40 60 / 0.12);
+    white-space: nowrap;
+  }
+  .ss-ara {
+    grid-area: ara;
+    position: relative;
+    margin-top: 28px;
+  }
+  .ss-ara svg {
+    position: absolute;
+    left: 22px;
+    top: 28px;
+    translate: 0 -50%;
+    width: 21px;
+    height: 21px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .ss-ara input {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 56px;
+    font: 500 17px var(--f-metin);
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid rgb(20 40 60 / 0.16);
+    border-radius: 999px;
+    appearance: none;
+  }
+  .ss-ara input:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+  .ss-ara input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .ss-ara button {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #eeeae1;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ss-ara button[hidden] {
+    display: none;
+  }
+  .ss-durum {
+    min-height: 20px;
+    margin: 8px 0 0 22px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 899px) {
+    .ss-hero-in {
+      grid-template-columns: minmax(0, 1fr) 150px;
+      grid-template-areas:
+        'head art'
+        'lead lead'
+        'ara  ara';
+      column-gap: 12px;
+    }
+    .ss-art {
+      max-width: 150px;
+    }
+    .ss-etiket {
+      font-size: 19px;
+      padding: 5px 12px 7px;
+      left: -14%;
+      bottom: 8%;
+    }
+    .ss-lead {
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    .ss-ara {
+      margin-top: 16px;
+    }
+  }
+  @media (max-width: 600px) {
+    .ss-hero {
+      padding-top: 24px;
+    }
+    .ss-eyebrow {
+      font-size: 24px;
+    }
+    h1 {
+      font-size: 44px;
+    }
+  }
+  @media (max-width: 380px) {
+    .ss-hero-in {
+      grid-template-columns: minmax(0, 1fr) 124px;
+    }
+    .ss-art {
+      max-width: 124px;
+    }
+    h1 {
+      font-size: 38px;
+    }
+  }
+</style>

@@ -1,0 +1,429 @@
+---
+import { kanalBilgi, site, urunler } from '../../data/site';
+
+// Logo files live in src/assets/kanal/; the file name comes from kanalBilgi (data/site.ts).
+const logoFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/kanal/*.{webp,svg,png}', { eager: true });
+
+// Only channels with a store URL (`magaza`) are listed: the store appears here once its URL is added in kanalBilgi.
+const stores = Object.entries(kanalBilgi)
+  .filter(([, bilgi]) => !!bilgi.magaza)
+  .sort(([, a], [, b]) => (a.bizim ? -1 : b.bizim ? 1 : a.sira - b.sira))
+  .map(([ad, bilgi]) => ({
+    ad,
+    url: bilgi.magaza!,
+    bizim: !!bilgi.bizim,
+    logo: bilgi.logo ? logoFiles[`../../assets/kanal/${bilgi.logo}`]?.default : undefined,
+  }));
+const main = stores.find((s) => s.bizim);
+const others = stores.filter((s) => s !== main);
+const label = (ad: string) => `${ad} mağazamıza git (yeni sekmede açılır)`;
+---
+
+<section class="nr" aria-labelledby="nr-baslik">
+  <div class="nr-wrap">
+    <p class="nr-eyebrow">Satış kanalları</p>
+    <h1 id="nr-baslik">Mağazalarımız</h1>
+    <p class="nr-lead">Valerian ürünlerini satış yaptığımız bütün kanallardan bulabilirsiniz.</p>
+
+    {main && (
+      <a class="nr-main" href={main.url} target="_blank" rel="noopener" aria-label={label(main.ad)}>
+        <span class="nr-main-logo">
+          {main.logo && (
+            <img src={main.logo.src} width={main.logo.width} height={main.logo.height} alt="" decoding="async" />
+          )}
+        </span>
+        <span class="nr-main-text">
+          <span class="nr-tag">Kendi mağazamız</span>
+          <strong>{main.ad}</strong>
+          <span class="nr-sub">Üreticinin kendi sitesi</span>
+        </span>
+        <span class="nr-go" aria-hidden="true">Mağazaya git ↗</span>
+      </a>
+    )}
+
+    {others.length > 0 && (
+      <>
+        <h2 class="nr-title" id="nr-diger">Diğer mağazalarımız</h2>
+        <ul class="nr-grid" aria-labelledby="nr-diger">
+          {others.map((s) => (
+            <li>
+              <a class="nr-shop" href={s.url} target="_blank" rel="noopener" aria-label={label(s.ad)}>
+                <span class="nr-shop-logo">
+                  {s.logo ? (
+                    <img src={s.logo.src} width={s.logo.width} height={s.logo.height} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    s.ad
+                  )}
+                </span>
+                <span class="nr-shop-go" aria-hidden="true">Mağazaya git ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    <p class="nr-note">Güncel fiyat ve stok satış kanalında görünür.</p>
+
+    <div class="nr-wa">
+      <p>
+        Sipariş vermeden önce sorunuz mu var?
+        <span>WhatsApp hattımıza yazabilirsiniz.</span>
+      </p>
+      <a class="nr-wa-btn" href={site.whatsapp} target="_blank" rel="noopener">
+        WhatsApp · {site.whatsappGorunen}
+      </a>
+    </div>
+
+    <nav class="nr-prod" aria-label="Ürün sayfaları">
+      <p>Belirli bir ürün mü arıyorsunuz?</p>
+      <ul>
+        {urunler.map((u) => (
+          <li><a href={`/${u.slug}/`}>{u.kisaAd}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .nr {
+    background: var(--cream);
+    color: var(--ink);
+    padding: clamp(40px, 7vw, 96px) 0 clamp(56px, 8vw, 110px);
+  }
+
+  .nr-wrap {
+    width: min(960px, 100% - 40px);
+    margin-inline: auto;
+  }
+
+  .nr-eyebrow {
+    margin: 0 0 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green-text);
+  }
+
+  .nr h1 {
+    margin: 0;
+    font: 400 clamp(2.8rem, 7vw, 5.2rem) / 0.98 var(--serif);
+    letter-spacing: -0.01em;
+  }
+
+  .nr-lead {
+    max-width: 52ch;
+    margin: 14px 0 clamp(26px, 4vw, 40px);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .nr-main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 32px);
+    padding: clamp(18px, 3vw, 30px);
+    background: var(--ink);
+    border-radius: var(--r-buyuk);
+    color: var(--cream);
+    text-decoration: none;
+    box-shadow: 0 24px 54px rgb(20 40 60 / 0.24);
+    transition:
+      transform 0.3s var(--egri),
+      box-shadow 0.3s;
+  }
+
+  .nr-main:hover {
+    color: var(--cream);
+    transform: translateY(-3px);
+    box-shadow: 0 30px 60px rgb(20 40 60 / 0.3);
+  }
+
+  .nr-main:focus-visible,
+  .nr-shop:focus-visible,
+  .nr-wa-btn:focus-visible,
+  .nr-prod a:focus-visible {
+    outline: 3px solid var(--yesil);
+    outline-offset: 3px;
+  }
+
+  .nr-main-logo {
+    display: grid;
+    place-items: center;
+    width: clamp(150px, 20vw, 220px);
+    height: clamp(88px, 11vw, 116px);
+    padding: 14px 18px;
+    background: #fff;
+    border-radius: var(--r-orta);
+  }
+
+  .nr-main-logo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .nr-main-text {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .nr-tag {
+    padding: 3px 12px;
+    background: var(--lime);
+    border-radius: var(--r-hap);
+    color: var(--ink);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nr-main-text strong {
+    margin-top: 6px;
+    font: 400 clamp(1.9rem, 3.6vw, 3rem) / 1.02 var(--serif);
+    overflow-wrap: anywhere;
+  }
+
+  .nr-sub {
+    font-size: 0.92rem;
+    color: rgb(244 240 232 / 0.8);
+  }
+
+  .nr-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 26px;
+    background: var(--yesil);
+    border-radius: var(--r-hap);
+    color: var(--ink);
+    font-weight: 800;
+    white-space: nowrap;
+    transition: background 0.3s;
+  }
+
+  .nr-main:hover .nr-go {
+    background: #6dbb10;
+  }
+
+  .nr-title {
+    margin: clamp(32px, 5vw, 52px) 0 14px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Auto-fill grid: grows with the number of stores, no change needed for 10+ platforms. */
+  .nr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nr-shop {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 10px;
+    height: 100%;
+    padding: 18px 18px 14px;
+    background: #fff;
+    border: 1px solid rgb(20 40 60 / 0.12);
+    border-radius: var(--r-orta);
+    color: var(--ink);
+    text-align: center;
+    text-decoration: none;
+    transition:
+      transform 0.3s var(--egri),
+      box-shadow 0.3s;
+  }
+
+  .nr-shop:hover {
+    color: var(--ink);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 30px rgb(20 40 60 / 0.14);
+  }
+
+  .nr-shop-logo {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    font: 400 1.5rem / 1.1 var(--serif);
+  }
+
+  .nr-shop-logo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 40px;
+  }
+
+  .nr-shop-go {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--green-text);
+  }
+
+  .nr-note {
+    margin: 22px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .nr-wa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 28px;
+    margin-top: clamp(32px, 5vw, 52px);
+    padding: clamp(18px, 3vw, 26px) clamp(20px, 3vw, 32px);
+    background: var(--surface);
+    border: 1px solid rgb(20 40 60 / 0.12);
+    border-radius: var(--r-orta);
+  }
+
+  .nr-wa p {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .nr-wa p span {
+    display: block;
+    margin-top: 2px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .nr-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 24px;
+    background: var(--ink);
+    border-radius: var(--r-hap);
+    color: var(--cream);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .nr-wa-btn:hover {
+    color: var(--cream);
+    background: #1d3a56;
+  }
+
+  .nr-prod {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    margin-top: 28px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .nr-prod p {
+    margin: 0;
+  }
+
+  .nr-prod ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nr-prod a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    border: 1px solid rgb(20 40 60 / 0.2);
+    border-radius: var(--r-hap);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .nr-prod a:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  @media (max-width: 640px) {
+    .nr-main {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--r-orta);
+    }
+
+    .nr-main-logo {
+      width: 104px;
+      height: 70px;
+      padding: 8px;
+    }
+
+    .nr-main-text strong {
+      font-size: 1.65rem;
+    }
+
+    .nr-go {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .nr-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nr-wa-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .nr-main-logo {
+      width: 88px;
+      height: 62px;
+    }
+
+    .nr-main-text strong {
+      font-size: 1.4rem;
+    }
+
+    .nr-shop-logo {
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nr-main,
+    .nr-shop {
+      transition: none;
+    }
+
+    .nr-main:hover,
+    .nr-shop:hover {
+      transform: none;
+    }
+  }
+</style>

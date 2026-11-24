@@ -1,0 +1,239 @@
+---
+import { Image } from 'astro:assets';
+import { rutinNotlari } from '../../data/icerik';
+import { urunler } from '../../data/site';
+import SatinAlPaneli from '../urun/SatinAlPaneli.astro';
+import spreyKutu from '../../assets/sahne/sprey-kutu.webp';
+import jelKutu from '../../assets/sahne/jel-kutu.webp';
+
+const tekUrunler = [
+  { urun: urunler.find((u) => u.tema === 'sprey'), kutu: spreyKutu, alt: 'Valerian sprey kutusu' },
+  { urun: urunler.find((u) => u.tema === 'jel'), kutu: jelKutu, alt: 'Valerian jel kutusu' },
+].filter((x) => x.urun);
+const set = urunler.find((u) => u.tema === 'set');
+const uyarilar = [...new Set(urunler.flatMap((u) => u.uyarilar))];
+---
+
+<section class="r-tek" aria-labelledby="r-tek-baslik">
+  <div class="container">
+    <h2 id="r-tek-baslik">Tek ürünle de olur.</h2>
+    <div class="r-iki">
+      {
+        tekUrunler.map(({ urun, kutu, alt }) => (
+          <article class:list={['r-pcard', urun!.tema]}>
+            <div>
+              <h3>{urun!.tema === 'sprey' ? 'Sprey' : 'Jel'}</h3>
+              <ol>
+                {urun!.kullanim.map((k) => (
+                  <li>{k}</li>
+                ))}
+              </ol>
+              <a href={`/${urun!.slug}/`}>{urun!.tema === 'sprey' ? 'Sprey' : 'Jel'} sayfası →</a>
+            </div>
+            <Image src={kutu} alt={alt} width={260} loading="lazy" />
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="r-notlar" aria-labelledby="r-not-baslik">
+  <div class="container">
+    <h2 id="r-not-baslik">Küçük notlar</h2>
+    <div class="r-grid">
+      {
+        rutinNotlari.map((n) => (
+          <div class="r-not">
+            <h3>{n.baslik}</h3>
+            <p>{n.metin}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="r-warn">
+      <b>Uyarı</b>
+      {uyarilar.map((u) => <span>{u}</span>)}
+    </p>
+  </div>
+</section>
+
+{
+  set && (
+    <section class="r-al" aria-labelledby="r-al-baslik">
+      <div class="container">
+        <div class="r-al-kutu">
+          <div class="r-al-metin">
+            <h2 id="r-al-baslik">Rutine başlamak için</h2>
+            <p>Sprey ve jel ayrı ayrı ya da set olarak satılır. Satın alma, aşağıdaki mağazalarda tamamlanır.</p>
+          </div>
+          <SatinAlPaneli urun={set} id="rehber-al" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .r-tek,
+  .r-notlar,
+  .r-al {
+    background: var(--cream);
+  }
+
+  .r-tek {
+    padding-block: clamp(32px, 5vw, 64px) clamp(40px, 6vw, 72px);
+  }
+
+  .r-notlar {
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+
+  .r-al {
+    padding-bottom: clamp(48px, 7vw, 96px);
+  }
+
+  h2 {
+    margin-bottom: clamp(22px, 3vw, 34px);
+    font: 400 clamp(2.2rem, 5vw, 4rem) / 1 var(--serif);
+  }
+
+  .r-iki {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .r-pcard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 130px;
+    gap: 20px;
+    align-items: end;
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: 32px;
+  }
+
+  .r-pcard.sprey {
+    background: var(--yesil-acik);
+  }
+
+  .r-pcard.jel {
+    background: var(--mavi-acik);
+  }
+
+  .r-pcard h3 {
+    margin-bottom: 12px;
+    font: 400 2rem / 1.1 var(--serif);
+  }
+
+  .r-pcard ol {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  .r-pcard a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .r-pcard img {
+    justify-self: end;
+    width: auto;
+    max-height: 200px;
+  }
+
+  .r-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid rgb(20 40 60 / 0.14);
+  }
+
+  .r-not {
+    padding: 26px 22px 0 0;
+  }
+
+  .r-not + .r-not {
+    padding-left: 22px;
+    border-left: 1px solid rgb(20 40 60 / 0.14);
+  }
+
+  .r-not h3 {
+    margin-bottom: 8px;
+    font: 600 1.8rem / 1.1 var(--f-elyazisi);
+  }
+
+  .r-not p {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .r-warn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    max-width: none;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .r-warn b {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .r-al-kutu {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    padding: clamp(28px, 4vw, 52px);
+    background: #eeeae1;
+    border-radius: 40px;
+  }
+
+  .r-al-metin h2 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+  }
+
+  .r-al-metin p {
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .r-iki,
+    .r-al-kutu {
+      grid-template-columns: 1fr;
+    }
+
+    .r-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .r-not,
+    .r-not + .r-not {
+      padding: 20px 0;
+      border-left: 0;
+      border-bottom: 1px solid rgb(20 40 60 / 0.14);
+    }
+
+    .r-pcard {
+      grid-template-columns: minmax(0, 1fr) 90px;
+    }
+
+    .r-al-kutu {
+      border-radius: 28px;
+    }
+  }
+</style>

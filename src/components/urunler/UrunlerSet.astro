@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import type { Urun } from '../../data/site';
+import UrunlerSatin from './UrunlerSatin.astro';
+import spreyKutu from '../../assets/sahne/sprey-kutu.webp';
+import jelKutu from '../../assets/sahne/jel-kutu.webp';
+interface Props {
+  urun: Urun;
+}
+const { urun } = Astro.props;
+---
+
+<article class="ur-setcard" aria-labelledby="ur-h-set" data-gecis-kapsam>
+  <a class="ur-setboxes" href={`/${urun.slug}/`} tabindex="-1" aria-hidden="true">
+    <Image data-gecis="sprey" src={spreyKutu} alt="" widths={[128, 256, 384]} sizes="100px" loading="lazy" />
+    <Image data-gecis="jel" src={jelKutu} alt="" widths={[128, 256, 384]} sizes="100px" loading="lazy" />
+  </a>
+  <p class="ur-eyebrow">Gündüz + akşam</p>
+  <h3 id="ur-h-set">
+    <a href={`/${urun.slug}/`}>
+      Ayak Bakım <span class="ur-el">{urun.elYazisi}</span>
+    </a>
+  </h3>
+  <p class="ur-text">
+    {urun.ozet} {urun.miktar}.
+  </p>
+  <UrunlerSatin urun={urun} ton="set" />
+</article>
+
+<style>
+  .ur-setcard {
+    position: absolute;
+    bottom: 30px;
+    left: var(--split);
+    z-index: 6;
+    width: 340px;
+    padding: 66px 22px 20px;
+    border-radius: 26px;
+    background: var(--ur-set);
+    color: var(--ink);
+    text-align: center;
+    transform: translateX(-50%);
+    box-shadow:
+      0 0 0 1px rgb(20 40 60 / 0.1),
+      0 24px 50px -16px rgb(0 0 0 / 0.45);
+    transition:
+      transform 0.5s cubic-bezier(0.65, 0, 0.2, 1),
+      box-shadow 0.5s;
+  }
+
+  .ur-setcard::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 58px;
+    border-radius: 26px 26px 0 0;
+    background: linear-gradient(90deg, #edf2e6 50%, #1b3550 50%);
+  }
+
+  .ur-setboxes {
+    position: absolute;
+    top: -62px;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    height: 128px;
+    transform: translateX(-50%);
+  }
+
+  .ur-setboxes :global(img) {
+    width: auto;
+    height: 128px;
+    max-width: none;
+    filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.28));
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  .ur-setboxes :global(img:first-child) {
+    transform: rotate(-7deg) translateX(8px);
+  }
+
+  .ur-setboxes :global(img:last-child) {
+    transform: rotate(7deg) translateX(-8px);
+  }
+
+  .ur-setcard:hover .ur-setboxes :global(img:first-child) {
+    transform: rotate(-11deg) translateX(-2px);
+  }
+
+  .ur-setcard:hover .ur-setboxes :global(img:last-child) {
+    transform: rotate(11deg) translateX(2px);
+  }
+
+  .ur-eyebrow {
+    position: relative;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h3 {
+    position: relative;
+    margin: 4px 0 0;
+    font: 400 30px / 1 var(--serif);
+  }
+
+  h3 a,
+  h3 a:hover {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .ur-el {
+    font: 600 1.05em var(--f-elyazisi);
+    color: var(--muted);
+  }
+
+  .ur-text {
+    position: relative;
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .ur-setcard :global(.ur-actions) {
+    position: relative;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .ur-setcard :global(.ur-btn) {
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .ur-setcard :global(.ur-shops) {
+    position: relative;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  @media (min-width: 900px) and (max-width: 1100px) {
+    .ur-setcard {
+      width: 300px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .ur-setcard {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      width: auto;
+      margin: 0 20px;
+      transform: none;
+    }
+
+    .ur-setcard :global(.ur-btn) {
+      min-height: 50px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (min-width: 900px) {
+      .ur-setcard {
+        animation: ur-setin 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      }
+    }
+
+    @keyframes ur-setin {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(-50%);
+      }
+    }
+  }
+</style>

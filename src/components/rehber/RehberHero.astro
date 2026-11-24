@@ -1,0 +1,234 @@
+---
+import { Image } from 'astro:assets';
+import { urunler } from '../../data/site';
+import sprey from '../../assets/sahne/sprey-sise.webp';
+import jel from '../../assets/sahne/jel-tup.webp';
+import aloe from '../../assets/sahne/aloe.webp';
+import nane from '../../assets/sahne/nane.webp';
+import limon from '../../assets/sahne/limon.webp';
+import petek from '../../assets/sahne/petek.webp';
+import portakal from '../../assets/sahne/portakal.webp';
+
+const spreyUrun = urunler.find((u) => u.tema === 'sprey');
+const jelUrun = urunler.find((u) => u.tema === 'jel');
+const spreyHref = `/${spreyUrun?.slug}/`;
+const jelHref = `/${jelUrun?.slug}/`;
+const parcalar = [
+  { src: aloe, cls: 'aloe' },
+  { src: nane, cls: 'nane' },
+  { src: limon, cls: 'limon' },
+  { src: petek, cls: 'petek' },
+  { src: portakal, cls: 'portakal' },
+];
+---
+
+<section class="r-hero" aria-labelledby="r-baslik">
+  <div class="container r-hero-grid">
+    <div class="r-hero-copy">
+      <p class="r-kicker">Kullanım rehberi</p>
+      <h1 id="r-baslik">Altı adım, <em>doğru sırayla.</em></h1>
+      <p class="r-lead">
+        Önce temizlik, sonra sprey, kısa bir bekleme, ardından jel. Sıra önemli; her adımı aşağıda sırayla bulabilirsiniz.
+      </p>
+    </div>
+    <div class="r-art">
+      <span class="r-glow" aria-hidden="true"></span>
+      {parcalar.map((p) => (
+        <Image class={`r-parca ${p.cls}`} src={p.src} alt="" width={240} loading="eager" aria-hidden="true" />
+      ))}
+      <a class="r-sise" href={spreyHref} aria-label="Valerian Ayak Bakım Spreyi sayfasına git" data-gecis-kapsam>
+        <Image src={sprey} alt="" width={520} loading="eager" data-gecis="sprey" />
+      </a>
+      <a class="r-tup" href={jelHref} aria-label="Valerian Ayak Bakım Jeli sayfasına git" data-gecis-kapsam>
+        <Image src={jel} alt="" width={520} loading="eager" data-gecis="jel" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .r-hero {
+    background: var(--cream);
+    padding-block: clamp(20px, 4vw, 40px) clamp(24px, 4vw, 48px);
+  }
+
+  .r-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 72px);
+    align-items: center;
+    min-height: min(calc(100svh - 150px), 700px);
+  }
+
+  .r-kicker {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green-text);
+  }
+
+  .r-hero h1 {
+    margin: 14px 0 22px;
+    max-width: 11ch;
+    font: 400 clamp(3rem, 7.4vw, 6.8rem) / 0.95 var(--serif);
+    letter-spacing: -0.02em;
+    animation: r-rise 0.8s var(--egri) both;
+  }
+
+  .r-hero h1 em {
+    color: var(--green-text);
+  }
+
+  .r-lead {
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+    animation: r-rise 0.8s var(--egri) 0.1s both;
+  }
+
+
+
+
+
+
+
+
+
+  /* Hero picture: both products in the air with a few ingredient pieces. */
+  .r-art {
+    position: relative;
+    height: clamp(300px, 62svh, 560px);
+  }
+
+  .r-glow {
+    position: absolute;
+    inset: 6% 0 0;
+    border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%;
+    background:
+      radial-gradient(circle at 30% 60%, var(--yesil-acik) 0 40%, transparent 72%),
+      radial-gradient(circle at 72% 40%, var(--mavi-acik) 0 40%, transparent 72%);
+  }
+
+  .r-sise,
+  .r-tup {
+    position: absolute;
+    animation: r-rise 0.9s var(--egri) 0.15s both;
+  }
+
+  .r-sise img,
+  .r-tup img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 26px 30px rgb(20 40 60 / 0.22));
+    transition: transform 0.4s var(--egri);
+  }
+
+  .r-sise:hover img,
+  .r-tup:hover img {
+    transform: translateY(-8px);
+  }
+
+  .r-sise:focus-visible,
+  .r-tup:focus-visible {
+    outline: 3px solid var(--yesil);
+    outline-offset: 6px;
+    border-radius: 16px;
+  }
+
+  .r-sise {
+    left: 12%;
+    bottom: 5%;
+    height: 80%;
+    aspect-ratio: 814 / 1200;
+    rotate: -5deg;
+  }
+
+  .r-tup {
+    right: 12%;
+    bottom: 10%;
+    height: 68%;
+    aspect-ratio: 769 / 1200;
+    rotate: 6deg;
+  }
+
+  .r-parca {
+    position: absolute;
+    height: auto;
+    animation: r-float 6s ease-in-out infinite;
+  }
+
+  .aloe {
+    top: 2%;
+    left: 4%;
+    width: clamp(70px, 9vw, 120px);
+  }
+
+  .nane {
+    top: 0;
+    right: 14%;
+    width: clamp(56px, 7vw, 92px);
+    animation-delay: -2s;
+  }
+
+  .limon {
+    bottom: 4%;
+    left: 2%;
+    width: clamp(50px, 6vw, 80px);
+    animation-delay: -4s;
+  }
+
+  .petek {
+    top: 36%;
+    right: 0;
+    width: clamp(46px, 5vw, 70px);
+    animation-delay: -1s;
+  }
+
+  .portakal {
+    bottom: 3%;
+    right: 6%;
+    width: clamp(54px, 6.4vw, 88px);
+    animation-delay: -3s;
+  }
+
+  @keyframes r-rise {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+
+  @keyframes r-float {
+    50% {
+      translate: 0 -12px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .r-hero-grid {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .r-hero h1 {
+      max-width: none;
+    }
+
+    .r-art {
+      height: clamp(260px, 44svh, 340px);
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .r-hero h1,
+    .r-lead,
+    .r-sise,
+    .r-tup,
+    .r-parca {
+      animation: none;
+    }
+  }
+</style>

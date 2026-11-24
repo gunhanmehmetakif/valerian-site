@@ -39,6 +39,34 @@ function clear() {
   marked = [];
 }
 
+// On screen and actually painted: inside the viewport, laid out (not display: none) and not faded out to zero.
+function onScreen(el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  if (r.width <= 0 || r.height <= 0 || r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) {
+    return false;
+  }
+  return el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true;
+}
+
+// The picture to fly from: the one inside the clicked card/figure when it is on screen, otherwise the visible one
+// closest to the clicked element. None on screen means no name (plain page change).
+function pickSource(name: string, scope: Element | null | undefined, source: Element | null | undefined) {
+  const all = [...document.querySelectorAll<HTMLElement>(`[data-gecis="${name}"]`)];
+  const inScope = scope?.querySelector<HTMLElement>(`[data-gecis="${name}"]`);
+  if (inScope && onScreen(inScope)) return { el: inScope, all };
+  const visible = all.filter(onScreen);
+  if (!visible.length) return { el: undefined, all };
+  if (!source) return { el: visible[0], all };
+  const from = source.getBoundingClientRect();
+  const cx = from.left + from.width / 2;
+  const cy = from.top + from.height / 2;
+  const dist = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    return Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
+  };
+  return { el: visible.sort((a, b) => dist(a) - dist(b))[0], all };
+}
+
 const supported = () => typeof document.startViewTransition === 'function' && !reduce.matches;
 
 document.addEventListener('astro:before-preparation', (event) => {
@@ -51,12 +79,10 @@ document.addEventListener('astro:before-preparation', (event) => {
   const origin = productOf(from);
   if (origin && !target) backTo = origin;
   if (!target || origin) return;
-  // Home -> product: name the clicked picture (inside the clicked card/figure), else the first one on the page.
+  // Home -> product: name the picture the visitor clicked (or the nearest visible one).
   const scope = sourceElement?.closest('[data-gecis-kapsam]');
   for (const name of pages[target]) {
-    const all = [...document.querySelectorAll<HTMLElement>(`[data-gecis="${name}"]`)];
-    const inScope = scope?.querySelector<HTMLElement>(`[data-gecis="${name}"]`);
-    const el = inScope ?? all[0];
+    const { el, all } = pickSource(name, scope, sourceElement);
     if (!el) continue;
     startIndex[name] = all.indexOf(el);
     mark(el, name);

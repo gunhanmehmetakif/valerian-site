@@ -1,21 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/legacy/PageHero.astro';
-import UrunKart from '../components/legacy/UrunKart.astro';
-import { site, urunler } from '../data/site';
+import UrunlerSahne from '../components/urunler/UrunlerSahne.astro';
+import { site } from '../data/site';
 ---
 
 <Base
   title={`Ürünler | ${site.marka}`}
   description="Valerian ayak bakım spreyi, jeli ve setini keşfedin; propolis, aloe vera ve mentol içeren seçeneklerle günlük bakım rutininizi oluşturun."
+  tema="notr"
 >
-  <PageHero eyebrow="Koleksiyon" title="Ürünler" text={site.aciklama} />
-  <section class="section container">
-    <h2 class="sr-only">Valerian ürünleri</h2>
-    <div class="product-grid">
-      {urunler.map((urun) => (
-        <UrunKart urun={urun} />
-      ))}
-    </div>
-  </section>
+  <h1 class="sr-only">Valerian ürünleri</h1>
+  <UrunlerSahne />
+  <script>
+    import '../scripts/urunler/index.ts';
+  </script>
 </Base>

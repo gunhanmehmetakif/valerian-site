@@ -1,0 +1,204 @@
+---
+import { kanalBilgi, siraliKanallar, type Urun } from '../../data/site';
+interface Props {
+  urun: Urun;
+  ton: 'gunduz' | 'gece' | 'set';
+}
+const { urun, ton } = Astro.props;
+
+// Logo files live in src/assets/kanal/; the file name comes from kanalBilgi (data/site.ts).
+const logoFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/kanal/*.{webp,svg,png}', { eager: true });
+const channels = siraliKanallar(urun.kanallar).map((kanal) => {
+  const bilgi = kanalBilgi[kanal.ad];
+  const logo = bilgi?.logo ? logoFiles[`../../assets/kanal/${bilgi.logo}`]?.default : undefined;
+  return { ...kanal, bizim: !!bilgi?.bizim, logo };
+});
+const main = channels.find((kanal) => kanal.bizim);
+const others = channels.filter((kanal) => kanal !== main);
+const buyLabel = (ad: string) => `${urun.kisaAd}: ${ad} üzerinden satın al (yeni sekmede açılır)`;
+---
+
+<div class:list={['ur-satin', `ur-${ton}`]}>
+  <div class="ur-actions">
+    {main && (
+      <a class="ur-btn ur-buy" href={main.url} target="_blank" rel="noopener sponsored" aria-label={buyLabel(main.ad)}>
+        {main.ad}’dan al
+      </a>
+    )}
+    <a class="ur-btn ur-more" href={`/${urun.slug}/`} aria-label={`${urun.ad} ürün sayfası`}>
+      İncele <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  {others.length > 0 && (
+    <div class="ur-shops">
+      <span class="ur-shops-title" id={`ur-diger-${urun.tema}`}>
+        {others.length > 1 ? 'Diğer mağazalar' : 'Diğer mağaza'}
+      </span>
+      <ul aria-labelledby={`ur-diger-${urun.tema}`}>
+        {others.map((kanal) => (
+          <li>
+            <a
+              class:list={['ur-shop', { 'is-text': !kanal.logo }]}
+              href={kanal.url}
+              target="_blank"
+              rel="noopener sponsored"
+              aria-label={buyLabel(kanal.ad)}
+            >
+              {kanal.logo ? (
+                <img
+                  src={kanal.logo.src}
+                  width={kanal.logo.width}
+                  height={kanal.logo.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                kanal.ad
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</div>
+
+<style>
+  .ur-satin {
+    --ur-btn-bg: var(--green-text);
+    --ur-btn-fg: #fff;
+    --ur-btn-shadow: 0 8px 18px -8px rgb(61 116 0 / 0.7);
+  }
+
+  .ur-satin.ur-gece {
+    --ur-btn-bg: #34a6dd;
+    --ur-btn-fg: #0b1a29;
+    --ur-btn-shadow: 0 8px 18px -8px rgb(52 166 221 / 0.7);
+  }
+
+  .ur-satin.ur-set {
+    --ur-btn-bg: var(--ink);
+    --ur-btn-fg: #fff;
+    --ur-btn-shadow: none;
+  }
+
+  .ur-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .ur-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s,
+      background 0.2s;
+  }
+
+  .ur-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .ur-buy,
+  .ur-buy:hover {
+    background: var(--ur-btn-bg);
+    color: var(--ur-btn-fg);
+    box-shadow: var(--ur-btn-shadow);
+  }
+
+  .ur-more,
+  .ur-more:hover {
+    border-color: currentcolor;
+    background: transparent;
+    color: inherit;
+  }
+
+  .ur-more span {
+    transition: transform 0.2s;
+  }
+
+  .ur-more:hover span {
+    transform: translateX(4px);
+  }
+
+  .ur-shops {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .ur-gece .ur-shops {
+    color: var(--ur-night2);
+  }
+
+  .ur-shops ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ur-shop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid rgb(20 40 60 / 0.12);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .ur-shop:hover {
+    color: var(--ink);
+    border-color: rgb(20 40 60 / 0.3);
+  }
+
+  .ur-shop img {
+    display: block;
+    width: auto;
+    height: 17px;
+  }
+
+  @media (max-width: 899px) {
+    .ur-actions {
+      flex-direction: column;
+      margin-top: 18px;
+    }
+
+    .ur-btn {
+      width: 100%;
+      min-height: 52px;
+      font-size: 16px;
+    }
+
+    .ur-shops {
+      margin-top: 14px;
+    }
+  }
+</style>

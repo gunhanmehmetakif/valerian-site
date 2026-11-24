@@ -27,3 +27,4 @@
 | 23 | GPT görsel düzenleme, ana kareyi referans alıp aynı kamera/ortamla ardışık kareler üretebiliyor (ayakkabı çıkarma dizisi, 3 kare tutarlı). | tasarim/hikaye-deneme/ | doğrulandı (gözle) | 2026-11-22 |
 | 24 | `backdrop-filter` olan atada `position:fixed` öğe viewport yerine o atayı kapsayıcı alır; ana sayfada kaydırınca mobil menü 64px'e çöktü. | Playwright ölçümü (nav 775→64px) | doğrulandı | 2026-11-22 |
 | 25 | Fontsource `instrument-serif/latin-ext-400.css` tüm aralığı (U+0-10FFFF) kapsıyor; ASCII eksik değil. | document.fonts ölçümü | doğrulandı | 2026-11-22 |
+| 17 | Same-document View Transitions: Chrome/Edge 111+, Safari/iOS 18+, Firefox 144+; Astro ClientRouter reduced-motion'da animasyonu kapatır; aynı isim iki öğede olursa geçiş atlanabilir. | caniuse.com/view-transitions, docs.astro.build/en/guides/view-transitions | doğrulandı (web araştırması; uygulamada denendi) | 2026-11-24 |

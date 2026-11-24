@@ -1,0 +1,398 @@
+---
+import { rutin } from '../../data/icerik';
+import { urunler } from '../../data/site';
+import RehberGorsel from './RehberGorsel.astro';
+
+// Per-step extras that are presentation only (the step texts come from `rutin`).
+type Ek = { kicker: string; ikon?: 'damla' | 'havlu' | 'halka' | 'ay'; el?: string; etiket?: string };
+const ekler: Ek[] = [
+  { kicker: 'Hazırlık', ikon: 'damla', el: 'ılık su' },
+  { kicker: 'Hazırlık', ikon: 'havlu', el: 'parmak araları da' },
+  { kicker: 'Sprey' },
+  { kicker: 'Kısa mola', ikon: 'halka', etiket: 'acele yok' },
+  { kicker: 'Jel' },
+  { kicker: 'Son dokunuş', ikon: 'ay' },
+];
+
+const adimlar = rutin.map((adim, i) => {
+  const urun = adim.urun ? urunler.find((u) => u.tema === adim.urun) : undefined;
+  const ek = ekler[i];
+  return {
+    no: i + 1,
+    baslik: adim.baslik,
+    // Product steps add the product's own application detail (data/site.ts `kullanim`).
+    metin: urun?.kullanim[1] ? `${adim.metin} ${urun.kullanim[1]}` : adim.metin,
+    tema: adim.urun ?? null,
+    urun,
+    ...ek,
+  };
+});
+const toplam = adimlar.length;
+---
+
+<section class="r-flow-wrap" aria-label="Kullanım adımları">
+  <div class="container r-flow" data-r-flow>
+    <div class="r-stage" data-r-stage data-u="none" aria-hidden="true">
+      <div class="r-num" data-r-num>01</div>
+      {
+        adimlar.map((a, i) => (
+          <div class:list={['r-scene', { 'is-on': i === 0 }]} data-r-scene>
+            <div class="r-scene-in">
+              <RehberGorsel urun={a.tema} ikon={a.ikon} href={a.urun ? `/${a.urun.slug}/` : undefined} />
+            </div>
+            {a.el && <div class="r-hand">{a.el}</div>}
+          </div>
+        ))
+      }
+      <nav class="r-dots">
+        {adimlar.map((a, i) => <a href={`#adim-${a.no}`} tabindex="-1" class:list={{ 'is-on': i === 0 }} data-r-dot />)}
+      </nav>
+      <div class="r-of" data-r-of>Adım 1 / {toplam}</div>
+    </div>
+
+    <ol class="r-steps">
+      {
+        adimlar.map((a, i) => (
+          <li class:list={['r-step', { 'is-on': i === 0 }]} id={`adim-${a.no}`} data-r-step data-u={a.tema ?? 'none'}>
+            <div class="r-k">
+              <b>{a.no}</b>
+              {a.kicker}
+            </div>
+            <div class:list={['r-mini', a.tema ? 'urun' : 'ikon']} aria-hidden={a.tema ? undefined : 'true'}>
+              <RehberGorsel urun={a.tema} ikon={a.ikon} href={a.urun ? `/${a.urun.slug}/` : undefined} />
+            </div>
+            <h2>{a.baslik}</h2>
+            <p>{a.metin}</p>
+            {a.etiket && <span class="r-wait">{a.etiket}</span>}
+            {a.urun && (
+              <a class="r-cta" href={`/${a.urun.slug}/`}>
+                {a.urun.kisaAd} sayfası →
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<noscript>
+  <style is:global>
+    .r-stage {
+      display: none;
+    }
+    .r-flow {
+      grid-template-columns: 1fr;
+    }
+  </style>
+</noscript>
+
+<style>
+  .r-flow-wrap {
+    background: var(--cream);
+  }
+
+  .r-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+    padding-block: 8px clamp(40px, 6vw, 80px);
+  }
+
+  .r-stage {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    place-items: center;
+    height: calc(100svh - 120px);
+    min-height: 440px;
+    max-height: 640px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid rgb(20 40 60 / 0.14);
+    border-radius: 40px;
+    transition: background 0.6s;
+  }
+
+  .r-stage[data-u='sprey'] {
+    background: var(--yesil-acik);
+  }
+
+  .r-stage[data-u='jel'] {
+    background: var(--mavi-acik);
+  }
+
+  .r-num {
+    position: absolute;
+    left: 28px;
+    top: 10px;
+    font: 400 clamp(120px, 15vw, 220px) / 1 var(--serif);
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .r-of {
+    position: absolute;
+    left: 32px;
+    bottom: 24px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .r-dots {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transform: translateY(-50%);
+  }
+
+  .r-dots a {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    background: var(--ink);
+    border-radius: 50%;
+    opacity: 0.2;
+    transition:
+      opacity 0.3s,
+      transform 0.3s;
+  }
+
+  .r-dots a::after {
+    content: '';
+    position: absolute;
+    inset: -8px -12px;
+  }
+
+  .r-dots a.is-on {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+
+  .r-scene {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+    transition:
+      opacity 0.5s,
+      transform 0.6s var(--egri);
+    pointer-events: none;
+    --ikon: min(62%, 300px);
+  }
+
+  .r-scene.is-on :global(.r-sise.is-link) {
+    pointer-events: auto;
+  }
+
+  .r-scene.is-on {
+    opacity: 1;
+    transform: none;
+  }
+
+  .r-scene-in {
+    width: 100%;
+    height: 66%;
+  }
+
+  .r-hand {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 64px;
+    text-align: center;
+    font: 600 1.9rem var(--f-elyazisi);
+    color: var(--ink);
+    opacity: 0.8;
+  }
+
+  /* The steps */
+  .r-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .r-step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-height: 62svh;
+    padding-block: 4svh;
+    border-top: 1px solid rgb(20 40 60 / 0.14);
+    scroll-margin-top: 18svh;
+    transition: opacity 0.4s;
+  }
+
+  .r-step:first-child {
+    border-top: 0;
+  }
+
+  :global([data-ready]) .r-step:not(.is-on) {
+    opacity: 0.42;
+  }
+
+  .r-k {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .r-k b {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: var(--ink);
+    border-radius: 50%;
+    color: var(--cream);
+    font: 400 1.15rem var(--serif);
+    letter-spacing: 0;
+  }
+
+  .r-step[data-u='sprey'] .r-k b,
+  .r-step[data-u='sprey'] .r-cta {
+    background: var(--green-text);
+  }
+
+  .r-step[data-u='jel'] .r-k b,
+  .r-step[data-u='jel'] .r-cta {
+    background: var(--blue-text);
+  }
+
+  .r-step h2 {
+    font: 400 clamp(2.4rem, 4.6vw, 4rem) / 1 var(--serif);
+    letter-spacing: -0.01em;
+  }
+
+  .r-step p {
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: 1.18rem;
+  }
+
+  .r-cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 6px;
+    padding: 0 22px;
+    border-radius: var(--r-hap);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.3s;
+  }
+
+  .r-cta:hover {
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .r-wait {
+    align-self: flex-start;
+    padding: 2px 14px;
+    background: var(--lime);
+    border-radius: 8px;
+    font: 600 1.6rem var(--f-elyazisi);
+    transform: rotate(-2deg);
+  }
+
+  .r-mini {
+    display: none;
+  }
+
+  /* Phones and tablets: no sticky stage; each step carries its own picture. */
+  @media (max-width: 900px) {
+    .r-flow {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-top: 0;
+    }
+
+    .r-stage {
+      display: none;
+    }
+
+    .r-step {
+      min-height: 0;
+      padding-block: 32px;
+      opacity: 1 !important;
+    }
+
+    .r-step h2 {
+      font-size: 2.4rem;
+    }
+
+    .r-step p {
+      font-size: 1.05rem;
+    }
+
+    .r-mini {
+      display: block;
+      height: 84px;
+      margin-bottom: 4px;
+      --ikon: 84px;
+    }
+
+    .r-mini :global(.r-g) {
+      justify-content: flex-start;
+    }
+
+    /* Product steps: the product is the point, so it gets a tinted panel and a big picture. */
+    .r-mini.urun {
+      height: 250px;
+      padding: 16px;
+      border-radius: 28px;
+    }
+
+    .r-mini.urun :global(.r-g) {
+      justify-content: center;
+    }
+
+    .r-step[data-u='sprey'] .r-mini {
+      background: var(--yesil-acik);
+    }
+
+    .r-step[data-u='jel'] .r-mini {
+      background: var(--mavi-acik);
+    }
+
+    /* The waiting ring stays visible on phones, smaller. */
+    .r-step:nth-child(4) .r-mini {
+      height: 112px;
+      --ikon: 112px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .r-scene,
+    .r-step,
+    .r-stage,
+    .r-dots a {
+      transition: none;
+    }
+
+    :global([data-ready]) .r-step:not(.is-on) {
+      opacity: 1;
+    }
+  }
+</style>

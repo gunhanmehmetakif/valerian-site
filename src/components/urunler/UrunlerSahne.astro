@@ -1,0 +1,127 @@
+---
+import { urunler } from '../../data/site';
+import UrunlerYari from './UrunlerYari.astro';
+import UrunlerSet from './UrunlerSet.astro';
+
+const sprey = urunler.find((urun) => urun.tema === 'sprey')!;
+const jel = urunler.find((urun) => urun.tema === 'jel')!;
+const set = urunler.find((urun) => urun.tema === 'set')!;
+
+// Deterministic stars (same sky on every build)
+let seed = 7;
+const rnd = () => {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+};
+const stars = Array.from({ length: 46 }, () => ({
+  size: rnd() < 0.2 ? 4 : 2.5,
+  x: +(rnd() * 100).toFixed(1),
+  y: +(rnd() * 62).toFixed(1),
+  delay: +(rnd() * 4).toFixed(1),
+}));
+---
+
+<div class="ur-stage" data-ur-stage>
+  <UrunlerYari urun={sprey} ton="gunduz" />
+  <div class="ur-dusk">
+    <div class="ur-setwrap">
+      <div class="ur-line" aria-hidden="true"></div>
+      <UrunlerSet urun={set} />
+    </div>
+  </div>
+  <UrunlerYari urun={jel} ton="gece" stars={stars} />
+</div>
+
+<style is:global>
+  @property --split {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 50%;
+  }
+</style>
+
+<style>
+  .ur-stage {
+    --split: 50%;
+    --ur-night: #12263a;
+    --ur-night2: #a9b8c7;
+    --ur-set: #eeeae1;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--split) 1fr;
+    height: calc(100svh - 88px);
+    min-height: 740px;
+    max-height: 1000px;
+    overflow: hidden;
+    transition: --split 0.75s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  .ur-dusk,
+  .ur-setwrap {
+    display: contents;
+  }
+
+  .ur-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    z-index: 4;
+    width: 2px;
+    margin-left: -1px;
+    pointer-events: none;
+    opacity: 0.7;
+    background: linear-gradient(to bottom, #56a200 0, rgb(214 201 166 / 0.9) 50%, #34a6dd 100%);
+  }
+
+  /* Desktop: the half under the pointer (or the chosen one) widens, the other fades */
+  .ur-stage.focus-day :global(.ur-gece .ur-bottle),
+  .ur-stage.focus-day :global(.ur-gece .ur-deco),
+  .ur-stage.focus-day :global(.ur-gece .ur-halo),
+  .ur-stage.focus-night :global(.ur-gunduz .ur-bottle),
+  .ur-stage.focus-night :global(.ur-gunduz .ur-deco),
+  .ur-stage.focus-night :global(.ur-gunduz .ur-sun) {
+    opacity: 0.55;
+  }
+
+  /* Phones: stacked, with a dusk between day and night */
+  @media (max-width: 899px) {
+    .ur-stage {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      overflow: visible;
+      transition: none;
+    }
+
+    .ur-dusk {
+      position: relative;
+      z-index: 5;
+      display: block;
+      margin: -2px 0;
+      padding: 74px 0 34px;
+      background: linear-gradient(to bottom, var(--cream) 0, #cfc4b2 22%, #46586b 62%, var(--ur-night) 100%);
+    }
+
+    .ur-setwrap {
+      display: block;
+    }
+
+    .ur-dusk::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      height: 2px;
+      opacity: 0.75;
+      background: linear-gradient(90deg, #56a200, rgb(244 240 232 / 0.8), #34a6dd);
+    }
+
+    .ur-line {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,623 @@
+---
+import { Image } from 'astro:assets';
+import type { Urun } from '../../data/site';
+import UrunlerSatin from './UrunlerSatin.astro';
+import sprey from '../../assets/sahne/sprey-sise.webp';
+import jel from '../../assets/sahne/jel-tup.webp';
+import nane from '../../assets/sahne/nane.webp';
+import limon from '../../assets/sahne/limon.webp';
+import portakal from '../../assets/sahne/portakal.webp';
+import aloe from '../../assets/sahne/aloe.webp';
+import petek from '../../assets/sahne/petek.webp';
+import nane2 from '../../assets/sahne/nane-2.webp';
+interface Props {
+  urun: Urun;
+  ton: 'gunduz' | 'gece';
+  stars?: Array<{ x: number; y: number; size: number; delay: number }>;
+}
+const { urun, ton, stars = [] } = Astro.props;
+const day = ton === 'gunduz';
+const image = day ? sprey : jel;
+const decos = day ? [nane, limon, portakal] : [aloe, petek, nane2];
+// One line of usage from the product data (second step of the routine).
+const how = urun.kullanim[1];
+---
+
+<section
+  class:list={['ur-yari', `ur-${ton}`]}
+  id={day ? 'gunduz' : 'gece'}
+  aria-labelledby={`ur-h-${urun.tema}`}
+  data-ur-hedef={ton}
+  data-gecis-kapsam
+>
+  {day && <div class="ur-sun" aria-hidden="true" />}
+  {!day && (
+    <>
+      <div class="ur-stars" aria-hidden="true">
+        {stars.map((s) => (
+          <i style={`left:${s.x}%;top:${s.y}%;width:${s.size}px;height:${s.size}px;animation-delay:-${s.delay}s`} />
+        ))}
+      </div>
+      <div class="ur-halo" aria-hidden="true" />
+      <div class="ur-moon" aria-hidden="true" />
+    </>
+  )}
+  <div class="ur-tag">
+    {day && (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4.5" fill="currentColor"></circle>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path>
+      </svg>
+    )}
+    {day ? 'Gün içinde' : 'Akşam'}
+    {!day && (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+      </svg>
+    )}
+  </div>
+  <h2 id={`ur-h-${urun.tema}`}>
+    <a href={`/${urun.slug}/`}>
+      {day ? 'Gündüz' : 'Akşam'} <span class="ur-el">{urun.elYazisi}</span>
+    </a>
+  </h2>
+  {decos.map((deco, i) => (
+    <Image
+      class={`ur-deco ur-deco-${i + 1}`}
+      src={deco}
+      alt=""
+      aria-hidden="true"
+      widths={[120, 180, 240]}
+      sizes="92px"
+      loading="lazy"
+    />
+  ))}
+  <a class="ur-bottle" href={`/${urun.slug}/`} tabindex="-1" aria-hidden="true">
+    <Image
+      data-gecis={urun.tema}
+      src={image}
+      alt=""
+      widths={[200, 320, 480, 640]}
+      sizes="(max-width: 899px) 140px, 340px"
+      loading={day ? 'eager' : 'lazy'}
+      fetchpriority={day ? 'high' : 'auto'}
+    />
+  </a>
+  <div class="ur-info">
+    <p class="ur-lede">{urun.ozet}</p>
+    {how && <p class="ur-how">{how}</p>}
+    <p class="ur-meta">
+      {urun.kisaAd} · {urun.miktar}
+    </p>
+    <UrunlerSatin urun={urun} ton={ton} />
+  </div>
+</section>
+
+<style>
+  .ur-yari {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .ur-gunduz {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .ur-gece {
+    background: var(--ur-night);
+    color: var(--cream);
+  }
+
+  .ur-tag {
+    position: absolute;
+    top: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .ur-gunduz .ur-tag {
+    left: clamp(24px, 4vw, 56px);
+    color: var(--green-text);
+  }
+
+  .ur-gece .ur-tag {
+    right: clamp(24px, 4vw, 56px);
+    color: #34a6dd;
+  }
+
+  .ur-tag svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  h2 {
+    position: absolute;
+    top: 76px;
+    z-index: 3;
+    margin: 0;
+    font: 400 clamp(56px, 6vw, 84px) / 0.92 var(--serif);
+    letter-spacing: -0.01em;
+  }
+
+  h2 a,
+  h2 a:hover {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+
+  .ur-el {
+    display: block;
+    margin-top: 2px;
+    font: 600 0.95em / 0.9 var(--f-elyazisi);
+    transform: rotate(-4deg);
+    transform-origin: left;
+  }
+
+  .ur-gunduz h2 {
+    left: clamp(24px, 4vw, 56px);
+  }
+
+  .ur-gunduz .ur-el {
+    color: var(--green-text);
+  }
+
+  .ur-gece h2 {
+    right: clamp(24px, 4vw, 56px);
+    text-align: right;
+  }
+
+  .ur-gece .ur-el {
+    color: #34a6dd;
+    transform: rotate(3deg);
+    transform-origin: right;
+  }
+
+  /* Celestial discs */
+  .ur-sun {
+    position: absolute;
+    top: 40px;
+    left: 62%;
+    width: min(560px, 38vw);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+      circle,
+      rgb(221 240 74 / 0.85) 0 34%,
+      rgb(221 240 74 / 0.38) 35% 56%,
+      rgb(221 240 74 / 0) 70%
+    );
+    transition: opacity 0.6s;
+  }
+
+  .ur-sun::after {
+    content: '';
+    position: absolute;
+    inset: -4%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgb(86 162 0 / 0.32) 0 1.2deg, transparent 1.2deg 10deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 58%, #000 59% 61%, transparent 62%);
+    mask: radial-gradient(circle, transparent 0 58%, #000 59% 61%, transparent 62%);
+  }
+
+  .ur-halo {
+    position: absolute;
+    top: 50px;
+    right: 62%;
+    width: min(540px, 38vw);
+    aspect-ratio: 1;
+    transform: translateX(50%);
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+      circle,
+      rgb(52 166 221 / 0.3) 0 30%,
+      rgb(52 166 221 / 0.1) 52%,
+      rgb(52 166 221 / 0) 70%
+    );
+    transition: opacity 0.6s;
+  }
+
+  .ur-moon {
+    position: absolute;
+    top: 40px;
+    right: clamp(150px, 20vw, 290px);
+    display: none;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    box-shadow: -20px 8px 0 0 var(--cream);
+    filter: drop-shadow(0 0 16px rgb(244 240 232 / 0.35));
+    transform: rotate(-12deg);
+  }
+
+  .ur-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .ur-stars :global(i) {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--cream);
+    opacity: 0.6;
+  }
+
+  .ur-bottle {
+    position: absolute;
+    top: 70px;
+    z-index: 2;
+    height: min(54vh, 480px);
+    max-height: calc(100% - 392px);
+    transition:
+      transform 0.7s cubic-bezier(0.65, 0, 0.2, 1),
+      opacity 0.6s;
+    filter: drop-shadow(0 26px 24px rgb(20 40 60 / 0.22));
+  }
+
+  .ur-bottle :global(img) {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: none;
+  }
+
+  .ur-gunduz .ur-bottle {
+    left: 62%;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+
+  .ur-gece .ur-bottle {
+    right: 62%;
+    transform: translateX(50%) rotate(3deg);
+    filter: drop-shadow(0 26px 30px rgb(0 0 0 / 0.5));
+  }
+
+  .ur-gunduz.hot .ur-bottle {
+    transform: translateX(-50%) rotate(-1deg) translateY(-10px) scale(1.06);
+  }
+
+  .ur-gece.hot .ur-bottle {
+    transform: translateX(50%) rotate(1deg) translateY(-10px) scale(1.06);
+  }
+
+  .ur-deco {
+    position: absolute;
+    z-index: 1;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 10px rgb(20 40 60 / 0.18));
+    transition: opacity 0.6s;
+  }
+
+  .ur-gece .ur-deco {
+    filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.4));
+  }
+
+  .ur-gunduz .ur-deco-1 {
+    top: 120px;
+    left: 80%;
+    width: 70px;
+    --r: -10deg;
+  }
+
+  .ur-gunduz .ur-deco-2 {
+    top: 250px;
+    left: 77%;
+    width: 92px;
+    --r: 14deg;
+  }
+
+  .ur-gunduz .ur-deco-3 {
+    top: 380px;
+    left: 86%;
+    width: 66px;
+    --r: 20deg;
+  }
+
+  .ur-gece .ur-deco-1 {
+    top: 130px;
+    right: 84%;
+    width: 62px;
+    --r: 12deg;
+  }
+
+  .ur-gece .ur-deco-2 {
+    top: 260px;
+    right: 79%;
+    width: 84px;
+    --r: -12deg;
+  }
+
+  .ur-gece .ur-deco-3 {
+    top: 390px;
+    right: 87%;
+    width: 70px;
+    --r: -18deg;
+  }
+
+  .ur-info {
+    position: absolute;
+    bottom: 36px;
+    z-index: 3;
+    width: min(380px, 100% - 48px);
+  }
+
+  .ur-gunduz .ur-info {
+    left: clamp(24px, 4vw, 56px);
+  }
+
+  .ur-gece .ur-info {
+    right: clamp(24px, 4vw, 56px);
+  }
+
+  .ur-lede {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .ur-how {
+    margin: 10px 0 0;
+    padding-left: 12px;
+    border-left: 3px solid #56a200;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .ur-gece .ur-how {
+    border-color: #34a6dd;
+    color: var(--ur-night2);
+  }
+
+  .ur-meta {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--green-text);
+  }
+
+  .ur-gece .ur-meta {
+    color: #34a6dd;
+  }
+
+  /* Selection ring (phones: the chosen section is outlined) */
+  @media (prefers-reduced-motion: no-preference) {
+    .ur-sun::after {
+      animation: ur-spin 90s linear infinite;
+    }
+
+    .ur-deco {
+      animation: ur-float 7s ease-in-out infinite;
+    }
+
+    .ur-deco-2 {
+      animation-delay: -2s;
+    }
+
+    .ur-deco-3 {
+      animation-delay: -4s;
+    }
+
+    .ur-stars :global(i) {
+      animation: ur-twinkle 4s ease-in-out infinite;
+    }
+
+    .ur-info,
+    h2,
+    .ur-tag {
+      animation: ur-rise 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+
+    .ur-gece .ur-info,
+    .ur-gece h2,
+    .ur-gece .ur-tag {
+      animation-delay: 0.25s;
+    }
+
+    @keyframes ur-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes ur-float {
+      0%,
+      100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 4deg));
+      }
+    }
+
+    @keyframes ur-twinkle {
+      0%,
+      100% {
+        opacity: 0.15;
+      }
+
+      50% {
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes ur-rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+
+  @media (min-width: 900px) and (max-width: 1100px) {
+    h2 {
+      font-size: 52px;
+    }
+  }
+
+  /* Phones: the halves stack, the bottle sits beside the title */
+  @media (max-width: 899px) {
+    .ur-yari {
+      display: grid;
+      padding: 28px 20px 40px;
+    }
+
+    .ur-gunduz {
+      grid-template-columns: 1fr 138px;
+      grid-template-areas:
+        'tag bottle'
+        'h2 bottle'
+        'info info';
+    }
+
+    .ur-gece {
+      grid-template-columns: 138px 1fr;
+      grid-template-areas:
+        'bottle tag'
+        'bottle h2'
+        'info info';
+    }
+
+    .ur-tag,
+    h2,
+    .ur-info,
+    .ur-bottle {
+      position: relative;
+      inset: auto;
+    }
+
+    .ur-gunduz .ur-tag,
+    .ur-gece .ur-tag {
+      grid-area: tag;
+      justify-self: start;
+    }
+
+    .ur-gece .ur-tag {
+      justify-self: end;
+      margin-right: 64px;
+    }
+
+    h2 {
+      grid-area: h2;
+      align-self: start;
+      margin-top: 10px;
+      font-size: 56px;
+    }
+
+    .ur-gece h2 {
+      justify-self: end;
+    }
+
+    .ur-bottle {
+      grid-area: bottle;
+      align-self: start;
+      justify-self: center;
+      height: 228px;
+      max-height: none;
+      margin-top: 4px;
+    }
+
+    .ur-gunduz .ur-bottle,
+    .ur-gece .ur-bottle {
+      top: auto;
+      right: auto;
+      left: auto;
+    }
+
+    .ur-gunduz .ur-bottle {
+      transform: rotate(-4deg);
+    }
+
+    .ur-gece .ur-bottle {
+      transform: rotate(4deg);
+    }
+
+    .ur-sun {
+      top: -10px;
+      right: -70px;
+      left: auto;
+      width: 300px;
+      transform: none;
+    }
+
+    .ur-halo {
+      top: -10px;
+      right: auto;
+      left: -80px;
+      width: 300px;
+      transform: none;
+    }
+
+    .ur-moon {
+      top: 22px;
+      right: 16px;
+      display: block;
+      width: 38px;
+      height: 38px;
+      box-shadow: -10px 4px 0 0 var(--cream);
+    }
+
+    .ur-deco {
+      display: none;
+    }
+
+    .ur-gunduz .ur-deco-2 {
+      top: 150px;
+      right: 20px;
+      left: auto;
+      display: block;
+      width: 58px;
+    }
+
+    .ur-gece .ur-deco-2 {
+      top: 160px;
+      right: auto;
+      left: 100px;
+      display: block;
+      width: 56px;
+    }
+
+    .ur-info {
+      grid-area: info;
+      width: auto;
+      margin-top: 26px;
+      bottom: auto;
+    }
+
+    .ur-gunduz .ur-info,
+    .ur-gece .ur-info {
+      left: auto;
+      right: auto;
+    }
+  }
+</style>
