@@ -32,4 +32,4 @@ Her sayfa için iki öneri: biri SADE, biri ÖZGÜN; biri Claude `gelistirici`, 
 ## Ortam
 - Önizleme: `npm run build`, sonra `node tasarim/serve.cjs` (dist'i 4329'da sunar; `astro preview` bazen kapanıyor).
 - Ekran görüntüsü: geçici klasörde `npm i playwright-core`, Chrome `C:/Program Files/Google/Chrome/Application/chrome.exe`, örnek `tasarim/shot.cjs`.
-- Her deploy öncesi `Base.astro` ikon `?v=N` artırılır (şu an 5).
+- Her deploy öncesi `Base.astro` ikon `?v=N` artırılır (şu an 6).

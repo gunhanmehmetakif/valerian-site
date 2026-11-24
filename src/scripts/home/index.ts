@@ -37,9 +37,9 @@ function init() {
     return () => undo.forEach((fn) => fn());
   });
   media.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => icerikler.initMobile());
-  media.add(
-    '(prefers-reduced-motion: no-preference) and (max-width: 899px), (prefers-reduced-motion: no-preference) and (max-height: 619px)',
-    () => gecis.init(false),
+  // Phones skip the hand-off: both sections show their own products in place (the moving copies covered the text).
+  media.add('(prefers-reduced-motion: no-preference) and (min-width: 900px) and (max-height: 619px)', () =>
+    gecis.init(false),
   );
   media.add('(prefers-reduced-motion: no-preference)', () => sohbet.init());
   media.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => fayda.init(1));

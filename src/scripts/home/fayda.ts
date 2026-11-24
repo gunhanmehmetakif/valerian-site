@@ -51,14 +51,15 @@ export function init(strength = 1): () => void {
       onToggle: (self) => floats.forEach((t) => (self.isActive ? t.play() : t.pause())),
     });
 
-    // products enter through their inner img so the lift does not fight the other transforms
-    gsap.from(section.querySelectorAll('.it[data-product] img'), {
-      autoAlpha: 0,
-      y: 80,
-      stagger: 0.12,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: vis, start: 'top 85%', end: 'top 35%', scrub: 0.6 },
-    });
+    // products enter through their inner img so the lift does not fight the other transforms (desktop only)
+    if (strength >= 1)
+      gsap.from(section.querySelectorAll('.it[data-product] img'), {
+        autoAlpha: 0,
+        y: 80,
+        stagger: 0.12,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: vis, start: 'top 85%', end: 'top 35%', scrub: 0.6 },
+      });
     gsap.from(section.querySelectorAll('.lbl'), {
       autoAlpha: 0,
       x: -16,
