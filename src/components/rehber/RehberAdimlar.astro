@@ -2,16 +2,22 @@
 import { rutin } from '../../data/icerik';
 import { urunler } from '../../data/site';
 import RehberGorsel from './RehberGorsel.astro';
+import adim1 from '../../assets/sahne/adim-1.webp';
+import adim2 from '../../assets/sahne/adim-2.webp';
+import adim3 from '../../assets/sahne/adim-3.webp';
+import adim4 from '../../assets/sahne/adim-4.webp';
+import adim5 from '../../assets/sahne/adim-5.webp';
+import adim6 from '../../assets/sahne/adim-6.webp';
 
 // Per-step extras that are presentation only (the step texts come from `rutin`).
-type Ek = { kicker: string; ikon?: 'damla' | 'havlu' | 'halka' | 'ay'; el?: string; etiket?: string };
+type Ek = { kicker: string; resim: ImageMetadata; alt: string; etiket?: string };
 const ekler: Ek[] = [
-  { kicker: 'Hazırlık', ikon: 'damla', el: 'ılık su' },
-  { kicker: 'Hazırlık', ikon: 'havlu', el: 'parmak araları da' },
-  { kicker: 'Sprey' },
-  { kicker: 'Kısa mola', ikon: 'halka', etiket: 'acele yok' },
-  { kicker: 'Jel' },
-  { kicker: 'Son dokunuş', ikon: 'ay' },
+  { kicker: 'Hazırlık', resim: adim1, alt: 'Ayak ılık su dolu leğende' },
+  { kicker: 'Hazırlık', resim: adim2, alt: 'Ayak parmak araları havluyla kurulanıyor' },
+  { kicker: 'Sprey', resim: adim3, alt: 'Valerian sprey ayağın üstüne sıkılıyor' },
+  { kicker: 'Kısa mola', resim: adim4, alt: 'Ayak dinleniyor, yanında kum saati', etiket: 'acele yok' },
+  { kicker: 'Jel', resim: adim5, alt: 'Valerian jel ayağa ince bir tabaka hâlinde sürülüyor' },
+  { kicker: 'Son dokunuş', resim: adim6, alt: 'Ayağa temiz pamuklu çorap giyiliyor' },
 ];
 
 const adimlar = rutin.map((adim, i) => {
@@ -38,9 +44,8 @@ const toplam = adimlar.length;
         adimlar.map((a, i) => (
           <div class:list={['r-scene', { 'is-on': i === 0 }]} data-r-scene>
             <div class="r-scene-in">
-              <RehberGorsel urun={a.tema} ikon={a.ikon} href={a.urun ? `/${a.urun.slug}/` : undefined} />
+              <RehberGorsel resim={a.resim} alt={a.alt} href={a.urun ? `/${a.urun.slug}/` : undefined} />
             </div>
-            {a.el && <div class="r-hand">{a.el}</div>}
           </div>
         ))
       }
@@ -58,8 +63,8 @@ const toplam = adimlar.length;
               <b>{a.no}</b>
               {a.kicker}
             </div>
-            <div class:list={['r-mini', a.tema ? 'urun' : 'ikon']} aria-hidden={a.tema ? undefined : 'true'}>
-              <RehberGorsel urun={a.tema} ikon={a.ikon} href={a.urun ? `/${a.urun.slug}/` : undefined} />
+            <div class="r-mini">
+              <RehberGorsel resim={a.resim} alt={a.alt} href={a.urun ? `/${a.urun.slug}/` : undefined} />
             </div>
             <h2>{a.baslik}</h2>
             <p>{a.metin}</p>
@@ -189,10 +194,9 @@ const toplam = adimlar.length;
       opacity 0.5s,
       transform 0.6s var(--egri);
     pointer-events: none;
-    --ikon: min(62%, 300px);
   }
 
-  .r-scene.is-on :global(.r-sise.is-link) {
+  .r-scene.is-on :global(.r-g.is-link) {
     pointer-events: auto;
   }
 
@@ -203,18 +207,8 @@ const toplam = adimlar.length;
 
   .r-scene-in {
     width: 100%;
-    height: 66%;
-  }
-
-  .r-hand {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 64px;
-    text-align: center;
-    font: 600 1.9rem var(--f-elyazisi);
-    color: var(--ink);
-    opacity: 0.8;
+    height: 82%;
+    padding-inline: 56px;
   }
 
   /* The steps */
@@ -348,24 +342,11 @@ const toplam = adimlar.length;
 
     .r-mini {
       display: block;
-      height: 84px;
+      height: 260px;
       margin-bottom: 4px;
-      --ikon: 84px;
-    }
-
-    .r-mini :global(.r-g) {
-      justify-content: flex-start;
-    }
-
-    /* Product steps: the product is the point, so it gets a tinted panel and a big picture. */
-    .r-mini.urun {
-      height: 250px;
-      padding: 16px;
+      padding: 12px;
+      background: var(--surface);
       border-radius: 28px;
-    }
-
-    .r-mini.urun :global(.r-g) {
-      justify-content: center;
     }
 
     .r-step[data-u='sprey'] .r-mini {
@@ -374,12 +355,6 @@ const toplam = adimlar.length;
 
     .r-step[data-u='jel'] .r-mini {
       background: var(--mavi-acik);
-    }
-
-    /* The waiting ring stays visible on phones, smaller. */
-    .r-step:nth-child(4) .r-mini {
-      height: 112px;
-      --ikon: 112px;
     }
   }
 
