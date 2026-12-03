@@ -18,6 +18,9 @@ Dağcı Doğal'ın Valerian ayak bakım ürünleri (sprey 35 ml, jel 25 ml, set)
 - Yayın: Dockerfile + nginx.conf → Coolify (`valerian-site`), `main`e push sonrası deploy. Push yalnız kullanıcı onayıyla.
 - **Her deploy öncesi sürüm artırılır** (kullanıcı kararı 2026-11-24): `src/layouts/Base.astro`'daki ikon bağlantılarında `?v=N` sayısı bir artırılır (`/favicon.svg?v=N`, `/apple-touch-icon.png?v=N`), sonra build + push. Sebep: Cloudflare `public/` dosyalarını 4 saat önbellekte tutuyor, tarayıcı da favicon'u saklıyor; adres değişmezse yeni dosya görünmez. `public/`e sabit adla yeni dosya eklenirse onun bağlantısı da `?v=N` alır.
 
+- **Otomatik fiyat** (2026-12-03): `.github/workflows/fiyat.yml` her gün dagcidogal.com'dan fiyat okur, değişirse `src/data/fiyat.json`'u bot olarak main'e commit eder. Push öncesi `git pull --rebase`. Fiyat elle değiştirilmez.
+- **Ölçüm**: GTM yalnız çerez onayından sonra yüklenir (`src/scripts/cerezOnay.ts`, `olcum.ts`); kimlik `site.ts` `olcum.gtmId`. Olay sözlüğü `docs/OLCUM.md`.
+
 ## Kurallar
 - Kozmetik ürün: tedavi, mantar, antibakteriyel gibi iddialar yasak. Her metin ve görsel `docs/IFADELER.md`'ye uyar. Uydurma yorum, fiyat ya da belge kullanılmaz.
 - Kod işçisi Claude agent'larıdır (`gelistirici`, `arastirmaci`). Görsel üretimi GPT `gorselci` ile yapılır (kullanıcı kararı 2026-11-21). Sayfa tasarım önerileri (taslak HTML) Claude ve GPT'ye ayrı ayrı yaptırılır, Astro'ya taşıma Claude `gelistirici` ile (2026-11-24; yöntem DURUM'da).

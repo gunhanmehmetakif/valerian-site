@@ -13,6 +13,7 @@ import HomeNeredenAlinir from '../components/home/HomeNeredenAlinir.astro';
 import HomeAltCubuk from '../components/home/HomeAltCubuk.astro';
 import { site } from '../data/site';
 import { videolar } from '../data/icerik';
+import logo from '../assets/logo/logo.png';
 const absolute = (path: string) => new URL(path, Astro.site ?? site.url).href;
 const structured = [
   {
@@ -20,10 +21,17 @@ const structured = [
     '@type': 'Organization',
     name: site.marka,
     url: site.url,
+    logo: absolute(logo.src),
     sameAs: site.sosyal.map((item) => item.url),
     parentOrganization: { '@type': 'Organization', name: site.sahip },
   },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.marka, url: site.url },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Valerian',
+    alternateName: ['Valerian Kozmetik', 'valeriankozmetik.com'],
+    url: site.url,
+  },
   ...videolar.map((video) => ({
     '@context': 'https://schema.org',
     '@type': 'VideoObject',

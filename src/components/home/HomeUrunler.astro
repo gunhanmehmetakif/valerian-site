@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { urunler } from '../../data/site';
+import { urunler, siraliKanallar } from '../../data/site';
 import sprey from '../../assets/sahne/sprey-sise.webp';
 import jel from '../../assets/sahne/jel-tup.webp';
 import spreyKutu from '../../assets/sahne/sprey-kutu.webp';
@@ -76,7 +76,7 @@ const boxImages = [spreyKutu, jelKutu];
           <div class="home-product-links">
             <a href={`/${urun.slug}/`}>İncele ↗</a>
             <a
-              href={urun.kanallar[0].url}
+              href={siraliKanallar(urun.kanallar)[0].url}
               target="_blank"
               rel="noopener sponsored"
               aria-label={`${urun.kisaAd} satın al, yeni sekme`}

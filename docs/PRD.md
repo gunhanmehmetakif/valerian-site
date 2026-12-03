@@ -51,4 +51,7 @@ Ambalaj dünyası: yeşil #56A200 (sprey), mavi #34A6DD (jel), lacivert #17324F,
 - 2026-11-24: Header her sayfada krem zemin (kullanıcı: beyaz header tutarsız).
 - 2026-12-03: Reklam şimdilik yok (kullanıcı). Öncelik marka araması: "valerian" aramasında site bağlantılarıyla üstte çıkmak, bilgi paneli sinyalleri (WebSite/Organization/Brand işaretlemesi, tutarlı profiller, sameAs). Plan: https://claude.ai/artifact/EYmPTCeJ5i9nAzTHsDKkZq
 - 2026-12-03: Ölçüm yapısı (kullanıcı): tek Google Tag Manager kapsayıcısı, GA4 onun içinden; çerez bandı vanilla-cookieconsent 3.3.0, Kabul/Reddet/Tercihler eşit; Consent Mode v2 basic, GTM yalnız analitik onayından sonra yüklenir. GTM kimliği en son bağlanacak. Umami gerekmez.
-- 2026-12-03: Fiyat dagcidogal.com ürün sayfasındaki JSON-LD'den günlük otomatik okunacak, ürün sayfasında görünür + Product Offer (kullanıcı isteği; mekanizma onayı bekliyor: GitHub Actions günlük iş, değişince main'e commit).
+- 2026-12-03: Fiyat dagcidogal.com ürün sayfasındaki JSON-LD'den günlük otomatik okunacak, ürün sayfasında görünür + Product Offer (kullanıcı). Mekanizma onaylandı: GitHub Actions günlük 06:17, değişince bot main'e commit atar.
+- 2026-12-03: Video sitemap ve video izleme sayfaları şimdilik yok, Videolar sayfası yenilenirken (kullanıcı).
+- 2026-12-03: Yapay zekâ botları (kullanıcı, öneri kabul): arama/kullanıcı botlarına izin (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot…), eğitim botları engelli (Cloudflare yönetilen robots bloğu). Rehber yazıları şimdi başlar (kullanıcı, öneri kabul); konu listesi plan artifact'ında.
+- 2026-12-03: Riskli pazaryeri yorumları (kesin sonuç, "en iyi", sağlık çağrışımı) metni değiştirilmeden listeden çıkarılır (ana oturum, IFADELER).

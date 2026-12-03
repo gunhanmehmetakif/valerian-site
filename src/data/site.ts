@@ -141,10 +141,6 @@ export const urunler: Urun[] = [
     ],
     sss: [
       {
-        soru: 'Sprey günde kaç kez kullanılabilir?',
-        cevap: 'Temiz ve kuru ayağa uygulanır; gün içinde ihtiyaç duydukça tekrar edilebilir.',
-      },
-      {
         soru: 'Sprey ile jel birlikte kullanılabilir mi?',
         cevap:
           'Evet. Sprey gün içinde pratik uygulama için, jel ise masajla uygulanan bakım için tasarlanmıştır. İkisi set olarak da satılır.',
@@ -210,10 +206,6 @@ export const urunler: Urun[] = [
       },
     ],
     sss: [
-      {
-        soru: 'Jel günde kaç kez uygulanır?',
-        cevap: 'Temiz ve kuru ayaklara günde 1–2 kez uygulanabilir.',
-      },
       {
         soru: 'Jel hangi bölgelere sürülür?',
         cevap: 'Ayak tabanı, topuk, parmak araları ve tırnak çevresine sürülebilir.',

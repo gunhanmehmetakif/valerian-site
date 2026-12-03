@@ -28,7 +28,7 @@ export const videolar: Video[] = [
     yon: 'yatay',
     genislik: 1280,
     yukseklik: 720,
-    yuklemeTarihi: '2026-11-13',
+    yuklemeTarihi: '2026-11-13T00:00:00+03:00',
     urunler: ['ayak-bakim-jeli', 'ayak-bakim-seti'],
   },
   {
@@ -42,7 +42,7 @@ export const videolar: Video[] = [
     yon: 'dikey',
     genislik: 720,
     yukseklik: 1280,
-    yuklemeTarihi: '2026-11-13',
+    yuklemeTarihi: '2026-11-13T00:00:00+03:00',
     urunler: ['ayak-bakim-spreyi', 'ayak-bakim-seti'],
   },
 ];
@@ -252,35 +252,12 @@ export const yorumKaynak = {
 
 export const yorumlar: Yorum[] = [
   {
-    ad: 'G** D.',
-    tarih: '25 Ağustos 2026',
-    puan: 5,
-    kaynak: 'Trendyol',
-    metin:
-      'Bak ben influencer falan değilim. Yalan dolan palavra olmadan söyleyeyim. Kocamın geçmek bilmeyen ayak kokusu vardı, denenmedik şey kalmadı. Bu ürünü bir keşfettik, Allah razı olsun, ne ayak kokusu ne bir şey; mis gibi kokuyor ayakları artık.',
-  },
-  {
     ad: 'S** D**',
     tarih: '9 Mayıs 2025',
     puan: 5,
     kaynak: 'Trendyol',
     metin:
       'Satıcıya teşekkür ediyorum, hızlı kargo, güzel paketleme. Ürünü kullandıktan 1 hafta sonra yorum yapıyorum; kesinlikle alın, hele ki bu yaz aylarında.',
-  },
-  {
-    ad: 'R** Ş**',
-    tarih: '1 Kasım 2025',
-    puan: 5,
-    kaynak: 'Trendyol',
-    one: true,
-    metin: 'İşe yarıyor. Türlü ürün denedim, asla işe yaramamıştı; son bir umut aldım, kesinlikle etkili ve doğal.',
-  },
-  {
-    ad: 'Ö** T**',
-    tarih: '26 Şubat 2026',
-    puan: 4,
-    kaynak: 'Trendyol',
-    metin: 'Beğendik, kardeşimin ayak kokusu yok oldu.',
   },
   {
     ad: 'S** Ç.',
@@ -306,25 +283,11 @@ export const yorumlar: Yorum[] = [
     metin: '10 numara, 5 yıldız bir ürün. Tavsiye ederim.',
   },
   {
-    ad: 'Y** T**',
-    tarih: '22 Kasım 2023',
-    puan: 5,
-    kaynak: 'Trendyol',
-    metin: 'Babama ve abime de aldım. Çok fayda gördük.',
-  },
-  {
     ad: 'S** D**',
     tarih: '17 Kasım 2023',
     puan: 5,
     kaynak: 'Trendyol',
     metin: 'Hediye için teşekkür ederim. Ürün hızlı bir şekilde elime ulaştı, güzel bir ürün.',
-  },
-  {
-    ad: '**** ****',
-    tarih: '12 Kasım 2023',
-    puan: 5,
-    kaynak: 'Trendyol',
-    metin: 'Gördüğüm en iyi ürün. İlk kullanımda süper ötesi, teşekkürler.',
   },
 ];
 
@@ -366,7 +329,7 @@ export const sohbet: SohbetOge[] = [
 export const faydalar = [
   {
     ikon: 'koku',
-    baslik: 'Koku azalır',
+    baslik: 'Kokuyu azaltmaya yardımcı olur',
     metin: 'Sprey, ayakta ve ayakkabıda oluşan kokuyu azaltmaya yardımcı olur. Ayakkabının içine de sıkılabilir.',
   },
   {
