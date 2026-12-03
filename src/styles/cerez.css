@@ -116,3 +116,12 @@
     padding: 0.6em 0.8em;
   }
 }
+
+/* While the consent sheet is open on phones, the sticky buy bars would sit under it: hide them until a choice is made.
+   The bars set their own visibility per state, so this needs !important. */
+@media (max-width: 640px) {
+  html.show--consent .home-mobile-buy,
+  html.show--consent .u-bar {
+    visibility: hidden !important;
+  }
+}

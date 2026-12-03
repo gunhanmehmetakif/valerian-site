@@ -11,12 +11,25 @@ export const site = {
     'Valerian ayak bakım spreyi ve ayak bakım jeli: propolis, aloe vera ve mentol içeren, günlük kullanıma uygun ayak bakım ürünleri. Bir Dağcı Doğal markasıdır.',
   whatsapp: 'https://wa.me/905013778341',
   whatsappGorunen: '0501 377 83 41',
-  // TODO(ornek): official company title, address and e-mail are not provided yet.
-  resmiUnvan: { deger: 'Dağcı Doğal (resmî unvan eklenecek)', ornek: true },
-  adres: { deger: 'Adres eklenecek', ornek: true },
-  eposta: { deger: 'bilgi@valeriankozmetik.com', ornek: true },
+  // Legal owner of the brand (shown in the footer, contact page and Organization schema).
+  sirket: {
+    unvan: 'DAĞCI DOĞAL ÜRÜNLER GIDA SANAYİ TİCARET LTD. ŞTİ.',
+    adres: 'Bağlarçeşme, Doğan Araslı Blv. 139 B, 34517 Esenyurt/İstanbul',
+    sokak: 'Bağlarçeşme, Doğan Araslı Blv. 139 B',
+    ilce: 'Esenyurt',
+    il: 'İstanbul',
+    postaKodu: '34517',
+    telefon: '+905494502444',
+    url: 'https://dagcidogal.com',
+    sosyal: [
+      'https://www.instagram.com/dagcidogal/',
+      'https://www.youtube.com/@dagcidogal',
+      'https://www.facebook.com/dagcidogalurunler',
+      'https://tr.linkedin.com/company/dagcidogal',
+    ],
+  },
   // Single place for the Google Tag Manager container ID (GTM-XXXXXXX). While empty, GTM is never loaded.
-  olcum: { gtmId: '' },
+  olcum: { gtmId: 'GTM-53TXXQWL' },
   sosyal: [
     { ad: 'Instagram', url: 'https://www.instagram.com/valeriankozmetik/' },
     { ad: 'Dağcı Doğal Instagram', url: 'https://www.instagram.com/dagcidogal/' },

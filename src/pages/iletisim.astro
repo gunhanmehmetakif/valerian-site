@@ -6,16 +6,13 @@ import { site } from '../data/site';
 
 <Base
   title={`İletişim | ${site.marka}`}
-  description="Valerian ayak bakım ürünleriyle ilgili sorularınız için WhatsApp hattımıza yazın; e-posta adresimize ve sosyal medya hesaplarımıza ulaşın."
+  description="Valerian ayak bakım ürünleriyle ilgili sorularınız için WhatsApp hattımıza yazın ya da sosyal medya hesaplarımızdan ulaşın."
 >
   <PageHero eyebrow="Bize ulaşın" title="İletişim" text="Sorularınız için bize yazabilirsiniz." />
   <div class="container section plain-page">
     <h2>İletişim bilgileri</h2>
-    <p>{site.resmiUnvan.deger}</p>
-    <p>{site.adres.deger}</p>
-    <p>
-      <a href={`mailto:${site.eposta.deger}`}>{site.eposta.deger}</a>
-    </p>
+    <p>{site.sirket.unvan}</p>
+    <p>{site.sirket.adres}</p>
     <p>
       <a href={site.whatsapp} target="_blank" rel="noopener">
         WhatsApp · {site.whatsappGorunen}

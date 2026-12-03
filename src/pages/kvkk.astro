@@ -20,7 +20,10 @@ import { site } from '../data/site';
       bakın.
     </p>
     <p>
-      İletişim: <a href={`mailto:${site.eposta.deger}`}>{site.eposta.deger}</a>
+      Veri sorumlusu: {site.sirket.unvan}, {site.sirket.adres}. İletişim:{' '}
+      <a href={site.whatsapp} target="_blank" rel="noopener">
+        WhatsApp · {site.whatsappGorunen}
+      </a>
     </p>
   </div>
 </Base>

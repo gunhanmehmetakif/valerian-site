@@ -6,13 +6,13 @@ Valerian (Dağcı Doğal) ayak bakım ürünleri tanıtım sitesi. Satış yok, 
 ## 2026-12-03: SEO, ölçüm, fiyat (canlıda, 45d764a)
 - SEO/ölçüm planı: https://claude.ai/artifact/EYmPTCeJ5i9nAzTHsDKkZq (sürüm 2). Reklam şimdilik yok; öncelik marka araması + bilgi paneli sinyalleri.
 - Search Console: sitemap gönderildi, başarılı, 12 sayfa. Kullanıcı URL denetiminden dizine ekleme istiyor. Video sitemap / izleme sayfaları Videolar yenilenirken (kullanıcı: "videolar kalsın").
-- Ölçüm: GTM + vanilla-cookieconsent (Consent Mode v2 basic). `site.ts` `olcum.gtmId` boşken bant ve GTM yok. Kimlik gelince yazılıp deploy edilir; GTM/GA4 adımları `docs/OLCUM.md`.
+- Ölçüm: GTM + vanilla-cookieconsent (Consent Mode v2 basic). Kimlik GTM-53TXXQWL bağlı (2026-12-03); bant canlıda, GTM yalnız Kabul et sonrası yüklenir. GTM içi GA4 kurulumu kullanıcıda: `docs/OLCUM.md`. Otomatik tarayıcı (webdriver) bandı görmez, testte `navigator.webdriver` gizlenir.
 - Fiyat: `src/data/fiyat.json`, `scripts/fiyat-guncelle.mjs`, `.github/workflows/fiyat.yml` (her gün 06:17 TR). Fiyat değişince bot main'e commit atar → deploy. Push öncesi `git pull --rebase`.
 
 ## Sıradaki (SEO planı)
 1. Marka işaretlemesi: WebSite adı "Valerian", Organization (Dağcı Doğal: unvan, logo, adres, sameAs), "Valerian, Dağcı Doğal'ın ayak bakım markasıdır" cümlesi. Kullanıcıdan: resmî unvan, adres, Instagram/YouTube/pazaryeri mağaza linkleri. Kullanıcının verdiği dagcidogal Hakkımızda metni "şifalı", "katkısız", "garanti" içeriyor, aynen kullanılmaz.
 2. Teknik: güvenlik başlıkları, http→https 301 (Cloudflare 307), AI bot ayarı (öneri: arama botu izin, eğitim engel; karar bekliyor), önbellek, 404 noindex, riskli yorum ifadeleri, "Koku azalır" başlığı, ana sayfa kart Satın al → dagcidogal, Lighthouse.
-3. GTM kimliği bağlama; KVKK aydınlatma metni (şirket bilgisiyle) + hukukçu.
+3. KVKK aydınlatma metni (şirket bilgisiyle) + hukukçu; GTM içinde GA4 etiketi (kullanıcı).
 4. Rehber yazıları (karar bekliyor).
 
 ## Yeni tasarım (canlıda)
@@ -34,11 +34,10 @@ Sayfa başına SADE + ÖZGÜN öneri (Claude ve GPT), artifact karşılaştırma
 - Geri tuşu: telefonda karttan gelip dönünce görsel önce üste iner sonra sayfa atlar; masaüstünde /'a dönünce en üstte açılır.
 - Ürünler sayfasında set kartı kutu görseli (geçişte kutu→şişe). 1280×800'de ürünler yarılarındaki düğmeler ilk ekran sınırında.
 - Ana sayfa ürün kartı "Satın al" hâlâ Trendyol'a gidiyor (kanallar[0]).
-- Çerez bandı açıkken telefonda alt çubuk bandın arkasında kalıyor. cookieconsent 640px altında !important ile düzen zorluyor (cerez.css).
 - Eski sayfalar (videolar, yorumlar, hakkımızda, iletişim, kvkk, çerez, 404) beyaz gövde; header krem olduğu için hafif fark.
 - Sprey şişesi görselindeki küçük yazı anlamsız (GPT). Videolarda GMP yazısı ve "1 Haftada" (eski risk). www yönlendirmesi 302.
 
 ## Ortam
 - Önizleme: `npm run build`, sonra `node tasarim/serve.cjs` (dist'i 4329'da sunar; `astro preview` bazen kapanıyor).
 - Ekran görüntüsü: geçici klasörde `npm i playwright-core`, Chrome `C:/Program Files/Google/Chrome/Application/chrome.exe`, örnek `tasarim/shot.cjs`.
-- Her deploy öncesi `Base.astro` ikon `?v=N` artırılır (şu an 8). Bot fiyat commit'lerinde artırılmaz (public/ değişmiyor).
+- Her deploy öncesi `Base.astro` ikon `?v=N` artırılır (şu an 9). Bot fiyat commit'lerinde artırılmaz (public/ değişmiyor).
