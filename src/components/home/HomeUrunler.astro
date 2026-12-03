@@ -18,7 +18,12 @@ const boxImages = [spreyKutu, jelKutu];
   </div>
   <div class="home-product-grid">
     {urunler.map((urun, i) => (
-      <article class:list={['home-product-card', urun.tema]} data-gecis-kapsam>
+      <article
+        class:list={['home-product-card', urun.tema]}
+        data-gecis-kapsam
+        data-olcum-yer="ana-sayfa-kart"
+        data-urun={urun.slug}
+      >
         <div class="home-product-art">
           {i < 2 ? (
             <>

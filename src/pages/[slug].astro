@@ -14,8 +14,10 @@ import UrunCapraz from '../components/urun/UrunCapraz.astro';
 import AltCubuk from '../components/urun/AltCubuk.astro';
 import { site, urunler, type Urun } from '../data/site';
 import { videolar, sss } from '../data/icerik';
+import fiyat from '../data/fiyat.json';
 import spreyImage from '../assets/sahne/sprey-sise.webp';
 import jelImage from '../assets/sahne/jel-tup.webp';
+type FiyatKaydi = { url: string; fiyat: number; paraBirimi: string; stok: string; gtin: string };
 export const getStaticPaths = (() =>
   urunler.map((urun) => ({ params: { slug: urun.slug }, props: { urun } }))) satisfies GetStaticPaths;
 const { urun } = Astro.props as { urun: Urun };
@@ -32,6 +34,7 @@ const ingredients = urun.icerik.length
           .map((item) => [item.ad, item]),
       ).values(),
     ];
+const offer = (fiyat.urunler as Record<string, FiyatKaydi | undefined>)[urun.slug];
 const absolute = (path: string) => new URL(path, Astro.site ?? site.url).href;
 const productImages =
   urun.tema === 'sprey' ? [spreyImage.src] : urun.tema === 'jel' ? [jelImage.src] : [spreyImage.src, jelImage.src];
@@ -44,6 +47,18 @@ const structured = [
     brand: { '@type': 'Brand', name: site.marka },
     image: productImages.map(absolute),
     size: urun.miktar,
+    ...(offer && {
+      gtin13: offer.gtin,
+      offers: {
+        '@type': 'Offer',
+        price: offer.fiyat.toFixed(2),
+        priceCurrency: offer.paraBirimi,
+        availability: `https://schema.org/${offer.stok}`,
+        url: offer.url,
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: { '@type': 'Organization', name: 'Dağcı Doğal', url: 'https://dagcidogal.com' },
+      },
+    }),
   },
   {
     '@context': 'https://schema.org',

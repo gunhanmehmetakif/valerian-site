@@ -7,14 +7,14 @@ interface Props {
 const { urun } = Astro.props;
 ---
 
-<div class="u-bar" data-u-bar inert>
+<div class="u-bar" data-u-bar data-urun={urun.slug} inert>
   <button type="button" class="u-bar-btn" data-u-bar-open aria-haspopup="dialog" aria-controls="u-buy-dialog">
     <span class="u-bar-name">{urun.kisaAd}</span>
     <span class="u-bar-go">Satın al</span>
   </button>
 </div>
 
-<dialog id="u-buy-dialog" class="u-sheet" aria-labelledby="u-sheet-title" data-u-sheet>
+<dialog id="u-buy-dialog" class="u-sheet" aria-labelledby="u-sheet-title" data-u-sheet data-olcum-yer="alt-cubuk" data-urun={urun.slug}>
   <div class="u-sheet-head">
     <div>
       <h2 id="u-sheet-title">Satın al</h2>

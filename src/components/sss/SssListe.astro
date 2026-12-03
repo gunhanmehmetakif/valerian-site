@@ -9,7 +9,7 @@ interface Props {
 const { gruplar, whatsapp, telefon } = Astro.props;
 ---
 
-<div class="ss-liste">
+<div class="ss-liste" data-olcum-yer="sss">
   <div class="ss-cipler">
     <nav class="ss-cip-sira" aria-label="Soru kategorileri">
       {gruplar.map((g) => (
@@ -58,7 +58,7 @@ const { gruplar, whatsapp, telefon } = Astro.props;
   </div>
 </div>
 
-<section class="ss-yardim" aria-labelledby="ss-yardim-b">
+<section class="ss-yardim" aria-labelledby="ss-yardim-b" data-olcum-yer="sss">
   <div class="ss-yardim-in">
     <div>
       <h2 id="ss-yardim-b">Cevabı bulamadınız mı?</h2>

@@ -16,7 +16,7 @@ const logos: Record<string, { src: string; width: number; height: number; koyu?:
 };
 ---
 
-<div class="channels" id={id}>
+<div class="channels" id={id} data-olcum-yer="ana-sayfa-kanallar" data-urun={urun.slug}>
   {urun.kanallar.map((kanal) => {
     const logo = logos[kanal.ad];
     return (

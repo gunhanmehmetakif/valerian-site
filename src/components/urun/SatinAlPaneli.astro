@@ -1,11 +1,13 @@
 ---
 import { kanalBilgi, siraliKanallar, type Urun } from '../../data/site';
+import fiyat from '../../data/fiyat.json';
 interface Props {
   urun: Urun;
   id?: string;
   compact?: boolean; // bottom-sheet variant: other stores in two columns
+  yer?: string; // measurement placement (data-olcum-yer); defaults by variant
 }
-const { urun, id, compact = false } = Astro.props;
+const { urun, id, compact = false, yer = compact ? 'alt-cubuk' : 'satin-al-paneli' } = Astro.props;
 
 // Logo files live in src/assets/kanal/; the file name comes from kanalBilgi (data/site.ts).
 const logoFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/kanal/*.{webp,svg,png}', { eager: true });
@@ -17,9 +19,18 @@ const channels = siraliKanallar(urun.kanallar).map((kanal) => {
 const main = channels.find((kanal) => kanal.bizim);
 const others = channels.filter((kanal) => kanal !== main);
 const label = (ad: string) => `${ad} üzerinden satın al (yeni sekmede açılır)`;
+
+// Daily price from the store (src/data/fiyat.json, refreshed by scripts/fiyat-guncelle.mjs).
+const offer = (fiyat.urunler as Record<string, { fiyat: number; stok: string } | undefined>)[urun.slug];
+const priceText = offer
+  ? offer.stok === 'InStock'
+    ? `${new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(offer.fiyat)} TL`
+    : 'Stokta yok'
+  : undefined;
+const inStock = offer?.stok === 'InStock';
 ---
 
-<div class:list={['u-buy', { compact }]} id={id} data-u-buy>
+<div class:list={['u-buy', { compact }]} id={id} data-u-buy data-olcum-yer={yer} data-urun={urun.slug}>
   {main && (
     <a class="u-buy-main" href={main.url} target="_blank" rel="noopener sponsored" aria-label={label(main.ad)}>
       <span class="u-buy-logo">
@@ -31,6 +42,12 @@ const label = (ad: string) => `${ad} üzerinden satın al (yeni sekmede açılı
         <span class="u-buy-tag">Önerilen</span>
         <strong>{main.ad}</strong>
         <span class="u-buy-sub">Üreticinin kendi mağazası</span>
+        {priceText && (
+          <span class:list={['u-buy-price', { 'is-out': !inStock }]}>
+            <b>{priceText}</b>
+            {inStock && <small>dagcidogal.com fiyatı</small>}
+          </span>
+        )}
       </span>
       <span class="u-buy-go" aria-hidden="true">
         Siteye git ↗
@@ -151,6 +168,31 @@ const label = (ad: string) => `${ad} üzerinden satın al (yeni sekmede açılı
   .u-buy-sub {
     font-size: 0.86rem;
     color: rgb(244 240 232 / 0.8);
+  }
+
+  .u-buy-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    margin-top: 6px;
+  }
+
+  .u-buy-price b {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--lime);
+    line-height: 1.1;
+  }
+
+  .u-buy-price.is-out b {
+    color: var(--cream);
+    font-size: 1.05rem;
+  }
+
+  .u-buy-price small {
+    font-size: 0.78rem;
+    color: rgb(244 240 232 / 0.75);
   }
 
   .u-buy-go {

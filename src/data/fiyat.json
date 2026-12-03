@@ -1,0 +1,26 @@
+{
+  "guncelleme": "2026-12-03",
+  "urunler": {
+    "ayak-bakim-spreyi": {
+      "url": "https://dagcidogal.com/valerian-ayak-spreyi-35-ml-ferahlatici-ayak-bakim-urunu-1",
+      "fiyat": 635.0,
+      "paraBirimi": "TRY",
+      "stok": "InStock",
+      "gtin": "8683143811843"
+    },
+    "ayak-bakim-jeli": {
+      "url": "https://dagcidogal.com/valerian-ayak-bakim-jeli-25-ml-nemlendirici-ayak-bakim-urunu-1",
+      "fiyat": 635.0,
+      "paraBirimi": "TRY",
+      "stok": "InStock",
+      "gtin": "8683143811867"
+    },
+    "ayak-bakim-seti": {
+      "url": "https://dagcidogal.com/valerian-ayak-bakim-jeli-ve-spreyi-seti-gunluk-ayak-bakim-urunu-1",
+      "fiyat": 1270.0,
+      "paraBirimi": "TRY",
+      "stok": "InStock",
+      "gtin": "8683143815902"
+    }
+  }
+}

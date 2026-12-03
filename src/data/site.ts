@@ -15,6 +15,8 @@ export const site = {
   resmiUnvan: { deger: 'Dağcı Doğal (resmî unvan eklenecek)', ornek: true },
   adres: { deger: 'Adres eklenecek', ornek: true },
   eposta: { deger: 'bilgi@valeriankozmetik.com', ornek: true },
+  // Single place for the Google Tag Manager container ID (GTM-XXXXXXX). While empty, GTM is never loaded.
+  olcum: { gtmId: '' },
   sosyal: [
     { ad: 'Instagram', url: 'https://www.instagram.com/valeriankozmetik/' },
     { ad: 'Dağcı Doğal Instagram', url: 'https://www.instagram.com/dagcidogal/' },
@@ -253,7 +255,10 @@ export const urunler: Urun[] = [
         ad: 'Trendyol',
         url: 'https://www.trendyol.com/valerian/el-ayak-tirnak-mantar-spreyi-ve-koku-kasinti-giderici-jel-p-259343043',
       },
-      { ad: 'dagcidogal.com', url: 'https://dagcidogal.com/valerian' },
+      {
+        ad: 'dagcidogal.com',
+        url: 'https://dagcidogal.com/valerian-ayak-bakim-jeli-ve-spreyi-seti-gunluk-ayak-bakim-urunu-1',
+      },
     ],
     sss: [],
   },

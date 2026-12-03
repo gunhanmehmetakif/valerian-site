@@ -1,0 +1,38 @@
+name: Update product prices
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # 03:17 UTC = 06:17 Turkey time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fiyat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read prices from dagcidogal.com
+        id: read
+        run: node scripts/fiyat-guncelle.mjs
+        continue-on-error: true
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet src/data/fiyat.json; then
+            echo "No price change."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/fiyat.json
+            git commit -m "Update product prices from dagcidogal.com"
+            git push origin HEAD:main
+          fi
+      - name: Fail if a product could not be read
+        if: steps.read.outcome == 'failure'
+        run: exit 1

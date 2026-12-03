@@ -62,12 +62,12 @@ const uyarilar = [...new Set(urunler.flatMap((u) => u.uyarilar))];
   set && (
     <section class="r-al" aria-labelledby="r-al-baslik">
       <div class="container">
-        <div class="r-al-kutu">
+        <div class="r-al-kutu" data-olcum-yer="rehber-sonu">
           <div class="r-al-metin">
             <h2 id="r-al-baslik">Rutine başlamak için</h2>
             <p>Sprey ve jel ayrı ayrı ya da set olarak satılır. Satın alma, aşağıdaki mağazalarda tamamlanır.</p>
           </div>
-          <SatinAlPaneli urun={set} id="rehber-al" />
+          <SatinAlPaneli urun={set} id="rehber-al" yer="rehber-sonu" />
         </div>
       </div>
     </section>

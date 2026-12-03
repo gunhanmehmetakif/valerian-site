@@ -22,7 +22,7 @@ const art = { sprey: [spreyKutu, sprey], jel: [jelKutu, jel] } as const;
       {others.map((item) => {
         const [box, front] = art[item.tema as 'sprey' | 'jel'];
         return (
-          <article class:list={['u-cross-card', item.tema]}>
+          <article class:list={['u-cross-card', item.tema]} data-olcum-yer="capraz" data-urun={item.slug}>
             <div class="u-cross-art">
               <Image
                 class="u-cross-box"

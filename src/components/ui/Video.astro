@@ -16,6 +16,7 @@ const { video } = Astro.props;
       width={video.genislik}
       height={video.yukseklik}
       aria-label={video.baslik}
+      data-video-id={video.id}
     >
       <source src={video.dosya} type="video/mp4" />
       Tarayıcınız videoyu oynatamıyor.

@@ -15,7 +15,7 @@ const links = [
 ];
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" data-olcum-yer="footer">
   <div class="footer-foot">
     <Ayakizi />
   </div>
@@ -51,6 +51,11 @@ const links = [
       </span>
       <span>
         <a href="/kvkk/">KVKK</a> <a href="/cerez-politikasi/">Çerez politikası</a>
+        {site.olcum.gtmId.trim() && (
+          <button type="button" class="footer-cerez" data-cerez-tercih>
+            Çerez ayarları
+          </button>
+        )}
       </span>
     </div>
   </div>
@@ -141,6 +146,22 @@ const links = [
     align-items: center;
     min-height: 44px;
     margin-right: 16px;
+  }
+
+  .footer-cerez {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .footer-cerez:hover {
+    color: var(--lime);
   }
 
   .footer-bottom > span:empty,

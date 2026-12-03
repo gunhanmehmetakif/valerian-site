@@ -46,6 +46,7 @@ export function init(signal: AbortSignal): () => void {
     'click',
     () => {
       if (dialog.open) return;
+      (window.dataLayer ??= []).push({ event: 'satin_al_panel_ac', urun: bar.dataset.urun ?? '' });
       closing = false;
       dialog.classList.remove('is-closing');
       dialog.showModal();
