@@ -1,5 +1,4 @@
 // Single source of truth for site content.
-// Fields marked `ornek: true` are placeholders and must be replaced with real data before launch.
 
 export const site = {
   marka: 'Valerian',
@@ -20,6 +19,7 @@ export const site = {
     il: 'İstanbul',
     postaKodu: '34517',
     telefon: '+905494502444',
+    eposta: 'info@dagcidogal.com',
     url: 'https://dagcidogal.com',
     sosyal: [
       'https://www.instagram.com/dagcidogal/',

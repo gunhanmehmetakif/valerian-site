@@ -6,14 +6,14 @@ Valerian (Dağcı Doğal) ayak bakım ürünleri tanıtım sitesi. Satış yok, 
 ## 2026-12-03: SEO, ölçüm, fiyat (canlıda, 45d764a)
 - SEO/ölçüm planı: https://claude.ai/artifact/EYmPTCeJ5i9nAzTHsDKkZq (sürüm 2). Reklam şimdilik yok; öncelik marka araması + bilgi paneli sinyalleri.
 - Search Console: sitemap gönderildi, başarılı, 12 sayfa. Kullanıcı URL denetiminden dizine ekleme istiyor. Video sitemap / izleme sayfaları Videolar yenilenirken (kullanıcı: "videolar kalsın").
-- Ölçüm: GTM + vanilla-cookieconsent (Consent Mode v2 basic). Kimlik GTM-53TXXQWL bağlı (2026-12-03); bant canlıda, GTM yalnız Kabul et sonrası yüklenir. GTM içi GA4 kurulumu kullanıcıda: `docs/OLCUM.md`. Otomatik tarayıcı (webdriver) bandı görmez, testte `navigator.webdriver` gizlenir.
+- Ölçüm: GTM + vanilla-cookieconsent (Consent Mode v2 basic). Kimlik GTM-53TXXQWL bağlı (2026-12-03); bant canlıda, GTM yalnız Kabul et sonrası yüklenir. GA4 Valerian mülkü G-J6HRJSYL0B, GTM sürüm 5 yayında, canlıda doğrulandı (ayrıntı `docs/OLCUM.md`). GSC bağlı. Kalan: satin_al_tiklama anahtar etkinlik (olay GA4 listesine düşünce, ~24 saat). Otomatik tarayıcı (webdriver) bandı görmez, testte `navigator.webdriver` gizlenir.
 - Fiyat: `src/data/fiyat.json`, `scripts/fiyat-guncelle.mjs`, `.github/workflows/fiyat.yml` (her gün 06:17 TR). Fiyat değişince bot main'e commit atar → deploy. Push öncesi `git pull --rebase`.
 
-## Sıradaki (SEO planı)
-1. Marka işaretlemesi: WebSite adı "Valerian", Organization (Dağcı Doğal: unvan, logo, adres, sameAs), "Valerian, Dağcı Doğal'ın ayak bakım markasıdır" cümlesi. Kullanıcıdan: resmî unvan, adres, Instagram/YouTube/pazaryeri mağaza linkleri. Kullanıcının verdiği dagcidogal Hakkımızda metni "şifalı", "katkısız", "garanti" içeriyor, aynen kullanılmaz.
-2. Teknik: güvenlik başlıkları, http→https 301 (Cloudflare 307), AI bot ayarı (öneri: arama botu izin, eğitim engel; karar bekliyor), önbellek, 404 noindex, riskli yorum ifadeleri, "Koku azalır" başlığı, ana sayfa kart Satın al → dagcidogal, Lighthouse.
-3. KVKK aydınlatma metni (şirket bilgisiyle) + hukukçu; GTM içinde GA4 etiketi (kullanıcı).
-4. Rehber yazıları (karar bekliyor).
+## Sıradaki (SEO/ölçüm)
+1. **GA4 anahtar etkinlik:** GA4 › Yönetici › Etkinlikler › Son etkinlikler'de `satin_al_tiklama` görününce yıldızla (hesap Valerian Kozmetik › valeriankozmetik.com; mülk adını önce oku). GA MCP kurulu (2026-12-04, salt okunur, `analytics-mcp` user scope, Cloud projesi `ga-mcp-11598`); Valerian mülkü `properties/567050225`, kodbox mülküyle karıştırma.
+2. Marka bilgi paneli: "Valerian, Dağcı Doğal'ın ayak bakım markasıdır" cümlesi (Hakkımızda). Şirket bilgisi/schema/Instagram canlıda (1957bd1).
+3. Kalan teknik: http→https 301 (Cloudflare 307), www 302, AI bot ayarı (karar bekliyor), Lighthouse.
+4. KVKK aydınlatma metni ve çerez politikası kurumsal dille yeniden yazıldı, "taslak" notu kaldırıldı (2026-12-04, kullanıcı kararı). Hukukçu okuması hâlâ önerilir. KVKK başvurusu için e-posta/KEP adresi yok, yalnız posta adresi yazılı. Rehber yazıları (karar bekliyor).
 
 ## Yeni tasarım (canlıda)
 Ana sayfa, ürün ×3, Ürünler, Nereden alınır, Kullanım rehberi, SSS (2026-11-22/24). Ürün görseli geçişi `scripts/gecisUrun.ts`. Tasarım planı https://claude.ai/artifact/NJMszVPCZ2MKGDaxMG95Zd. Gerçek telefonda denenmedi.

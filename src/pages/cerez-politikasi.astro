@@ -2,25 +2,27 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
+const guncelleme = '4 Aralık 2026';
+
 const cerezler = [
   {
     ad: 'cc_cookie',
-    saglayici: 'Bu site',
-    amac: 'Çerez onay tercihinizi saklar.',
+    saglayici: 'Site (birinci taraf)',
+    amac: 'Çerez tercihinizin saklanması.',
     sure: '6 ay',
     tur: 'Zorunlu',
   },
   {
     ad: '_ga',
     saglayici: 'Google Analytics',
-    amac: 'Ziyaretçileri birbirinden ayırt eder.',
+    amac: 'Ziyaretçilerin birbirinden ayırt edilmesi.',
     sure: '2 yıl',
     tur: 'Analitik',
   },
   {
     ad: '_ga_<kimlik>',
     saglayici: 'Google Analytics',
-    amac: 'Oturum durumunu saklar.',
+    amac: 'Oturum durumunun saklanması.',
     sure: '2 yıl',
     tur: 'Analitik',
   },
@@ -28,21 +30,48 @@ const cerezler = [
 ---
 
 <Base
-  title={`Çerez politikası | ${site.marka}`}
-  description={`${site.marka} çerez kullanımına ilişkin taslak bilgilendirme.`}
+  title={`Çerez Politikası | ${site.marka}`}
+  description={`${site.url.replace('https://', '')} internet sitesinde kullanılan çerezlere, kullanım amaçlarına ve çerez tercihlerinin yönetimine ilişkin bilgilendirme.`}
   noindex
 >
   <div class="container section plain-page">
-    <h1>Çerez politikası</h1>
-    <p class="notice">Taslak metin, hukukçu onayı bekliyor.</p>
+    <h1>Çerez Politikası</h1>
+    <p class="guncelleme">Son güncelleme: {guncelleme}</p>
 
-    <h2>Çerez nedir?</h2>
+    <h2>1. Amaç ve kapsam</h2>
     <p>
-      Çerezler, bir siteyi ziyaret ettiğinizde tarayıcınıza kaydedilen küçük metin dosyalarıdır. Bazıları sitenin
-      çalışması için gerekir, bazıları siteyi nasıl kullandığınızı anlamamıza yardımcı olur.
+      İşbu Çerez Politikası, {site.sirket.unvan} (“Şirket”) tarafından işletilen {site.url.replace('https://', '')}{' '}
+      internet sitesinde (“Site”) kullanılan çerezlerin türlerini, kullanım amaçlarını, saklama sürelerini ve çerez
+      tercihlerinizi nasıl yönetebileceğinizi açıklamak amacıyla hazırlanmıştır. Çerezler aracılığıyla işlenen kişisel
+      verilere ilişkin ayrıntılı bilgiye <a href="/kvkk/">KVKK Aydınlatma Metni</a>'nden ulaşabilirsiniz.
     </p>
 
-    <h2>Kullandığımız çerezler</h2>
+    <h2>2. Çerez nedir?</h2>
+    <p>
+      Çerezler, bir internet sitesini ziyaret ettiğinizde tarayıcınız aracılığıyla cihazınıza kaydedilen küçük metin
+      dosyalarıdır. Çerezler; sitenin düzgün çalışmasını sağlamak, tercihlerinizi hatırlamak ve sitenin nasıl
+      kullanıldığını anlamak gibi amaçlarla kullanılır.
+    </p>
+
+    <h2>3. Çerez türleri</h2>
+    <p>Çerezler, kullanım sürelerine, kaynaklarına ve amaçlarına göre aşağıdaki şekilde sınıflandırılabilir:</p>
+    <ul>
+      <li>
+        <strong>Süresine göre:</strong> Tarayıcı kapatıldığında silinen oturum çerezleri ve belirlenen süre boyunca
+        cihazınızda kalan kalıcı çerezler.
+      </li>
+      <li>
+        <strong>Kaynağına göre:</strong> Doğrudan Site tarafından yerleştirilen birinci taraf çerezler ve Site üzerinde
+        hizmet sunan üçüncü taraflarca yerleştirilen üçüncü taraf çerezler.
+      </li>
+      <li>
+        <strong>Amacına göre:</strong> Sitenin temel işlevleri için gerekli olan zorunlu çerezler ve Sitenin kullanımını
+        ölçmeye yarayan analitik çerezler.
+      </li>
+    </ul>
+    <p>Sitede reklam veya hedefleme amaçlı çerez kullanılmamaktadır.</p>
+
+    <h2>4. Sitede kullanılan çerezler</h2>
     <div class="cerez-tablo-kap">
       <table class="cerez-tablo">
         <thead>
@@ -70,20 +99,31 @@ const cerezler = [
       </table>
     </div>
 
-    <h2>Analitik çerezler ve onay</h2>
+    <h2>5. Zorunlu çerezler</h2>
     <p>
-      Siz onay vermeden hiçbir analitik çerez kullanılmaz. Analitik çerezler yalnız çerez bandında “Kabul et”
-      dediğinizde etkinleşir. Reddederseniz ya da bir seçim yapmazsanız sitemiz yalnız zorunlu çerezle çalışır.
-    </p>
-    <p>
-      Analitik çerezlerle toplanan veriler Google tarafından işlenir ve yurt dışındaki sunucularına aktarılabilir. Bu
-      yalnız sizin onayınızla gerçekleşir.
+      Zorunlu çerezler, Sitenin çalışması ve çerez tercihinizin saklanması için gereklidir. Bu çerezler, 6698 sayılı
+      Kişisel Verilerin Korunması Kanunu'nun 5. maddesinde yer alan meşru menfaat hukuki sebebine dayanılarak kullanılır
+      ve kapatılamaz.
     </p>
 
-    <h2>Tercihinizi değiştirmek</h2>
+    <h2>6. Analitik çerezler ve açık rıza</h2>
     <p>
-      Verdiğiniz onayı istediğiniz an değiştirebilir ya da geri alabilirsiniz. Sayfanın altındaki “Çerez ayarları”
-      düğmesi her sayfada vardır.
+      Analitik çerezler, Google Tag Manager aracılığıyla yüklenen Google Analytics hizmeti tarafından yerleştirilir ve
+      Sitenin nasıl kullanıldığının ölçülmesi ile içeriklerin geliştirilmesi amacıyla kullanılır. Bu çerezler yalnızca
+      açık rızanız bulunması hâlinde etkinleştirilir. Çerez bildiriminde “Kabul et” seçeneğini işaretlemediğiniz sürece
+      analitik çerez yerleştirilmez ve analiz hizmetine ilişkin herhangi bir kod yüklenmez; Site yalnızca zorunlu
+      çerezlerle çalışır.
+    </p>
+    <p>
+      Analitik çerezler aracılığıyla elde edilen veriler Google LLC tarafından işlenmekte olup yurt dışında bulunan
+      sunuculara aktarılabilmektedir. Bu aktarım, yalnızca açık rızanız bulunması hâlinde gerçekleşir.
+    </p>
+
+    <h2>7. Çerez tercihlerinin yönetimi</h2>
+    <p>
+      Çerezlere ilişkin tercihinizi dilediğiniz zaman değiştirebilir veya vermiş olduğunuz rızayı geri alabilirsiniz.
+      Rızanızı geri almanız hâlinde analitik çerezler cihazınızdan silinir. Tercihlerinizi her sayfanın alt kısmında yer
+      alan “Çerez ayarları” düğmesinden ya da aşağıdaki düğmeden yönetebilirsiniz.
     </p>
     {site.olcum.gtmId.trim() && (
       <p>
@@ -93,21 +133,43 @@ const cerezler = [
       </p>
     )}
     <p>
-      Çerezleri tarayıcınızın ayarlarından da silebilir ya da engelleyebilirsiniz. Bunun için tarayıcınızın yardım
-      sayfasına bakın. Zorunlu çerezi silerseniz çerez bandı yeniden görünür.
+      Bunun yanı sıra çerezleri kullandığınız tarayıcının (Google Chrome, Mozilla Firefox, Safari, Microsoft Edge vb.)
+      ayarları aracılığıyla silebilir veya engelleyebilirsiniz. Ayrıntılı bilgi için tarayıcınızın yardım sayfalarına
+      başvurabilirsiniz. Zorunlu çerezlerin silinmesi veya engellenmesi hâlinde çerez bildirimi yeniden görüntülenir ve
+      Sitenin bazı işlevleri beklendiği şekilde çalışmayabilir.
     </p>
 
-    <h2>İletişim</h2>
+    <h2>8. Üçüncü taraf bağlantılar</h2>
     <p>
-      Sorularınız için:{' '}
+      Site, satış kanallarına ve sosyal medya hesaplarına yönlendiren bağlantılar içermektedir. Bu bağlantılar
+      aracılığıyla ziyaret ettiğiniz internet sitelerinde kullanılan çerezler, ilgili sitelerin kendi çerez ve gizlilik
+      politikalarına tabidir.
+    </p>
+
+    <h2>9. Değişiklikler</h2>
+    <p>
+      Şirket, işbu Çerez Politikası'nı mevzuattaki ve Sitede kullanılan çerezlerdeki değişikliklere bağlı olarak
+      güncelleyebilir. Güncel metin her zaman bu sayfada yayımlanır.
+    </p>
+
+    <h2>10. İletişim</h2>
+    <p>
+      Çerez Politikası'na ilişkin sorularınız için{' '}
       <a href={site.whatsapp} target="_blank" rel="noopener">
         WhatsApp · {site.whatsappGorunen}
-      </a>
+      </a>{' '}
+      hattından bize ulaşabilirsiniz. Kişisel verilerinize ilişkin başvurularınız için{' '}
+      <a href="/kvkk/">KVKK Aydınlatma Metni</a>'nde belirtilen yöntemleri kullanabilirsiniz.
     </p>
   </div>
 </Base>
 
 <style>
+  .guncelleme {
+    color: var(--muted);
+    font-size: 16px !important;
+  }
+
   .cerez-tablo-kap {
     margin: 8px 0 0;
   }

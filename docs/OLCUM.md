@@ -2,15 +2,19 @@
 
 Kod hazır: çerez bandı (`src/scripts/cerezOnay.ts`), olay modülü (`src/scripts/olcum.ts`). GTM kimliği boşken hiçbir şey yüklenmez. Ziyaretçi analitiğe "Kabul et" demeden GTM istenmez (Consent Mode v2, varsayılan hepsi `denied`).
 
-## Senin yapacakların
-1. tagmanager.google.com'da **Web** kapsayıcısı aç. Kimliği (`GTM-XXXXXXX`) `src/data/site.ts` içindeki `olcum: { gtmId: '' }` alanına yaz. Başka yerde kimlik yok. Build + deploy (deploy öncesi `Base.astro` ikon `?v=N` artır).
-2. **GA4 Google etiketi:** GA4 mülkü aç, ölçüm kimliğini (`G-...`) kullan. GTM'de etiket türü "Google etiketi", tetikleyici "Initialization - All Pages". Ayarlar: `send_page_view` = `false`. Etiketin Consent Overview'unda "Ek onay gerekli" aç, `analytics_storage` seç.
-3. **Sayfa görüntüleme:** Tetikleyici "Özel etkinlik", olay adı `sayfa_goruntuleme`. Etiket: GA4 Etkinliği, ad `page_view`, parametreler `page_location` = `{{DLV - page_location}}`, `page_title` = `{{DLV - page_title}}` (Veri Katmanı Değişkeni olarak oluştur).
-4. **Dış bağlantı:** Özel etkinlik `dis_baglanti` → GA4 Etkinliği `dis_baglanti`, parametreler `olay_turu`, `kanal`, `urun`, `yer` (hepsi veri katmanı değişkeni).
-5. **Video ve panel:** Özel etkinlik `video_oynat` → GA4 `video_oynat` (`video_id`). Özel etkinlik `satin_al_panel_ac` → GA4 `satin_al_panel_ac` (`urun`).
-6. **GA4 ayarları:** Yönetici > Özel tanımlar'da `olay_turu`, `kanal`, `urun`, `yer`, `video_id` özel boyut olarak ekle (olay kapsamı). Etkinlikler'de `dis_baglanti` için, `olay_turu` = `satin_al` koşuluyla ayrı bir etkinlik oluştur ve **anahtar etkinlik** işaretle. Veri saklama **14 ay**; **Google sinyalleri kapalı**.
-7. **Test:** GTM "Önizleme" ile siteyi aç, çerez bandında Kabul et, etiketlerin tetiklendiğini gör. GA4 DebugView'da olayları kontrol et. Reddedince etiket tetiklenmemeli.
-8. **Search Console:** GA4 > Yönetici > Ürün bağlantıları > Search Console bağlantısı.
+## Kurulum durumu (2026-12-03)
+- **GA4:** hesap "Valerian Kozmetik" (418355173) › mülk valeriankozmetik.com (567050225) › akış "Valerian web", ölçüm kimliği **G-J6HRJSYL0B**. Google hesabı: GTM ile aynı.
+  - Veri paylaşımı 4 seçenek kapalı; saklama olay + kullanıcı 2 ay; Google sinyalleri kapalı; ayrıntılı konum/cihaz kapalı; reklam kişiselleştirme 0/307 bölge.
+  - Geliştirilmiş ölçüm: giden tıklamalar kapalı (çift sayım), sayfa görüntüleme/geçmiş açık.
+  - Özel boyutlar (olay kapsamı): olay_turu, kanal, urun, yer, video_id.
+  - **Kalan:** `satin_al_tiklama` anahtar etkinlik (olay listede görününce yıldız; 24 saat). Search Console bağlantısı kuruldu (3.12, GSC alan adı mülkü valeriankozmetik.com → akış Valerian web; koleksiyon yayında).
+- **GTM-53TXXQWL sürüm 5** (yayında):
+  - `GA4 - Valerian`: Google Analytics etiketi, Initialization - All Pages. "Kullanıcı tarafından sağlanan veri" kapalı.
+  - `GA4 olay - site etkileşimleri`: özel etkinlik `^(dis_baglanti|video_oynat|satin_al_panel_ac)$`, ad `{{Event}}`, parametreler olay_turu, kanal, urun, yer, video_id.
+  - `GA4 olay - satin_al_tiklama`: `dis_baglanti` + `DLV - olay_turu` = satin_al; parametreler kanal, urun, yer.
+  - İçe aktarma JSON'ları: `tasarim/gtm/` (birleştir).
+- **Hata kaydı:** sürüm 2–4 yanlışlıkla KodBox mülküne (G-7W8GDTBSET) bağlıydı; sürüm 1 (boş) yeniden yayınlanıp durduruldu, sürüm 5'te düzeltildi. KodBox'a yalnız test ziyaretleri gitti. Ders: kimliği almadan önce mülk adını ve akış URL'sini kontrol et.
+- Canlı test (Playwright, `navigator.webdriver` gizli): onaydan önce istek yok; sonra page_view, dis_baglanti, satin_al_tiklama → G-J6HRJSYL0B. Geçişte tek page_view.
 
 ## dataLayer olay sözlüğü
 | Olay | Ne zaman | Alanlar |
