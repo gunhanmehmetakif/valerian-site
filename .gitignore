@@ -18,3 +18,10 @@ preview.log
 /tasarim/
 /örn/
 /.impeccable/
+
+# Internal working notes (kept locally, not published)
+/CLAUDE.md
+/PRODUCT.md
+/bilgi.txt
+/docs/*.md
+/docs/mevzuat/
